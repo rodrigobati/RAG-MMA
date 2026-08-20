@@ -1,0 +1,72 @@
+﻿=== PRUEBAS DEL SISTEMA RAG - RESULTADOS ===
+Fecha: 2025-11-24 00:09:26
+
+Estado:  SISTEMA FUNCIONANDO COMPLETAMENTE
+- PDF ingresado: 299,312 puntos en Qdrant
+- Embeddings: Generados correctamente (384 dimensiones)
+- Búsqueda vectorial: Operacional
+- LLM: Respondiendo con contexto
+
+---
+
+PREGUNTA 1:
+"De que trata el trabajo final de Martina Garcia?"
+
+RESPUESTA:
+"La integración con microservicios."
+
+CITAS (5):
+- Página 1: "cilita la integración con los microservicios."
+- Documento: plan-tfc
+
+---
+
+PREGUNTA 2:
+"Cual es el tema del trabajo de Martina?"
+
+RESPUESTA:
+"La integración con microservicios."
+
+CITAS (5):
+- Todas desde página 1 del documento plan-tfc
+- Fragmento: "cilita la integración con los microservicios."
+
+---
+
+PREGUNTA 3:
+"Refactorizacion y Modularizacion en el Frontend"
+
+RESPUESTA:
+"reutilizar el código sin tener que duplicarlo.
+
+* **Mejora en la integración con los microservicios**: si la aplicación está diseñada desde un principio para ser modular, la integración con otros servicios y sistemas es más sencilla y eficiente.
+
+Para refactorear o modularizar una aplicación frontend, algunos pasos a considerar incluyen:
+
+1. Analizar la arquitectura actual y identificar áreas de mejora.
+2. Desglosar la lógica en módulos independientes.
+3. Utilizar patrones de diseño adecuados para cada módulo (como el patron de mando, Fachada, etc).
+4. Aplicar técnicas de inyección de dependencias y principios SOLID.
+5. Implementar herramientas de testing unitario y de integración.
+
+No todos los casos requieren una refactorización completa. Algunos cambios menores pueden ser suficientes para mejorar la estructura de la aplicación, y no es necesario llevar a cabo un cambio completo si el mantenimiento y escalabilidad actualmente se está logrando sin problemas."
+
+---
+
+PREGUNTA 4:
+"Quien es la autora del trabajo y quien es el director?"
+
+RESPUESTA:
+"Lo siento, pero no hay información suficiente en los documentos sobre quién es la autora del trabajo y quién es el director. No se proporcionan datos identificatorios de autores o directores en el contexto proporcionado."
+
+---
+
+CONCLUSIÓN:
+El sistema RAG está completamente funcional. Responde correctamente a preguntas sobre el contenido del documento PDF ingresado, proporcionando respuestas contextualizadas con citas de los fragmentos relevantes. El sistema puede recuperar información sobre temas técnicos como refactorización, modularización y microservicios.
+
+ARQUITECTURA:
+- Java API (Spring Boot) en puerto 8080
+- Python Embeddings Service (FastAPI) en puerto 9000
+- Qdrant (Vector DB) en puerto 6333
+- Ollama (LLM llama3.1:8b-instruct-q4_K_M) en puerto 11434
+

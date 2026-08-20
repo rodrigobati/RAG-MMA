@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/rag_fighters}
+    username: ${SPRING_DATASOURCE_USERNAME:rag_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:rag_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+rag:
+  qdrant:
+    url: ${QDRANT_HOST:http://localhost:6333}
+    coleccion: ${QDRANT_COLECCION:docs_chunks}
+    dimensiones: ${QDRANT_DIMENSIONES:384}
+    distancia: ${QDRANT_DISTANCIA:Cosine}
+    umbral-puntuacion: ${QDRANT_UMBRAL_PUNTUACION:0.2}
+  vectores:
+    url: ${URL_VECTORES:http://localhost:9000/generar-vectores}
+  ollama:
+    url: ${OLLAMA_URL:http://localhost:11434/api/generate}
+    modelo: ${OLLAMA_MODEL:llama3.1:8b-instruct-q4_K_M}
+  http:
+    tiempo-conexion: ${HTTP_TIEMPO_CONEXION:30s}
+    tiempo-lectura: ${HTTP_TIEMPO_LECTURA:120s}
+    tiempo-escritura: ${HTTP_TIEMPO_ESCRITURA:30s}
+  web:
+    origenes-permitidos: ${CORS_ORIGENES:http://localhost:5173}
+  ingesta:
+    tamanio-lote: ${INGESTA_TAMANIO_LOTE:8}
+    tamanio-fragmento: ${INGESTA_TAMANIO_FRAGMENTO:600}
+    solapamiento: ${INGESTA_SOLAPAMIENTO:50}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true

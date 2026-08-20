@@ -1,0 +1,182 @@
+package com.rag.infraestructura;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.rag.error.ExcepcionServicioExterno;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class PruebaClienteQdrant {
+
+    @Mock
+    private ClienteHttp http;
+
+    private ClienteQdrant cliente;
+    private final ObjectMapper conversorJson = new ObjectMapper();
+
+    @BeforeEach
+    void preparar() {
+        cliente = new ClienteQdrant(
+                "http://qdrant:6333",
+                "fighters",
+                384,
+                "Cosine",
+                0.2,
+                http);
+    }
+
+    @Test
+    void conflictoPorColeccionExistenteEsIdempotente() throws Exception {
+        when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
+                .thenThrow(new ExcepcionServicioExterno("Qdrant", "ya existe", 409));
+
+        assertDoesNotThrow(cliente::asegurarColeccion);
+    }
+
+    @Test
+    void propagaFalloDeDependenciaAlCrearColeccion() throws Exception {
+        ExcepcionServicioExterno fallo = new ExcepcionServicioExterno("Qdrant", "no disponible", 503);
+        when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class))).thenThrow(fallo);
+
+        ExcepcionServicioExterno excepcionLanzada = assertThrows(
+                ExcepcionServicioExterno.class,
+                cliente::asegurarColeccion);
+
+        assertSame(fallo, excepcionLanzada);
+    }
+
+    @Test
+    void noConvierteFalloDeBusquedaEnResultadosVacios() throws Exception {
+        ExcepcionServicioExterno fallo = new ExcepcionServicioExterno("Qdrant", "no disponible");
+        when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class))).thenThrow(fallo);
+
+        ExcepcionServicioExterno excepcionLanzada = assertThrows(
+                ExcepcionServicioExterno.class,
+                () -> cliente.buscar(new float[] { 1, 2, 3, 4, 5 }, 3));
+
+        assertSame(fallo, excepcionLanzada);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void insertarOActualizarUsaIdPuntoEstableDesdeUbicacionDocumento() throws Exception {
+        when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class))).thenReturn(conversorJson.createObjectNode());
+        Map<String, Object> cargaUtil = Map.of(
+                "doc_id", "ilia-profile",
+                "page", 2,
+                "chunk_index", 4,
+                "text", "contenido");
+
+        cliente.insertarOActualizar(List.of(new float[] { 0.1f, 0.2f, 0.3f }), List.of(cargaUtil));
+
+        ArgumentCaptor<Object> captorCuerpo = ArgumentCaptor.forClass(Object.class);
+        verify(http).enviarPutJson(
+                eq("http://qdrant:6333/collections/fighters/points?wait=true"),
+                captorCuerpo.capture(),
+                eq(JsonNode.class));
+
+        Map<String, Object> cuerpo = (Map<String, Object>) captorCuerpo.getValue();
+        Map<String, Object> lote = (Map<String, Object>) cuerpo.get("batch");
+        List<String> ids = (List<String>) lote.get("ids");
+        String esperado = UUID.nameUUIDFromBytes(
+                "ilia-profile:2:4".getBytes(StandardCharsets.UTF_8)).toString();
+
+        assertEquals(List.of(esperado), ids);
+    }
+
+    @Test
+    void creaLaColeccionCuandoNoExiste() throws Exception {
+        when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
+                .thenReturn(conversorJson.createObjectNode());
+
+        assertDoesNotThrow(cliente::asegurarColeccion);
+    }
+
+    @Test
+    void propagaUnConflictoSinEstadoHttp() throws Exception {
+        ExcepcionServicioExterno fallo = new ExcepcionServicioExterno("Qdrant", "sin estado");
+        when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class))).thenThrow(fallo);
+
+        assertSame(fallo, assertThrows(ExcepcionServicioExterno.class, cliente::asegurarColeccion));
+    }
+
+    @Test
+    void validaElIdentificadorAntesDeEliminarFragmentos() {
+        assertThrows(IllegalArgumentException.class, () -> cliente.eliminarPorIdDocumento(null));
+        assertThrows(IllegalArgumentException.class, () -> cliente.eliminarPorIdDocumento("   "));
+    }
+
+    @Test
+    void eliminaLosFragmentosDeUnDocumentoValido() throws Exception {
+        when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class)))
+                .thenReturn(conversorJson.createObjectNode());
+
+        cliente.eliminarPorIdDocumento("ilia");
+
+        verify(http).enviarPostJson(
+                eq("http://qdrant:6333/collections/fighters/points/delete?wait=true"),
+                any(),
+                eq(JsonNode.class));
+    }
+
+    @Test
+    void exigeTodosLosCamposQueFormanElIdEstable() {
+        List<float[]> vector = List.of(new float[] { 1f });
+
+        assertThrows(IllegalArgumentException.class,
+                () -> cliente.insertarOActualizar(vector, List.of(Map.of("page", 1, "chunk_index", 1))));
+        assertThrows(IllegalArgumentException.class,
+                () -> cliente.insertarOActualizar(vector, List.of(Map.of("doc_id", "ilia", "chunk_index", 1))));
+        assertThrows(IllegalArgumentException.class,
+                () -> cliente.insertarOActualizar(vector, List.of(Map.of("doc_id", "ilia", "page", 1))));
+    }
+
+    @Test
+    void aceptaUnLoteVacio() throws Exception {
+        when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
+                .thenReturn(conversorJson.createObjectNode());
+
+        cliente.insertarOActualizar(List.of(), List.of());
+
+        verify(http).enviarPutJson(anyString(), any(), eq(JsonNode.class));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void buscaConFiltroYTambienAceptaUnaListaNula() throws Exception {
+        com.fasterxml.jackson.databind.node.ObjectNode resultado = conversorJson.createObjectNode();
+        resultado.putArray("result");
+        when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class))).thenReturn(resultado);
+
+        cliente.buscar(new float[] { 1, 2 }, 2, List.of("ilia"));
+        cliente.buscar(new float[] { 1, 2 }, 2, null);
+
+        ArgumentCaptor<Object> cuerpos = ArgumentCaptor.forClass(Object.class);
+        verify(http, org.mockito.Mockito.times(2))
+                .enviarPostJson(anyString(), cuerpos.capture(), eq(JsonNode.class));
+        Map<String, Object> cuerpoFiltrado = (Map<String, Object>) cuerpos.getAllValues().get(0);
+        Map<String, Object> cuerpoSinFiltro = (Map<String, Object>) cuerpos.getAllValues().get(1);
+        assertEquals(true, cuerpoFiltrado.containsKey("filter"));
+        assertEquals(false, cuerpoSinFiltro.containsKey("filter"));
+    }
+}

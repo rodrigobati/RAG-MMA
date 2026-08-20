@@ -1,0 +1,156 @@
+services:
+  # Base de datos vectorial
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: rag-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    networks:
+      - rag-network
+
+  # Servicio de vectores semánticos
+  servicio-vectores:
+    build:
+      context: ./backend/rag/servicios/servicio-vectores
+      dockerfile: Dockerfile
+    container_name: rag-servicio-vectores
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      - MODEL_NAME=sentence-transformers/all-MiniLM-L6-v2
+    networks:
+      - rag-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # Ollama (LLM)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - rag-network
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Descarga el modelo configurado antes de iniciar la API Java.
+  # Si ya existe en ollama_data, Ollama solo verifica el manifiesto.
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: rag-ollama-init
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    command: ["pull", "llama3.1:8b-instruct-q4_K_M"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks:
+      - rag-network
+
+  # Base de datos relacional para datos estructurados
+  postgres:
+    image: postgres:16-alpine
+    container_name: rag-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=rag_fighters
+      - POSTGRES_USER=rag_user
+      - POSTGRES_PASSWORD=rag_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - rag-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag_user -d rag_fighters"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Java (Spring Boot)
+  java-api:
+    build:
+      context: ./backend/Java
+      dockerfile: Dockerfile
+    container_name: rag-java-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - QDRANT_HOST=http://qdrant:6333
+      - URL_VECTORES=http://servicio-vectores:9000/generar-vectores
+      - OLLAMA_URL=http://ollama:11434/api/generate
+      - OLLAMA_MODEL=llama3.1:8b-instruct-q4_K_M
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/rag_fighters
+      - SPRING_DATASOURCE_USERNAME=rag_user
+      - SPRING_DATASOURCE_PASSWORD=rag_password
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    depends_on:
+      qdrant:
+        condition: service_started
+      servicio-vectores:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    networks:
+      - rag-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  # Interfaz web del sistema
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: rag-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      java-api:
+        condition: service_healthy
+    networks:
+      - rag-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+
+networks:
+  rag-network:
+    driver: bridge
+
+volumes:
+  qdrant_storage:
+  ollama_data:
+  postgres_data:

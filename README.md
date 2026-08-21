@@ -235,6 +235,8 @@ El paquete `com.rag.infraestructura` contiene los adaptadores para servicios ext
 
 El servicio Python se encuentra en `backend/rag/servicios/servicio-vectores/servicio.py`. Expone `POST /generar-vectores`, recibe una lista `textos` y devuelve una lista `vectores`. El modelo actual produce vectores de 384 dimensiones y los normaliza antes de devolverlos.
 
+La imagen instala PyTorch desde el indice oficial para CPU porque el entorno no requiere CUDA. Las dependencias directas estan fijadas en `backend/rag/servicios/servicio-vectores/requirements.txt`, lo que evita que una reconstruccion incorpore versiones incompatibles o bibliotecas de GPU innecesarias.
+
 ### Capa de configuración
 
 El paquete `com.rag.configuracion` es el lugar donde se ensamblan dependencias y se traducen propiedades externas a objetos configurados.

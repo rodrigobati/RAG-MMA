@@ -2,7 +2,6 @@ services:
   # Base de datos vectorial
   qdrant:
     image: qdrant/qdrant:latest
-    container_name: rag-qdrant
     restart: unless-stopped
     ports:
       - "6333:6333"
@@ -17,7 +16,6 @@ services:
     build:
       context: ./backend/rag/servicios/servicio-vectores
       dockerfile: Dockerfile
-    container_name: rag-servicio-vectores
     restart: unless-stopped
     ports:
       - "9000:9000"
@@ -35,7 +33,6 @@ services:
   # Ollama (LLM)
   ollama:
     image: ollama/ollama:latest
-    container_name: rag-ollama
     restart: unless-stopped
     ports:
       - "11434:11434"
@@ -54,7 +51,6 @@ services:
   # Si ya existe en ollama_data, Ollama solo verifica el manifiesto.
   ollama-init:
     image: ollama/ollama:latest
-    container_name: rag-ollama-init
     environment:
       - OLLAMA_HOST=http://ollama:11434
     command: ["pull", "llama3.1:8b-instruct-q4_K_M"]
@@ -67,7 +63,6 @@ services:
   # Base de datos relacional para datos estructurados
   postgres:
     image: postgres:16-alpine
-    container_name: rag-postgres
     restart: unless-stopped
     ports:
       - "5432:5432"
@@ -90,7 +85,6 @@ services:
     build:
       context: ./backend/Java
       dockerfile: Dockerfile
-    container_name: rag-java-api
     restart: unless-stopped
     ports:
       - "8080:8080"
@@ -130,7 +124,6 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_BASE_URL: /api
-    container_name: rag-frontend
     restart: unless-stopped
     ports:
       - "5173:80"
@@ -140,7 +133,7 @@ services:
     networks:
       - rag-network
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/"]
       interval: 30s
       timeout: 10s
       retries: 5

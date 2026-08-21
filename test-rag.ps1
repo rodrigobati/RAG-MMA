@@ -35,7 +35,7 @@ try {
 }
 
 Write-Host "5. Modelos disponibles en Ollama" -ForegroundColor Yellow
-docker exec rag-ollama ollama list
+docker compose exec -T ollama ollama list
 
 Write-Host "6. Consulta sin exigir documentos cargados" -ForegroundColor Yellow
 try {

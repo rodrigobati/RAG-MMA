@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -69,6 +70,20 @@ class PruebaClienteHttp {
 
         assertTrue(resultado.path("ok").asBoolean());
         assertEquals("PUT", solicitudEnviada().method());
+    }
+
+    @Test
+    void enviaGetSinCuerpoYConvierteLaRespuestaJson() throws Exception {
+        when(llamada.execute()).thenReturn(respuesta(200, "{\"dimensiones\":384}"));
+
+        JsonNode resultado = cliente.obtenerJson(
+                "http://servicio/recurso",
+                JsonNode.class);
+
+        Request solicitud = solicitudEnviada();
+        assertEquals(384, resultado.path("dimensiones").asInt());
+        assertEquals("GET", solicitud.method());
+        assertNull(solicitud.body());
     }
 
     @Test

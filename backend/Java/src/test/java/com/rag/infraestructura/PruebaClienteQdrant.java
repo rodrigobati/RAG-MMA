@@ -19,6 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -49,8 +50,59 @@ class PruebaClienteQdrant {
     void conflictoPorColeccionExistenteEsIdempotente() throws Exception {
         when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
                 .thenThrow(new ExcepcionServicioExterno("Qdrant", "ya existe", 409));
+        when(http.obtenerJson(anyString(), eq(JsonNode.class)))
+                .thenReturn(configuracionColeccion(384, "Cosine"));
 
         assertDoesNotThrow(cliente::asegurarColeccion);
+
+        verify(http).obtenerJson(
+                "http://qdrant:6333/collections/fighters",
+                JsonNode.class);
+    }
+
+    @Test
+    void rechazaUnaColeccionConDimensionesDiferentes() throws Exception {
+        when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
+                .thenThrow(new ExcepcionServicioExterno("Qdrant", "ya existe", 409));
+        when(http.obtenerJson(anyString(), eq(JsonNode.class)))
+                .thenReturn(configuracionColeccion(768, "Cosine"));
+
+        ExcepcionServicioExterno excepcion = assertThrows(
+                ExcepcionServicioExterno.class,
+                cliente::asegurarColeccion);
+
+        assertTrue(excepcion.getMessage().contains("768 dimensiones"));
+        assertTrue(excepcion.getMessage().contains("esperaban 384"));
+    }
+
+    @Test
+    void rechazaUnaColeccionConDistanciaDiferente() throws Exception {
+        when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
+                .thenThrow(new ExcepcionServicioExterno("Qdrant", "ya existe", 409));
+        when(http.obtenerJson(anyString(), eq(JsonNode.class)))
+                .thenReturn(configuracionColeccion(384, "Dot"));
+
+        ExcepcionServicioExterno excepcion = assertThrows(
+                ExcepcionServicioExterno.class,
+                cliente::asegurarColeccion);
+
+        assertTrue(excepcion.getMessage().contains("distancia Dot"));
+        assertTrue(excepcion.getMessage().contains("esperaba Cosine"));
+    }
+
+    @Test
+    void rechazaUnaConfiguracionDeColeccionIncompleta() throws Exception {
+        when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
+                .thenThrow(new ExcepcionServicioExterno("Qdrant", "ya existe", 409));
+        when(http.obtenerJson(anyString(), eq(JsonNode.class)))
+                .thenReturn(conversorJson.createObjectNode());
+
+        ExcepcionServicioExterno excepcion = assertThrows(
+                ExcepcionServicioExterno.class,
+                cliente::asegurarColeccion);
+
+        assertTrue(excepcion.getMessage().contains(
+                "no se pudo determinar su cantidad de dimensiones"));
     }
 
     @Test
@@ -178,5 +230,24 @@ class PruebaClienteQdrant {
         Map<String, Object> cuerpoSinFiltro = (Map<String, Object>) cuerpos.getAllValues().get(1);
         assertEquals(true, cuerpoFiltrado.containsKey("filter"));
         assertEquals(false, cuerpoSinFiltro.containsKey("filter"));
+    }
+
+    private JsonNode configuracionColeccion(
+            int dimensiones,
+            String distancia) throws Exception {
+        return conversorJson.readTree("""
+                {
+                  "result": {
+                    "config": {
+                      "params": {
+                        "vectors": {
+                          "size": %d,
+                          "distance": "%s"
+                        }
+                      }
+                    }
+                  }
+                }
+                """.formatted(dimensiones, distancia));
     }
 }

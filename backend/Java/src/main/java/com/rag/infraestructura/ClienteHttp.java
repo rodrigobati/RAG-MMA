@@ -35,6 +35,12 @@ public class ClienteHttp {
         return enviarJson(url, cuerpo, tipoRespuesta, "PUT");
     }
 
+    public <T> T obtenerJson(
+            String url,
+            Class<T> tipoRespuesta) throws Exception {
+        return enviarJson(url, null, tipoRespuesta, "GET");
+    }
+
     public String enviarPost(String url, Object cuerpo)
             throws Exception {
         return enviarJsonComoTexto(url, cuerpo, "POST");
@@ -44,7 +50,9 @@ public class ClienteHttp {
             String url,
             Object cuerpo,
             String metodo) throws Exception {
-        String json = conversorJson.writeValueAsString(cuerpo);
+        String json = cuerpo == null
+                ? ""
+                : conversorJson.writeValueAsString(cuerpo);
         registrarSolicitud(url, metodo, json);
 
         Request solicitud = construirSolicitud(url, metodo, json);
@@ -120,6 +128,8 @@ public class ClienteHttp {
             constructor.post(cuerpoSolicitud);
         } else if ("PUT".equals(metodo)) {
             constructor.put(cuerpoSolicitud);
+        } else {
+            constructor.get();
         }
         return constructor.build();
     }
@@ -156,10 +166,12 @@ public class ClienteHttp {
             String metodo,
             String json) {
         System.out.println("[HTTP] " + metodo + " " + url);
-        System.out.println(
-                "[HTTP] Tamaño del cuerpo: "
-                        + json.length()
-                        + " caracteres");
+        if (!json.isEmpty()) {
+            System.out.println(
+                    "[HTTP] Tamaño del cuerpo: "
+                            + json.length()
+                            + " caracteres");
+        }
     }
 
     private String nombreServicio(String url) {

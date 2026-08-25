@@ -59,9 +59,59 @@ public class ClienteQdrant {
                 throw excepcion;
             }
             System.out.println(
-                    "La colección ya existía; se conserva sin cambios");
+                    "La colección ya existía; se verifica su configuración");
+            validarConfiguracionColeccionExistente();
         }
         System.out.println("=== FIN DE INICIALIZACIÓN ===\n");
+    }
+
+    private void validarConfiguracionColeccionExistente()
+            throws Exception {
+        JsonNode respuesta = clienteHttp.obtenerJson(
+                urlBase + "/collections/" + coleccion,
+                JsonNode.class);
+        JsonNode configuracionVectores = respuesta
+                .path("result")
+                .path("config")
+                .path("params")
+                .path("vectors");
+        JsonNode tamanio = configuracionVectores.path("size");
+        if (!tamanio.canConvertToInt()) {
+            throw configuracionColeccionIncompatible(
+                    "no se pudo determinar su cantidad de dimensiones");
+        }
+
+        int dimensionesExistentes = tamanio.asInt();
+        if (dimensionesExistentes != dimensiones) {
+            throw configuracionColeccionIncompatible(
+                    "tiene " + dimensionesExistentes
+                            + " dimensiones y se esperaban "
+                            + dimensiones);
+        }
+
+        String distanciaExistente = configuracionVectores
+                .path("distance")
+                .asText();
+        if (!distancia.equalsIgnoreCase(distanciaExistente)) {
+            throw configuracionColeccionIncompatible(
+                    "usa distancia " + distanciaExistente
+                            + " y se esperaba " + distancia);
+        }
+
+        System.out.println(
+                "La colección existente es compatible: "
+                        + dimensionesExistentes
+                        + " dimensiones, distancia "
+                        + distanciaExistente);
+    }
+
+    private ExcepcionServicioExterno configuracionColeccionIncompatible(
+            String detalle) {
+        return new ExcepcionServicioExterno(
+                "Qdrant",
+                "La colección '" + coleccion
+                        + "' no es compatible: " + detalle
+                        + ". Configure otra colección o migre los datos existentes");
     }
 
     public void insertarOActualizar(

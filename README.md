@@ -235,7 +235,7 @@ El paquete `com.rag.infraestructura` contiene los adaptadores para servicios ext
 
 El servicio Python se encuentra en `backend/rag/servicios/servicio-vectores/servicio.py`. Expone `POST /generar-vectores`, recibe una lista `textos` y devuelve una lista `vectores`. El modelo actual produce vectores de 384 dimensiones y los normaliza antes de devolverlos.
 
-La imagen instala PyTorch desde el indice oficial para CPU porque el entorno no requiere CUDA. Las dependencias directas estan fijadas en `backend/rag/servicios/servicio-vectores/requirements.txt`, lo que evita que una reconstruccion incorpore versiones incompatibles o bibliotecas de GPU innecesarias.
+La imagen instala PyTorch desde el índice oficial para CPU porque el entorno no requiere CUDA. Las dependencias Python están fijadas en `backend/rag/servicios/servicio-vectores/requirements.txt` y la versión de PyTorch se fija en el Dockerfile. Esto reduce el riesgo de incorporar versiones incompatibles o bibliotecas de GPU innecesarias durante una reconstrucción.
 
 ### Capa de configuración
 
@@ -280,7 +280,7 @@ Las respuestas principales son 400 para solicitudes inválidas, 404 para recurso
 | Cambiar el prompt o el JSON de extracción | `ServicioExtraccionMetadatos` | `NormalizadorMetadatosLuchador` y DTO externo si cambia el proveedor |
 | Cambiar las comprobaciones de respaldo documental | `NormalizadorMetadatosLuchador` | Fábricas y objetos de dominio |
 | Cambiar fragmentación, solapamiento o lotes | `ServicioIngesta` | `ParametrosIngesta`, `PropiedadesRag` y `application.yml` |
-| Cambiar el modelo de vectores | `backend/rag/servicios/servicio-vectores/servicio.py` | Dimensiones de Qdrant en `application.yml` y `docker-compose.yml` |
+| Cambiar el modelo de vectores | Variables `MODEL_NAME` y `QDRANT_DIMENSIONES` | `docker-compose.yml`, configuración de Qdrant y migración de la colección existente |
 | Sustituir el proveedor de vectores | Nueva implementación de `GeneradorVectores` | DTO de infraestructura y `ConfiguracionAdaptadores` |
 | Cambiar colección, carga útil, umbral o búsqueda vectorial | `ClienteQdrant` | `PropiedadesRag`, `application.yml` y `ServicioConsultaDocumental` |
 | Cambiar el contexto, prompt de respuesta o política de citas | `ServicioConsultaDocumental` | `Cita` y `RespuestaConsulta` |
@@ -381,7 +381,7 @@ curl.exe "http://localhost:8080/mcp/luchadores/buscar?nombre=Topuria"
 
 ## Configuración
 
-Los valores predeterminados se encuentran en `backend/Java/src/main/resources/application.yml` y pueden reemplazarse mediante variables de entorno.
+Los valores predeterminados de la API se encuentran en `backend/Java/src/main/resources/application.yml` y pueden reemplazarse mediante variables de entorno. El servicio Python obtiene el modelo vectorial desde `MODEL_NAME`.
 
 | Variable | Valor predeterminado | Uso |
 | --- | --- | --- |
@@ -394,6 +394,7 @@ Los valores predeterminados se encuentran en `backend/Java/src/main/resources/ap
 | `QDRANT_DIMENSIONES` | `384` | Dimensiones de los vectores |
 | `QDRANT_DISTANCIA` | `Cosine` | Función de distancia |
 | `QDRANT_UMBRAL_PUNTUACION` | `0.2` | Puntaje mínimo de recuperación |
+| `MODEL_NAME` | `sentence-transformers/all-MiniLM-L6-v2` | Modelo utilizado para generar vectores |
 | `URL_VECTORES` | `http://localhost:9000/generar-vectores` | Endpoint del generador de vectores |
 | `OLLAMA_URL` | `http://localhost:11434/api/generate` | Endpoint del modelo de lenguaje |
 | `OLLAMA_MODEL` | `llama3.1:8b-instruct-q4_K_M` | Modelo utilizado por Ollama |
@@ -405,7 +406,9 @@ Los valores predeterminados se encuentran en `backend/Java/src/main/resources/ap
 | `INGESTA_TAMANIO_FRAGMENTO` | `600` | Tamaño objetivo del fragmento en caracteres |
 | `INGESTA_SOLAPAMIENTO` | `50` | Caracteres compartidos entre fragmentos consecutivos |
 
-El solapamiento debe ser menor que el tamaño del fragmento. Si se cambia el modelo de vectores, la dimensión configurada en Qdrant debe coincidir con la dimensión real producida por ese modelo.
+El solapamiento debe ser menor que el tamaño del fragmento. Si se cambia el modelo de vectores, `MODEL_NAME` debe pasarse tanto a la construcción de la imagen como al contenedor y `QDRANT_DIMENSIONES` debe coincidir con la dimensión real producida por el modelo. `docker-compose.yml` utiliza el mismo `MODEL_NAME` en ambos lugares.
+
+Durante la inicialización, la API comprueba las dimensiones y la función de distancia de una colección existente. Si no coinciden con la configuración actual, el proceso falla con un mensaje explícito y conserva los datos. Para adoptar otra dimensión se debe migrar la colección, configurar otro valor de `QDRANT_COLECCION` o eliminar deliberadamente el volumen anterior si sus datos ya no son necesarios.
 
 ## Inicio rápido con Docker
 
@@ -461,7 +464,9 @@ Desde la raíz del repositorio:
 
 ```powershell
 cd backend/rag/servicios/servicio-vectores
-pip install fastapi uvicorn sentence-transformers
+$env:MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+pip install -r requirements.txt
 uvicorn servicio:aplicacion --host 0.0.0.0 --port 9000
 ```
 
@@ -526,6 +531,7 @@ RAG-MMA-UFC/
 |   |   |-- Dockerfile
 |   |   `-- pom.xml
 |   `-- rag/servicios/servicio-vectores/
+|       |-- requirements.txt
 |       |-- servicio.py
 |       `-- Dockerfile
 |-- frontend/

@@ -1,9 +1,15 @@
+import os
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 from sentence_transformers import SentenceTransformer
 
 aplicacion = FastAPI()
-modelo = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+nombre_modelo = os.getenv(
+    "MODEL_NAME",
+    "sentence-transformers/all-MiniLM-L6-v2",
+)
+modelo = SentenceTransformer(nombre_modelo)
 
 
 class SolicitudVectores(BaseModel):

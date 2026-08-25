@@ -16,11 +16,13 @@ services:
     build:
       context: ./backend/rag/servicios/servicio-vectores
       dockerfile: Dockerfile
+      args:
+        MODEL_NAME: ${MODEL_NAME:-sentence-transformers/all-MiniLM-L6-v2}
     restart: unless-stopped
     ports:
       - "9000:9000"
     environment:
-      - MODEL_NAME=sentence-transformers/all-MiniLM-L6-v2
+      - MODEL_NAME=${MODEL_NAME:-sentence-transformers/all-MiniLM-L6-v2}
     networks:
       - rag-network
     healthcheck:
@@ -90,6 +92,7 @@ services:
       - "8080:8080"
     environment:
       - QDRANT_HOST=http://qdrant:6333
+      - QDRANT_DIMENSIONES=${QDRANT_DIMENSIONES:-384}
       - URL_VECTORES=http://servicio-vectores:9000/generar-vectores
       - OLLAMA_URL=http://ollama:11434/api/generate
       - OLLAMA_MODEL=llama3.1:8b-instruct-q4_K_M

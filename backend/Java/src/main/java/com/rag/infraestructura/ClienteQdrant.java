@@ -1,6 +1,10 @@
 package com.rag.infraestructura;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.rag.aplicacion.modelo.FragmentoDocumental;
+import com.rag.aplicacion.modelo.FragmentoRecuperado;
+import com.rag.aplicacion.modelo.FragmentoVectorizado;
+import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.error.ExcepcionServicioExterno;
 
 import java.nio.charset.StandardCharsets;
@@ -10,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public class ClienteQdrant {
+public class ClienteQdrant implements AlmacenDocumental {
     private final String urlBase;
     private final String coleccion;
     private final int dimensiones;
@@ -33,7 +37,8 @@ public class ClienteQdrant {
         this.clienteHttp = clienteHttp;
     }
 
-    public void asegurarColeccion() throws Exception {
+    @Override
+    public void inicializar() throws Exception {
         System.out.println("\n=== INICIALIZANDO COLECCIÓN ===");
         System.out.println("Nombre: " + coleccion);
         System.out.println("URL base: " + urlBase);
@@ -114,24 +119,28 @@ public class ClienteQdrant {
                         + ". Configure otra colección o migre los datos existentes");
     }
 
-    public void insertarOActualizar(
-            List<float[]> vectores,
-            List<Map<String, Object>> cargasUtiles) throws Exception {
+    @Override
+    public void guardar(List<FragmentoVectorizado> fragmentos)
+            throws Exception {
         System.out.println(
                 "\n--- INSERCIÓN O ACTUALIZACIÓN EN QDRANT ---");
-        System.out.println("Vectores recibidos: " + vectores.size());
-        System.out.println(
-                "Cargas útiles recibidas: " + cargasUtiles.size());
+        System.out.println("Fragmentos recibidos: " + fragmentos.size());
 
         List<String> ids = new ArrayList<>();
         List<List<Float>> listasVectores = new ArrayList<>();
+        List<Map<String, Object>> cargasUtiles = new ArrayList<>();
 
-        for (int indice = 0; indice < vectores.size(); indice++) {
-            Map<String, Object> cargaUtil = cargasUtiles.get(indice);
-            String id = generarIdPuntoDeterminista(cargaUtil);
+        for (int indice = 0; indice < fragmentos.size(); indice++) {
+            FragmentoVectorizado fragmentoVectorizado =
+                    fragmentos.get(indice);
+            FragmentoDocumental fragmento =
+                    fragmentoVectorizado.fragmento();
+            Map<String, Object> cargaUtil = cargaUtil(fragmento);
+            String id = generarIdPuntoDeterminista(fragmento);
             ids.add(id);
+            cargasUtiles.add(cargaUtil);
 
-            float[] vector = vectores.get(indice);
+            float[] vector = fragmentoVectorizado.vector();
             List<Float> listaVector =
                     new ArrayList<>(vector.length);
             for (float valor : vector) {
@@ -174,6 +183,7 @@ public class ClienteQdrant {
         System.out.println("--- FIN DE ENVÍO A QDRANT ---\n");
     }
 
+    @Override
     public void eliminarPorIdDocumento(String idDocumento)
             throws Exception {
         if (idDocumento == null || idDocumento.isBlank()) {
@@ -205,32 +215,27 @@ public class ClienteQdrant {
     }
 
     private String generarIdPuntoDeterminista(
-            Map<String, Object> cargaUtil) {
-        Object idDocumento = cargaUtil.get("doc_id");
-        Object pagina = cargaUtil.get("page");
-        Object indiceFragmento = cargaUtil.get("chunk_index");
-
-        if (idDocumento == null
-                || pagina == null
-                || indiceFragmento == null) {
+            FragmentoDocumental fragmento) {
+        if (fragmento.idDocumento() == null
+                || fragmento.idDocumento().isBlank()) {
             throw new IllegalArgumentException(
-                    "La carga útil debe contener doc_id, page "
-                            + "y chunk_index para generar un ID estable");
+                    "El fragmento debe contener un idDocumento "
+                            + "para generar un ID estable");
         }
 
         String clavePunto =
-                idDocumento + ":" + pagina + ":" + indiceFragmento;
+                fragmento.idDocumento()
+                        + ":"
+                        + fragmento.pagina()
+                        + ":"
+                        + fragmento.indiceFragmento();
         return UUID.nameUUIDFromBytes(
                         clavePunto.getBytes(StandardCharsets.UTF_8))
                 .toString();
     }
 
-    public JsonNode buscar(float[] vectorConsulta, int k)
-            throws Exception {
-        return buscar(vectorConsulta, k, List.of());
-    }
-
-    public JsonNode buscar(
+    @Override
+    public List<FragmentoRecuperado> buscar(
             float[] vectorConsulta,
             int k,
             List<String> idsDocumentosPermitidos) throws Exception {
@@ -275,11 +280,12 @@ public class ClienteQdrant {
                             + "/points/search",
                     cuerpo,
                     JsonNode.class);
-            int cantidad = resultado.get("result").size();
+            List<FragmentoRecuperado> fragmentos =
+                    convertirResultados(resultado);
             System.out.println(
-                    "Resultados encontrados: " + cantidad);
+                    "Resultados encontrados: " + fragmentos.size());
             System.out.println("--- FIN DE BÚSQUEDA ---\n");
-            return resultado;
+            return fragmentos;
         } catch (Exception excepcion) {
             System.err.println(
                     "Falló la búsqueda en Qdrant: "
@@ -288,5 +294,60 @@ public class ClienteQdrant {
                     "--- FIN DE BÚSQUEDA CON ERROR ---\n");
             throw excepcion;
         }
+    }
+
+    private Map<String, Object> cargaUtil(
+            FragmentoDocumental fragmento) {
+        Map<String, Object> cargaUtil = new LinkedHashMap<>();
+        cargaUtil.put("doc_id", fragmento.idDocumento());
+        cargaUtil.put("source_name", fragmento.nombreFuente());
+        cargaUtil.put("page", fragmento.pagina());
+        cargaUtil.put("chunk_index", fragmento.indiceFragmento());
+        cargaUtil.put("char_start", fragmento.caracterInicio());
+        cargaUtil.put("char_end", fragmento.caracterFin());
+        cargaUtil.put("text", fragmento.texto());
+        return cargaUtil;
+    }
+
+    private List<FragmentoRecuperado> convertirResultados(
+            JsonNode respuesta) {
+        JsonNode resultados = respuesta.path("result");
+        if (!resultados.isArray()) {
+            throw new ExcepcionServicioExterno(
+                    "Qdrant",
+                    "Qdrant devolvió una respuesta de búsqueda inválida");
+        }
+
+        List<FragmentoRecuperado> fragmentos = new ArrayList<>();
+        for (JsonNode punto : resultados) {
+            JsonNode cargaUtil = punto.path("payload");
+            String idDocumento =
+                    cargaUtil.path("doc_id").asText("");
+            String nombreFuente =
+                    cargaUtil.path("source_name").asText("");
+            if (nombreFuente.isBlank()) {
+                nombreFuente = idDocumento;
+            }
+            fragmentos.add(new FragmentoRecuperado(
+                    punto.path("id").asText(""),
+                    idDocumento,
+                    nombreFuente,
+                    cargaUtil.path("page").asInt(0),
+                    cargaUtil.path("chunk_index").asInt(0),
+                    enteroONulo(cargaUtil, "char_start"),
+                    enteroONulo(cargaUtil, "char_end"),
+                    punto.path("score").asDouble(0.0),
+                    cargaUtil.path("text").asText("")));
+        }
+        return List.copyOf(fragmentos);
+    }
+
+    private Integer enteroONulo(JsonNode nodo, String campo) {
+        JsonNode valor = nodo.get(campo);
+        return valor == null
+                        || valor.isNull()
+                        || !valor.canConvertToInt()
+                ? null
+                : valor.asInt();
     }
 }

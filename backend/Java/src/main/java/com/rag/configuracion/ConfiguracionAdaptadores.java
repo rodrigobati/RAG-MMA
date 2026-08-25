@@ -1,5 +1,6 @@
 package com.rag.configuracion;
 
+import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.infraestructura.ClienteHttp;
 import com.rag.infraestructura.ClienteQdrant;
 import com.rag.infraestructura.ClienteVectoresSemanticos;
@@ -11,7 +12,7 @@ import org.springframework.context.annotation.Configuration;
 public class ConfiguracionAdaptadores {
 
     @Bean
-    public ClienteQdrant clienteQdrant(
+    public AlmacenDocumental almacenDocumental(
             PropiedadesRag propiedades,
             ClienteHttp clienteHttp) {
         PropiedadesRag.Qdrant qdrant = propiedades.qdrant();

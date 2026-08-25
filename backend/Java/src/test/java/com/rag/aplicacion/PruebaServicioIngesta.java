@@ -1,8 +1,9 @@
 package com.rag.aplicacion;
 
+import com.rag.aplicacion.modelo.FragmentoVectorizado;
 import com.rag.aplicacion.modelo.ParametrosIngesta;
+import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.aplicacion.puerto.GeneradorVectores;
-import com.rag.infraestructura.ClienteQdrant;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
@@ -16,7 +17,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -38,7 +38,7 @@ class PruebaServicioIngesta {
     @Mock
     private GeneradorVectores generadorVectores;
     @Mock
-    private ClienteQdrant clienteQdrant;
+    private AlmacenDocumental almacenDocumental;
     @Mock
     private ServicioExtraccionMetadatos servicioExtraccionMetadatos;
 
@@ -60,43 +60,51 @@ class PruebaServicioIngesta {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     void ingestaRepetidaReemplazaDocumentoYConservaUbicaciones() throws Exception {
         Path pdf = crearPdf("Ilia Topuria tiene boxeo tecnico y grappling ofensivo.");
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
-                clienteQdrant,
+                almacenDocumental,
                 servicioExtraccionMetadatos,
                 PARAMETROS);
         when(generadorVectores.generarVectores(anyList())).thenAnswer(invocation -> {
             List<String> textos = invocation.getArgument(0);
             return textos.stream().map(texto -> new float[] { 0.1f, 0.2f, 0.3f }).toList();
         });
-        List<List<Map<String, Object>>> instantaneasCargasUtiles = new ArrayList<>();
+        List<List<FragmentoVectorizado>> instantaneasFragmentos =
+                new ArrayList<>();
         doAnswer(invocation -> {
-            List<Map<String, Object>> cargasUtiles = invocation.getArgument(1);
-            instantaneasCargasUtiles.add(List.copyOf(cargasUtiles));
+            List<FragmentoVectorizado> fragmentos =
+                    invocation.getArgument(0);
+            instantaneasFragmentos.add(List.copyOf(fragmentos));
             return null;
-        }).when(clienteQdrant).insertarOActualizar(anyList(), anyList());
+        }).when(almacenDocumental).guardar(anyList());
 
         servicio.ingerirPdf(pdf, "ilia-profile", "C:\\profiles\\ilia.pdf");
         servicio.ingerirPdf(pdf, "ilia-profile", "C:\\profiles\\ilia.pdf");
 
-        verify(clienteQdrant, times(2)).eliminarPorIdDocumento("ilia-profile");
+        verify(almacenDocumental, times(2))
+                .eliminarPorIdDocumento("ilia-profile");
         verify(servicioExtraccionMetadatos, times(2))
                 .extraerYGuardarMetadatosLuchador(eq("ilia-profile"), org.mockito.ArgumentMatchers.anyString());
-        assertEquals(2, instantaneasCargasUtiles.size());
-        assertEquals(instantaneasCargasUtiles.get(0), instantaneasCargasUtiles.get(1));
-        assertEquals("ilia.pdf", instantaneasCargasUtiles.get(0).get(0).get("source_name"));
-        assertEquals(1, instantaneasCargasUtiles.get(0).get(0).get("page"));
-        assertEquals(1, instantaneasCargasUtiles.get(0).get(0).get("chunk_index"));
+        assertEquals(2, instantaneasFragmentos.size());
+        FragmentoVectorizado primero =
+                instantaneasFragmentos.get(0).get(0);
+        FragmentoVectorizado repetido =
+                instantaneasFragmentos.get(1).get(0);
+        assertEquals(
+                primero.fragmento(),
+                repetido.fragmento());
+        assertEquals("ilia.pdf", primero.fragmento().nombreFuente());
+        assertEquals(1, primero.fragmento().pagina());
+        assertEquals(1, primero.fragmento().indiceFragmento());
     }
 
     @Test
     void ingestaRechazaIdDocumentoVacioAntesDeLeerArchivo() {
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
-                clienteQdrant,
+                almacenDocumental,
                 servicioExtraccionMetadatos,
                 PARAMETROS);
 
@@ -119,14 +127,15 @@ class PruebaServicioIngesta {
         Path pdf = crearPdfVacio();
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
-                clienteQdrant,
+                almacenDocumental,
                 servicioExtraccionMetadatos,
                 PARAMETROS);
 
         servicio.ingerirPdf(pdf, "vacio", null);
         servicio.ingerirPdf(pdf, "vacio", "/");
 
-        verify(clienteQdrant, times(2)).eliminarPorIdDocumento("vacio");
+        verify(almacenDocumental, times(2))
+                .eliminarPorIdDocumento("vacio");
         verify(generadorVectores, never()).generarVectores(anyList());
         verify(servicioExtraccionMetadatos, never())
                 .extraerYGuardarMetadatosLuchador(eq("vacio"), org.mockito.ArgumentMatchers.anyString());
@@ -137,7 +146,7 @@ class PruebaServicioIngesta {
         Path pdf = crearPdf("abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ");
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
-                clienteQdrant,
+                almacenDocumental,
                 servicioExtraccionMetadatos,
                 new ParametrosIngesta(1, 20, 0));
         when(generadorVectores.generarVectores(anyList()))
@@ -146,14 +155,35 @@ class PruebaServicioIngesta {
         servicio.ingerirPdf(pdf, "lotes", "   ");
 
         verify(generadorVectores, times(3)).generarVectores(anyList());
-        verify(clienteQdrant, times(3)).insertarOActualizar(anyList(), anyList());
+        verify(almacenDocumental, times(3)).guardar(anyList());
+    }
+
+    @Test
+    void rechazaUnaCantidadDeVectoresDistintaALosFragmentos()
+            throws Exception {
+        Path pdf = crearPdf("contenido documental");
+        ServicioIngesta servicio = new ServicioIngesta(
+                generadorVectores,
+                almacenDocumental,
+                servicioExtraccionMetadatos,
+                PARAMETROS);
+        when(generadorVectores.generarVectores(anyList()))
+                .thenReturn(List.of());
+
+        IllegalStateException excepcion = assertThrows(
+                IllegalStateException.class,
+                () -> servicio.ingerirPdf(pdf, "documento"));
+
+        assertTrue(excepcion.getMessage().contains(
+                "cantidad de vectores no coincide"));
+        verify(almacenDocumental, never()).guardar(anyList());
     }
 
     @Test
     void contemplaUnaRutaSinNombreDeArchivo() {
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
-                clienteQdrant,
+                almacenDocumental,
                 servicioExtraccionMetadatos,
                 PARAMETROS);
 

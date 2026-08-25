@@ -1,10 +1,10 @@
 package com.rag.presentacion;
 
+import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.dto.RespuestaConsulta;
 import com.rag.dominio.Luchador;
 import com.rag.error.ExcepcionServicioExterno;
 import com.rag.error.ManejadorGlobalExcepciones;
-import com.rag.infraestructura.ClienteQdrant;
 import com.rag.repositorio.RepositorioLuchadores;
 import com.rag.aplicacion.OrquestadorConsultas;
 import com.rag.aplicacion.ServicioIngesta;
@@ -50,7 +50,7 @@ class PruebaControladorRag {
     @Mock
     private RepositorioLuchadores repositorioLuchadores;
     @Mock
-    private ClienteQdrant clienteQdrant;
+    private AlmacenDocumental almacenDocumental;
 
     private MockMvc simuladorMvc;
     private ControladorRag controlador;
@@ -61,7 +61,7 @@ class PruebaControladorRag {
                 servicioIngesta,
                 orquestadorConsultas,
                 repositorioLuchadores,
-                clienteQdrant);
+                almacenDocumental);
         simuladorMvc = MockMvcBuilders.standaloneSetup(controlador)
                 .setControllerAdvice(new ManejadorGlobalExcepciones())
                 .build();
@@ -160,7 +160,7 @@ class PruebaControladorRag {
         doThrow(new ExcepcionServicioExterno(
                 "Qdrant",
                 "No se pudo contactar con Qdrant"))
-                .when(clienteQdrant).asegurarColeccion();
+                .when(almacenDocumental).inicializar();
 
         simuladorMvc.perform(post("/inicializar"))
                 .andExpect(status().isServiceUnavailable())
@@ -184,7 +184,7 @@ class PruebaControladorRag {
                 .andExpect(status().isOk())
                 .andExpect(content().string("ok"));
 
-        verify(clienteQdrant).asegurarColeccion();
+        verify(almacenDocumental).inicializar();
     }
 
     @Test

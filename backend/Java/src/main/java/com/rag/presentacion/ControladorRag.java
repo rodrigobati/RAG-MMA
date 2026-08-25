@@ -1,9 +1,9 @@
 package com.rag.presentacion;
 
+import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.dto.RespuestaConsulta;
 import com.rag.dto.SolicitudConsulta;
 import com.rag.error.ExcepcionRecursoNoEncontrado;
-import com.rag.infraestructura.ClienteQdrant;
 import com.rag.repositorio.RepositorioLuchadores;
 import com.rag.aplicacion.OrquestadorConsultas;
 import com.rag.aplicacion.ServicioIngesta;
@@ -35,7 +35,7 @@ public class ControladorRag {
     private final ServicioIngesta servicioIngesta;
     private final OrquestadorConsultas orquestadorConsultas;
     private final RepositorioLuchadores repositorioLuchadores;
-    private final ClienteQdrant clienteQdrant;
+    private final AlmacenDocumental almacenDocumental;
 
     @GetMapping("/informacion")
     public Map<String, Object> obtenerInformacion() {
@@ -48,9 +48,9 @@ public class ControladorRag {
     @PostMapping("/inicializar")
     public String inicializar() throws Exception {
         System.out.println("\n======================================");
-        System.out.println("=== INICIALIZANDO COLECCIÓN ===");
+        System.out.println("=== INICIALIZANDO ALMACÉN DOCUMENTAL ===");
         System.out.println("======================================");
-        clienteQdrant.asegurarColeccion();
+        almacenDocumental.inicializar();
         System.out.println("======================================\n");
         return "ok";
     }

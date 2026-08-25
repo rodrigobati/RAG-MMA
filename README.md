@@ -48,11 +48,11 @@ La ingesta comienza en `ControladorRag` y termina con información relacionada e
 
 1. `ControladorRag` recibe una ruta o un archivo PDF y valida el `idDocumento`.
 2. `ServicioIngesta` abre el PDF con PDFBox y extrae el texto de cada página.
-3. Antes de guardar una nueva versión, `ClienteQdrant` elimina los fragmentos anteriores que tengan el mismo `idDocumento`.
+3. Antes de guardar una nueva versión, `ServicioIngesta` solicita a `AlmacenDocumental` que elimine los fragmentos anteriores que tengan el mismo `idDocumento`.
 4. `ServicioIngesta` divide cada página en fragmentos de tamaño configurable y conserva un solapamiento entre fragmentos consecutivos.
 5. Los fragmentos se agrupan en lotes y se envían mediante el puerto `GeneradorVectores`.
 6. `ClienteVectoresSemanticos` adapta la petición al servicio Python, que genera un vector normalizado por texto.
-7. `ClienteQdrant` guarda cada vector junto con su carga útil documental. El identificador del punto se obtiene de forma determinista a partir de `idDocumento`, página e índice del fragmento.
+7. `ServicioIngesta` reúne cada vector y sus datos documentales en un `FragmentoVectorizado`. `ClienteQdrant`, implementación actual de `AlmacenDocumental`, lo traduce al formato de Qdrant y obtiene un identificador determinista a partir de `idDocumento`, página e índice del fragmento.
 8. `ServicioExtraccionMetadatos` envía el texto completo a `ModeloLenguaje` para obtener una representación estructurada del luchador.
 9. `NormalizadorMetadatosLuchador`, las fábricas de tipos y `CriterioPerfilLuchador` normalizan los valores, comprueban su respaldo en el documento y verifican que el resultado sea un perfil válido.
 10. `RepositorioLuchadores` crea o actualiza el luchador en PostgreSQL usando `idDocumento` como identidad documental.
@@ -82,7 +82,7 @@ Todas las preguntas enviadas a `POST /consultar` pasan por `OrquestadorConsultas
 Se utiliza para preguntas cuyo contenido debe buscarse en el texto libre de los perfiles, por ejemplo fortalezas, debilidades o descripciones técnicas.
 
 1. `ServicioConsultaDocumental` solicita el vector de la pregunta a `GeneradorVectores`.
-2. `ClienteQdrant` recupera hasta `k` fragmentos cuyo puntaje supere el umbral configurado.
+2. `ServicioConsultaDocumental` solicita a `AlmacenDocumental` hasta `k` fragmentos. `ClienteQdrant` ejecuta la búsqueda y convierte la respuesta externa en objetos `FragmentoRecuperado`.
 3. El servicio construye un contexto donde cada fragmento recibe un identificador como `[C1]`.
 4. `ModeloLenguaje` genera una respuesta en español limitada a ese contexto.
 5. El servicio conserva solamente las citas realmente mencionadas. Si el modelo responde con contenido pero omite las referencias, adjunta los fragmentos recuperados como fuentes disponibles.
@@ -172,6 +172,7 @@ El paquete `com.rag.aplicacion.puerto` define contratos que la aplicación neces
 | --- | --- | --- |
 | `GeneradorVectores` | Generar un vector o un lote de vectores a partir de texto | `ClienteVectoresSemanticos` |
 | `ModeloLenguaje` | Generar una respuesta textual a partir de una instrucción | `ClienteOllama` |
+| `AlmacenDocumental` | Inicializar, guardar, eliminar y recuperar fragmentos documentales sin exponer el proveedor ni su formato | `ClienteQdrant` |
 
 #### Modelos de aplicación
 
@@ -184,6 +185,9 @@ El paquete `com.rag.aplicacion.modelo` transporta resultados y parámetros entre
 | `ParametrosIngesta` | Agrupa y valida tamaño de lote, tamaño de fragmento y solapamiento. |
 | `RespuestaGenerada` | Representa la respuesta del modelo sin depender del formato de Ollama. |
 | `ResultadoConsultaEstructurada` | Devuelve texto, documentos coincidentes e indicación de si la pregunta pudo interpretarse. |
+| `FragmentoDocumental` | Conserva el texto y su ubicación dentro del documento antes de asociarlo con un vector. |
+| `FragmentoVectorizado` | Agrupa un fragmento documental con el vector que debe almacenarse. |
+| `FragmentoRecuperado` | Representa un resultado de recuperación y sus datos de procedencia sin depender del JSON de Qdrant. |
 
 ### Capa de presentación
 
@@ -227,7 +231,7 @@ El paquete `com.rag.infraestructura` contiene los adaptadores para servicios ext
 | Clase | Responsabilidad |
 | --- | --- |
 | `ClienteHttp` | Centraliza peticiones JSON con OkHttp, serialización con Jackson y traducción de fallos externos a `ExcepcionServicioExterno`. |
-| `ClienteQdrant` | Crea la colección, elimina fragmentos por documento, inserta lotes y realiza búsquedas vectoriales con umbral y filtro opcional de documentos. |
+| `ClienteQdrant` | Implementa `AlmacenDocumental`, traduce los modelos de aplicación al protocolo de Qdrant y convierte sus resultados en `FragmentoRecuperado`. |
 | `ClienteVectoresSemanticos` | Implementa `GeneradorVectores` y adapta las peticiones y respuestas del servicio Python. |
 | `ClienteOllama` | Implementa `ModeloLenguaje` y adapta la generación de Ollama al modelo interno `RespuestaGenerada`. |
 | `SolicitudOllama` y `RespuestaOllama` | Representan exclusivamente el protocolo HTTP de Ollama. |
@@ -282,7 +286,8 @@ Las respuestas principales son 400 para solicitudes inválidas, 404 para recurso
 | Cambiar fragmentación, solapamiento o lotes | `ServicioIngesta` | `ParametrosIngesta`, `PropiedadesRag` y `application.yml` |
 | Cambiar el modelo de vectores | Variables `MODEL_NAME` y `QDRANT_DIMENSIONES` | `docker-compose.yml`, configuración de Qdrant y migración de la colección existente |
 | Sustituir el proveedor de vectores | Nueva implementación de `GeneradorVectores` | DTO de infraestructura y `ConfiguracionAdaptadores` |
-| Cambiar colección, carga útil, umbral o búsqueda vectorial | `ClienteQdrant` | `PropiedadesRag`, `application.yml` y `ServicioConsultaDocumental` |
+| Sustituir Qdrant por otro almacén documental | Nueva implementación de `AlmacenDocumental` | `ConfiguracionAdaptadores`; los casos de uso no deberían cambiar |
+| Cambiar colección, carga útil, umbral o protocolo de búsqueda vectorial | `ClienteQdrant` | `PropiedadesRag` y `application.yml` |
 | Cambiar el contexto, prompt de respuesta o política de citas | `ServicioConsultaDocumental` | `Cita` y `RespuestaConsulta` |
 | Sustituir Ollama por otro proveedor | Nueva implementación de `ModeloLenguaje` | DTO del proveedor y `ConfiguracionAdaptadores` |
 | Cambiar endpoint o formato público | `ControladorRag` | DTO de entrada/salida y `ManejadorGlobalExcepciones` |

@@ -1,11 +1,11 @@
 package com.rag.aplicacion;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import com.rag.aplicacion.modelo.FragmentoRecuperado;
+import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.aplicacion.puerto.GeneradorVectores;
 import com.rag.aplicacion.puerto.ModeloLenguaje;
 import com.rag.dto.Cita;
 import com.rag.dto.RespuestaConsulta;
-import com.rag.infraestructura.ClienteQdrant;
 import org.springframework.stereotype.Service;
 
 import java.text.Normalizer;
@@ -26,15 +26,15 @@ public class ServicioConsultaDocumental {
             Pattern.compile("\\[(C\\d+)]", Pattern.CASE_INSENSITIVE);
 
     private final GeneradorVectores generadorVectores;
-    private final ClienteQdrant clienteQdrant;
+    private final AlmacenDocumental almacenDocumental;
     private final ModeloLenguaje modeloLenguaje;
 
     public ServicioConsultaDocumental(
             GeneradorVectores generadorVectores,
-            ClienteQdrant clienteQdrant,
+            AlmacenDocumental almacenDocumental,
             ModeloLenguaje modeloLenguaje) {
         this.generadorVectores = generadorVectores;
-        this.clienteQdrant = clienteQdrant;
+        this.almacenDocumental = almacenDocumental;
         this.modeloLenguaje = modeloLenguaje;
     }
 
@@ -63,37 +63,32 @@ public class ServicioConsultaDocumental {
                         + vectorConsulta[3] + ", "
                         + vectorConsulta[4] + "]");
 
-        JsonNode resultadoBusqueda = clienteQdrant.buscar(
+        List<FragmentoRecuperado> fragmentosRecuperados =
+                almacenDocumental.buscar(
                 vectorConsulta,
                 k,
                 idsDocumentosPermitidos);
-        JsonNode puntos = resultadoBusqueda.get("result");
         System.out.println(
-                "\nFRAGMENTOS RECUPERADOS: " + puntos.size());
+                "\nFRAGMENTOS RECUPERADOS: "
+                        + fragmentosRecuperados.size());
 
         StringBuilder contexto = new StringBuilder();
         List<Cita> citas = new ArrayList<>();
         int utilizados = 0;
 
-        for (JsonNode punto : puntos) {
-            JsonNode cargaUtil = punto.path("payload");
-            String texto = cargaUtil.path("text").asText("");
-            String idDocumento = cargaUtil.path("doc_id").asText("");
-            int pagina = cargaUtil.path("page").asInt(0);
-            int indiceFragmento =
-                    cargaUtil.path("chunk_index").asInt(0);
-            Integer caracterInicio =
-                    enteroONulo(cargaUtil, "char_start");
-            Integer caracterFin =
-                    enteroONulo(cargaUtil, "char_end");
-            String nombreFuente =
-                    cargaUtil.path("source_name").asText("");
+        for (FragmentoRecuperado fragmento : fragmentosRecuperados) {
+            String texto = fragmento.texto();
+            String idDocumento = fragmento.idDocumento();
+            int pagina = fragmento.pagina();
+            int indiceFragmento = fragmento.indiceFragmento();
+            Integer caracterInicio = fragmento.caracterInicio();
+            Integer caracterFin = fragmento.caracterFin();
+            String nombreFuente = fragmento.nombreFuente();
             if (nombreFuente.isBlank()) {
                 nombreFuente = idDocumento;
             }
-            double puntuacion =
-                    punto.path("score").asDouble(0.0);
-            String idPunto = punto.path("id").asText("");
+            double puntuacion = fragmento.puntuacion();
+            String idPunto = fragmento.idPunto();
 
             System.out.println(
                     "\n--- Fragmento #" + (utilizados + 1) + " ---");
@@ -156,7 +151,7 @@ public class ServicioConsultaDocumental {
                 "\nFRAGMENTOS ÚTILES: "
                         + utilizados
                         + "/"
-                        + puntos.size());
+                        + fragmentosRecuperados.size());
         String instruccion = """
                 Eres un asistente de análisis técnico. REGLAS ESTRICTAS:
 
@@ -232,15 +227,6 @@ public class ServicioConsultaDocumental {
         System.out.println("=== FIN DE TRAZABILIDAD ===\n");
 
         return new RespuestaConsulta(respuesta, citasSeleccionadas);
-    }
-
-    private Integer enteroONulo(JsonNode nodo, String campo) {
-        JsonNode valor = nodo.get(campo);
-        return valor == null
-                        || valor.isNull()
-                        || !valor.canConvertToInt()
-                ? null
-                : valor.asInt();
     }
 
     private List<Cita> seleccionarCitas(

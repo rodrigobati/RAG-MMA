@@ -1,13 +1,11 @@
 package com.rag.aplicacion;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.rag.aplicacion.modelo.FragmentoRecuperado;
 import com.rag.aplicacion.modelo.RespuestaGenerada;
+import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.aplicacion.puerto.GeneradorVectores;
 import com.rag.aplicacion.puerto.ModeloLenguaje;
 import com.rag.dto.RespuestaConsulta;
-import com.rag.infraestructura.ClienteQdrant;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,24 +27,23 @@ class PruebaServicioConsultaDocumental {
     @Mock
     private GeneradorVectores generadorVectores;
     @Mock
-    private ClienteQdrant clienteQdrant;
+    private AlmacenDocumental almacenDocumental;
     @Mock
     private ModeloLenguaje modeloLenguaje;
 
     private ServicioConsultaDocumental servicio;
-    private final ObjectMapper conversorJson = new ObjectMapper();
 
     @BeforeEach
     void preparar() {
         servicio = new ServicioConsultaDocumental(
                 generadorVectores,
-                clienteQdrant,
+                almacenDocumental,
                 modeloLenguaje);
     }
 
     @Test
     void devuelveSoloCitasReferenciadasPorElModelo() throws Exception {
-        prepararRecuperacion(List.of(), resultadoQdrant());
+        prepararRecuperacion(List.of(), fragmentosRecuperados());
         when(modeloLenguaje.generarRespuesta(any(String.class)))
                 .thenReturn(new RespuestaGenerada(
                         "La segunda fuente respalda esto [C2]."));
@@ -60,7 +57,7 @@ class PruebaServicioConsultaDocumental {
 
     @Test
     void recuperaFuentesCuandoElModeloOmiteReferencias() throws Exception {
-        prepararRecuperacion(List.of(), resultadoQdrant());
+        prepararRecuperacion(List.of(), fragmentosRecuperados());
         when(modeloLenguaje.generarRespuesta(any(String.class)))
                 .thenReturn(new RespuestaGenerada(
                         "Respuesta factual sin referencias."));
@@ -74,7 +71,7 @@ class PruebaServicioConsultaDocumental {
 
     @Test
     void normalizaRespuestaInsuficienteYEliminaCitas() throws Exception {
-        prepararRecuperacion(List.of(), resultadoQdrant());
+        prepararRecuperacion(List.of(), fragmentosRecuperados());
         when(modeloLenguaje.generarRespuesta(any(String.class)))
                 .thenReturn(new RespuestaGenerada(
                         "Los documentos no contienen información suficiente."));
@@ -90,35 +87,36 @@ class PruebaServicioConsultaDocumental {
     @Test
     void enviaIdsEstructuradosALaBusquedaVectorial() throws Exception {
         List<String> idsPermitidos = List.of("doc-a");
-        prepararRecuperacion(idsPermitidos, resultadoQdrant());
+        prepararRecuperacion(idsPermitidos, fragmentosRecuperados());
         when(modeloLenguaje.generarRespuesta(any(String.class)))
                 .thenReturn(new RespuestaGenerada("Respuesta [C1]."));
 
         servicio.consultar("pregunta filtrada", 3, idsPermitidos);
 
-        verify(clienteQdrant).buscar(
+        verify(almacenDocumental).buscar(
                 any(float[].class),
                 eq(3),
                 eq(idsPermitidos));
     }
 
     @Test
-    void omiteFragmentosVaciosLimitaPorKYCompletaCamposOpcionales() throws Exception {
-        ObjectNode raiz = conversorJson.createObjectNode();
-        ArrayNode resultados = raiz.putArray("result");
-        ObjectNode vacio = punto("vacio", "doc-vacio", "", 1, 1, 0.5, "   ");
-        resultados.add(vacio);
-        ObjectNode largo = punto(
-                "largo", "doc-largo", "", 2, 3, 0.9, "x".repeat(1700));
-        ObjectNode cargaLarga = (ObjectNode) largo.path("payload");
-        cargaLarga.remove("char_start");
-        cargaLarga.put("char_end", "no numerico");
-        resultados.add(largo);
-        resultados.add(punto("extra", "doc-extra", "extra.pdf", 3, 1, 0.8, "No debe usarse"));
+    void omiteFragmentosVaciosLimitaPorKYCompletaCamposOpcionales()
+            throws Exception {
+        List<FragmentoRecuperado> resultados = List.of(
+                fragmento(
+                        "vacio", "doc-vacio", "", 1, 1,
+                        10, 30, 0.5, "   "),
+                fragmento(
+                        "largo", "doc-largo", "", 2, 3,
+                        null, null, 0.9, "x".repeat(1700)),
+                fragmento(
+                        "extra", "doc-extra", "extra.pdf", 3, 1,
+                        10, 30, 0.8, "No debe usarse"));
         when(generadorVectores.generarVector(any(String.class)))
                 .thenReturn(new float[] { 1, 2, 3, 4, 5 });
-        when(clienteQdrant.buscar(any(float[].class), eq(1), eq(List.of())))
-                .thenReturn(raiz);
+        when(almacenDocumental.buscar(
+                any(float[].class), eq(1), eq(List.of())))
+                .thenReturn(resultados);
         when(modeloLenguaje.generarRespuesta(any(String.class)))
                 .thenReturn(new RespuestaGenerada("Respuesta extensa [C1]."));
 
@@ -132,12 +130,11 @@ class PruebaServicioConsultaDocumental {
 
     @Test
     void manejaRespuestaEnBlancoYBusquedaSinCandidatos() throws Exception {
-        ObjectNode vacio = conversorJson.createObjectNode();
-        vacio.putArray("result");
         when(generadorVectores.generarVector(any(String.class)))
                 .thenReturn(new float[] { 1, 2, 3, 4, 5 });
-        when(clienteQdrant.buscar(any(float[].class), eq(3), eq(List.of())))
-                .thenReturn(vacio);
+        when(almacenDocumental.buscar(
+                any(float[].class), eq(3), eq(List.of())))
+                .thenReturn(List.of());
         when(modeloLenguaje.generarRespuesta(any(String.class)))
                 .thenReturn(
                         new RespuestaGenerada("   "),
@@ -148,8 +145,9 @@ class PruebaServicioConsultaDocumental {
     }
 
     @Test
-    void ignoraReferenciasDesconocidasYRecuperaLasFuentes() throws Exception {
-        prepararRecuperacion(List.of(), resultadoQdrant());
+    void ignoraReferenciasDesconocidasYRecuperaLasFuentes()
+            throws Exception {
+        prepararRecuperacion(List.of(), fragmentosRecuperados());
         when(modeloLenguaje.generarRespuesta(any(String.class)))
                 .thenReturn(new RespuestaGenerada("Afirmación [C9]."));
 
@@ -160,75 +158,69 @@ class PruebaServicioConsultaDocumental {
     }
 
     @Test
-    void reconoceLasVariantesDeRespuestaSinInformacionDocumental() throws Exception {
-        prepararRecuperacion(List.of(), resultadoQdrant());
+    void reconoceLasVariantesDeRespuestaSinInformacionDocumental()
+            throws Exception {
+        prepararRecuperacion(List.of(), fragmentosRecuperados());
         when(modeloLenguaje.generarRespuesta(any(String.class)))
                 .thenReturn(
-                        new RespuestaGenerada("No hay información en los documentos."),
-                        new RespuestaGenerada("No hay mención en el documento."),
-                        new RespuestaGenerada("No se menciona en documentos."),
-                        new RespuestaGenerada("No hay información suficiente."));
+                        new RespuestaGenerada(
+                                "No hay información en los documentos."),
+                        new RespuestaGenerada(
+                                "No hay mención en el documento."),
+                        new RespuestaGenerada(
+                                "No se menciona en documentos."),
+                        new RespuestaGenerada(
+                                "No hay información suficiente."));
 
         assertTrue(servicio.consultar("pregunta", 3).citas().isEmpty());
         assertTrue(servicio.consultar("pregunta", 3).citas().isEmpty());
         assertTrue(servicio.consultar("pregunta", 3).citas().isEmpty());
-        RespuestaConsulta sinMencionDocumental = servicio.consultar("pregunta", 3);
+        RespuestaConsulta sinMencionDocumental =
+                servicio.consultar("pregunta", 3);
         assertEquals(2, sinMencionDocumental.citas().size());
     }
 
     private void prepararRecuperacion(
             List<String> idsDocumentosPermitidos,
-            ObjectNode resultado) throws Exception {
+            List<FragmentoRecuperado> resultado) throws Exception {
         when(generadorVectores.generarVector(any(String.class)))
                 .thenReturn(new float[]{1, 2, 3, 4, 5});
-        when(clienteQdrant.buscar(
+        when(almacenDocumental.buscar(
                 any(float[].class),
                 eq(3),
                 eq(idsDocumentosPermitidos)))
                 .thenReturn(resultado);
     }
 
-    private ObjectNode resultadoQdrant() {
-        ObjectNode raiz = conversorJson.createObjectNode();
-        ArrayNode resultados = raiz.putArray("result");
-        resultados.add(punto(
-                "punto-a",
-                "doc-a",
-                "a.pdf",
-                1,
-                2,
-                0.91,
-                "Texto de A"));
-        resultados.add(punto(
-                "punto-b",
-                "doc-b",
-                "doc-b.pdf",
-                2,
-                1,
-                0.82,
-                "Texto de B"));
-        return raiz;
+    private List<FragmentoRecuperado> fragmentosRecuperados() {
+        return List.of(
+                fragmento(
+                        "punto-a", "doc-a", "a.pdf", 1, 2,
+                        10, 30, 0.91, "Texto de A"),
+                fragmento(
+                        "punto-b", "doc-b", "doc-b.pdf", 2, 1,
+                        10, 30, 0.82, "Texto de B"));
     }
 
-    private ObjectNode punto(
+    private FragmentoRecuperado fragmento(
             String id,
             String idDocumento,
             String nombreFuente,
             int pagina,
             int indiceFragmento,
+            Integer caracterInicio,
+            Integer caracterFin,
             double puntuacion,
             String texto) {
-        ObjectNode punto = conversorJson.createObjectNode();
-        punto.put("id", id);
-        punto.put("score", puntuacion);
-        ObjectNode cargaUtil = punto.putObject("payload");
-        cargaUtil.put("doc_id", idDocumento);
-        cargaUtil.put("source_name", nombreFuente);
-        cargaUtil.put("page", pagina);
-        cargaUtil.put("chunk_index", indiceFragmento);
-        cargaUtil.put("char_start", 10);
-        cargaUtil.put("char_end", 30);
-        cargaUtil.put("text", texto);
-        return punto;
+        return new FragmentoRecuperado(
+                id,
+                idDocumento,
+                nombreFuente,
+                pagina,
+                indiceFragmento,
+                caracterInicio,
+                caracterFin,
+                puntuacion,
+                texto);
     }
 }

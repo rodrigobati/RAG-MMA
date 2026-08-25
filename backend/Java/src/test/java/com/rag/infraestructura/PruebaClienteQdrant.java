@@ -2,6 +2,9 @@ package com.rag.infraestructura;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.rag.aplicacion.modelo.FragmentoDocumental;
+import com.rag.aplicacion.modelo.FragmentoRecuperado;
+import com.rag.aplicacion.modelo.FragmentoVectorizado;
 import com.rag.error.ExcepcionServicioExterno;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -53,7 +56,7 @@ class PruebaClienteQdrant {
         when(http.obtenerJson(anyString(), eq(JsonNode.class)))
                 .thenReturn(configuracionColeccion(384, "Cosine"));
 
-        assertDoesNotThrow(cliente::asegurarColeccion);
+        assertDoesNotThrow(cliente::inicializar);
 
         verify(http).obtenerJson(
                 "http://qdrant:6333/collections/fighters",
@@ -69,7 +72,7 @@ class PruebaClienteQdrant {
 
         ExcepcionServicioExterno excepcion = assertThrows(
                 ExcepcionServicioExterno.class,
-                cliente::asegurarColeccion);
+                cliente::inicializar);
 
         assertTrue(excepcion.getMessage().contains("768 dimensiones"));
         assertTrue(excepcion.getMessage().contains("esperaban 384"));
@@ -84,7 +87,7 @@ class PruebaClienteQdrant {
 
         ExcepcionServicioExterno excepcion = assertThrows(
                 ExcepcionServicioExterno.class,
-                cliente::asegurarColeccion);
+                cliente::inicializar);
 
         assertTrue(excepcion.getMessage().contains("distancia Dot"));
         assertTrue(excepcion.getMessage().contains("esperaba Cosine"));
@@ -99,7 +102,7 @@ class PruebaClienteQdrant {
 
         ExcepcionServicioExterno excepcion = assertThrows(
                 ExcepcionServicioExterno.class,
-                cliente::asegurarColeccion);
+                cliente::inicializar);
 
         assertTrue(excepcion.getMessage().contains(
                 "no se pudo determinar su cantidad de dimensiones"));
@@ -112,7 +115,7 @@ class PruebaClienteQdrant {
 
         ExcepcionServicioExterno excepcionLanzada = assertThrows(
                 ExcepcionServicioExterno.class,
-                cliente::asegurarColeccion);
+                cliente::inicializar);
 
         assertSame(fallo, excepcionLanzada);
     }
@@ -124,22 +127,21 @@ class PruebaClienteQdrant {
 
         ExcepcionServicioExterno excepcionLanzada = assertThrows(
                 ExcepcionServicioExterno.class,
-                () -> cliente.buscar(new float[] { 1, 2, 3, 4, 5 }, 3));
+                () -> cliente.buscar(
+                        new float[] { 1, 2, 3, 4, 5 },
+                        3,
+                        List.of()));
 
         assertSame(fallo, excepcionLanzada);
     }
 
     @Test
     @SuppressWarnings("unchecked")
-    void insertarOActualizarUsaIdPuntoEstableDesdeUbicacionDocumento() throws Exception {
+    void guardarUsaIdPuntoEstableDesdeUbicacionDocumento()
+            throws Exception {
         when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class))).thenReturn(conversorJson.createObjectNode());
-        Map<String, Object> cargaUtil = Map.of(
-                "doc_id", "ilia-profile",
-                "page", 2,
-                "chunk_index", 4,
-                "text", "contenido");
 
-        cliente.insertarOActualizar(List.of(new float[] { 0.1f, 0.2f, 0.3f }), List.of(cargaUtil));
+        cliente.guardar(List.of(fragmentoVectorizado("ilia-profile")));
 
         ArgumentCaptor<Object> captorCuerpo = ArgumentCaptor.forClass(Object.class);
         verify(http).enviarPutJson(
@@ -161,7 +163,7 @@ class PruebaClienteQdrant {
         when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
                 .thenReturn(conversorJson.createObjectNode());
 
-        assertDoesNotThrow(cliente::asegurarColeccion);
+        assertDoesNotThrow(cliente::inicializar);
     }
 
     @Test
@@ -169,7 +171,9 @@ class PruebaClienteQdrant {
         ExcepcionServicioExterno fallo = new ExcepcionServicioExterno("Qdrant", "sin estado");
         when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class))).thenThrow(fallo);
 
-        assertSame(fallo, assertThrows(ExcepcionServicioExterno.class, cliente::asegurarColeccion));
+        assertSame(fallo, assertThrows(
+                ExcepcionServicioExterno.class,
+                cliente::inicializar));
     }
 
     @Test
@@ -192,15 +196,16 @@ class PruebaClienteQdrant {
     }
 
     @Test
-    void exigeTodosLosCamposQueFormanElIdEstable() {
-        List<float[]> vector = List.of(new float[] { 1f });
+    void exigeIdentificadorDocumentalParaGenerarIdEstable() {
+        FragmentoDocumental sinId = new FragmentoDocumental(
+                " ", "perfil.pdf", 2, 4, 10, 30, "contenido");
 
-        assertThrows(IllegalArgumentException.class,
-                () -> cliente.insertarOActualizar(vector, List.of(Map.of("page", 1, "chunk_index", 1))));
-        assertThrows(IllegalArgumentException.class,
-                () -> cliente.insertarOActualizar(vector, List.of(Map.of("doc_id", "ilia", "chunk_index", 1))));
-        assertThrows(IllegalArgumentException.class,
-                () -> cliente.insertarOActualizar(vector, List.of(Map.of("doc_id", "ilia", "page", 1))));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> cliente.guardar(List.of(
+                        new FragmentoVectorizado(
+                                sinId,
+                                new float[] { 1f }))));
     }
 
     @Test
@@ -208,7 +213,7 @@ class PruebaClienteQdrant {
         when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
                 .thenReturn(conversorJson.createObjectNode());
 
-        cliente.insertarOActualizar(List.of(), List.of());
+        cliente.guardar(List.of());
 
         verify(http).enviarPutJson(anyString(), any(), eq(JsonNode.class));
     }
@@ -230,6 +235,92 @@ class PruebaClienteQdrant {
         Map<String, Object> cuerpoSinFiltro = (Map<String, Object>) cuerpos.getAllValues().get(1);
         assertEquals(true, cuerpoFiltrado.containsKey("filter"));
         assertEquals(false, cuerpoSinFiltro.containsKey("filter"));
+    }
+
+    @Test
+    void adaptaLaRespuestaDeQdrantAModelosDeAplicacion()
+            throws Exception {
+        JsonNode respuesta = conversorJson.readTree("""
+                {
+                  "result": [
+                    {
+                      "id": "punto-1",
+                      "score": 0.91,
+                      "payload": {
+                        "doc_id": "ilia",
+                        "source_name": "ilia.pdf",
+                        "page": 2,
+                        "chunk_index": 4,
+                        "char_start": 10,
+                        "char_end": 30,
+                        "text": "contenido"
+                      }
+                    },
+                    {
+                      "id": "punto-2",
+                      "score": 0.4,
+                      "payload": {
+                        "doc_id": "volkanovski",
+                        "source_name": "",
+                        "page": 3,
+                        "chunk_index": 1,
+                        "char_start": null,
+                        "char_end": "desconocido",
+                        "text": "otro contenido"
+                      }
+                    }
+                  ]
+                }
+                """);
+        when(http.enviarPostJson(
+                anyString(), any(), eq(JsonNode.class)))
+                .thenReturn(respuesta);
+
+        List<FragmentoRecuperado> fragmentos = cliente.buscar(
+                new float[] { 1, 2 },
+                2,
+                List.of());
+
+        assertEquals(2, fragmentos.size());
+        assertEquals("punto-1", fragmentos.get(0).idPunto());
+        assertEquals("ilia.pdf", fragmentos.get(0).nombreFuente());
+        assertEquals(10, fragmentos.get(0).caracterInicio());
+        assertEquals("volkanovski", fragmentos.get(1).nombreFuente());
+        assertEquals(null, fragmentos.get(1).caracterInicio());
+        assertEquals(null, fragmentos.get(1).caracterFin());
+    }
+
+    @Test
+    void rechazaUnaRespuestaDeBusquedaSinListaDeResultados()
+            throws Exception {
+        when(http.enviarPostJson(
+                anyString(), any(), eq(JsonNode.class)))
+                .thenReturn(conversorJson.createObjectNode());
+
+        ExcepcionServicioExterno excepcion = assertThrows(
+                ExcepcionServicioExterno.class,
+                () -> cliente.buscar(
+                        new float[] { 1, 2 },
+                        2,
+                        List.of()));
+
+        assertTrue(excepcion.getMessage().contains(
+                "respuesta de búsqueda inválida"));
+    }
+
+    private FragmentoVectorizado fragmentoVectorizado(
+            String idDocumento) {
+        FragmentoDocumental fragmento = new FragmentoDocumental(
+                idDocumento,
+                "ilia.pdf",
+                2,
+                4,
+                10,
+                30,
+                "contenido");
+        return new FragmentoVectorizado(
+                fragmento,
+                new float[] { 0.1f, 0.2f, 0.3f });
     }
 
     private JsonNode configuracionColeccion(

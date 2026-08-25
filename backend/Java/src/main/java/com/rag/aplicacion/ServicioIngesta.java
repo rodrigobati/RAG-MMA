@@ -1,8 +1,10 @@
 package com.rag.aplicacion;
 
+import com.rag.aplicacion.modelo.FragmentoDocumental;
+import com.rag.aplicacion.modelo.FragmentoVectorizado;
 import com.rag.aplicacion.modelo.ParametrosIngesta;
+import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.aplicacion.puerto.GeneradorVectores;
-import com.rag.infraestructura.ClienteQdrant;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.springframework.stereotype.Service;
@@ -10,22 +12,21 @@ import org.springframework.stereotype.Service;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class ServicioIngesta {
     private final GeneradorVectores generadorVectores;
-    private final ClienteQdrant clienteQdrant;
+    private final AlmacenDocumental almacenDocumental;
     private final ServicioExtraccionMetadatos extractorMetadatos;
     private final ParametrosIngesta parametros;
 
     public ServicioIngesta(
             GeneradorVectores generadorVectores,
-            ClienteQdrant clienteQdrant,
+            AlmacenDocumental almacenDocumental,
             ServicioExtraccionMetadatos extractorMetadatos,
             ParametrosIngesta parametros) {
         this.generadorVectores = generadorVectores;
-        this.clienteQdrant = clienteQdrant;
+        this.almacenDocumental = almacenDocumental;
         this.extractorMetadatos = extractorMetadatos;
         this.parametros = parametros;
     }
@@ -91,13 +92,13 @@ public class ServicioIngesta {
         try (PDDocument documento = PDDocument.load(ruta.toFile())) {
             PDFTextStripper extractorTexto = new PDFTextStripper();
             List<String> textosLote = new ArrayList<>();
-            List<Map<String, Object>> cargasUtilesLote =
+            List<FragmentoDocumental> fragmentosLote =
                     new ArrayList<>();
 
             int totalPaginas = documento.getNumberOfPages();
             System.out.println("Total de páginas: " + totalPaginas);
 
-            clienteQdrant.eliminarPorIdDocumento(idDocumento);
+            almacenDocumental.eliminarPorIdDocumento(idDocumento);
 
             for (int pagina = 1; pagina <= totalPaginas; pagina++) {
                 System.out.println(
@@ -139,20 +140,20 @@ public class ServicioIngesta {
                         if (!fragmento.isEmpty()) {
                             cantidadFragmentos++;
                             textosLote.add(fragmento);
-                            cargasUtilesLote.add(Map.of(
-                                    "doc_id", idDocumento,
-                                    "source_name", fuenteCita,
-                                    "page", pagina,
-                                    "chunk_index", cantidadFragmentos,
-                                    "char_start", inicio,
-                                    "char_end", fin,
-                                    "text", fragmento));
+                            fragmentosLote.add(new FragmentoDocumental(
+                                    idDocumento,
+                                    fuenteCita,
+                                    pagina,
+                                    cantidadFragmentos,
+                                    inicio,
+                                    fin,
+                                    fragmento));
 
                             if (textosLote.size()
                                     >= parametros.tamanioLote()) {
                                 procesarLote(
                                         textosLote,
-                                        cargasUtilesLote);
+                                        fragmentosLote);
                             }
                         }
                     }
@@ -176,7 +177,7 @@ public class ServicioIngesta {
             }
 
             if (!textosLote.isEmpty()) {
-                procesarLote(textosLote, cargasUtilesLote);
+                procesarLote(textosLote, fragmentosLote);
             }
 
             System.out.println(
@@ -195,16 +196,29 @@ public class ServicioIngesta {
 
     private void procesarLote(
             List<String> textos,
-            List<Map<String, Object>> cargasUtiles) throws Exception {
+            List<FragmentoDocumental> fragmentos) throws Exception {
         System.out.println(
                 "Procesando lote de "
                         + textos.size()
                         + " fragmentos...");
         List<float[]> vectores =
                 generadorVectores.generarVectores(textos);
-        clienteQdrant.insertarOActualizar(vectores, cargasUtiles);
+        if (vectores.size() != fragmentos.size()) {
+            throw new IllegalStateException(
+                    "La cantidad de vectores no coincide con "
+                            + "la cantidad de fragmentos");
+        }
+
+        List<FragmentoVectorizado> fragmentosVectorizados =
+                new ArrayList<>(fragmentos.size());
+        for (int indice = 0; indice < fragmentos.size(); indice++) {
+            fragmentosVectorizados.add(new FragmentoVectorizado(
+                    fragmentos.get(indice),
+                    vectores.get(indice)));
+        }
+        almacenDocumental.guardar(fragmentosVectorizados);
         textos.clear();
-        cargasUtiles.clear();
+        fragmentos.clear();
     }
 
     private String normalizarNombreFuente(

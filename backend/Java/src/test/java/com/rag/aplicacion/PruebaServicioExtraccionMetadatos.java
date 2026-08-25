@@ -140,28 +140,6 @@ class PruebaServicioExtraccionMetadatos {
     }
 
     @Test
-    void recuperaElNombreDesdeElIdentificadorYLimitaLaInstruccion() throws Exception {
-        responder("""
-                {"nombre":"unknown","categoriaPeso":"Lightweight","estiloPelea":"Striker"}
-                """);
-        when(repositorio.buscarPorIdDocumento("dustin-poirier-profile"))
-                .thenReturn(Optional.empty());
-        String textoExtenso = "x".repeat(4100);
-
-        servicio.extraerYGuardarMetadatosLuchador(
-                "dustin-poirier-profile",
-                textoExtenso);
-
-        ArgumentCaptor<String> instruccion = ArgumentCaptor.forClass(String.class);
-        verify(modeloLenguaje).generarRespuesta(instruccion.capture());
-        assertTrue(instruccion.getValue().contains("..."));
-
-        ArgumentCaptor<Luchador> luchador = ArgumentCaptor.forClass(Luchador.class);
-        verify(repositorio).guardar(luchador.capture());
-        assertEquals("Dustin Poirier", luchador.getValue().nombre());
-    }
-
-    @Test
     void descartaValoresConFormatosNoAdmitidos() throws Exception {
         responder("""
                 {

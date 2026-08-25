@@ -79,9 +79,6 @@ public class ServicioExtraccionMetadatos {
     }
 
     private String construirInstruccionExtraccion(String texto) {
-        // Limitar el texto para no saturar la instrucción
-        String textoLimitado = texto.length() > 4000 ? texto.substring(0, 4000) + "..." : texto;
-
         return """
                 Analiza el siguiente texto sobre un peleador de MMA/UFC y extrae información estructurada.
 
@@ -129,7 +126,7 @@ public class ServicioExtraccionMetadatos {
 
                 Texto del perfil:
                 %s
-                """.formatted(textoLimitado);
+                """.formatted(texto);
     }
 
     private Luchador interpretarDatosLuchador(String idDocumento, String respuestaLlm, String textoCompleto) {

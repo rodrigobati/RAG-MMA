@@ -423,7 +423,7 @@ Durante la inicialización, la API comprueba las dimensiones y la función de di
 - Al menos 8 GB de memoria disponible.
 - Espacio para las imágenes, las bases y el modelo de Ollama.
 
-Desde la raíz de `RAG-MMA-UFC`:
+Desde la raíz de `RAG-MMA`:
 
 ```powershell
 docker compose up -d --build
@@ -498,7 +498,7 @@ En modo de desarrollo usa `http://localhost:8080` como API predeterminada. Se pu
 
 ## Pruebas y cobertura
 
-Desde `RAG-MMA-UFC/backend/Java`:
+Desde `RAG-MMA/backend/Java`:
 
 ```powershell
 mvn test
@@ -527,7 +527,7 @@ Las pruebas están organizadas en el mismo paquete que la unidad probada:
 ## Estructura de archivos relevante
 
 ```text
-RAG-MMA-UFC/
+RAG-MMA/
 |-- backend/
 |   |-- Java/
 |   |   |-- src/main/java/com/rag/

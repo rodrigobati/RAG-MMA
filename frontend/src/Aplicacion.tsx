@@ -54,7 +54,7 @@ function Aplicacion() {
           <div className="flex items-center gap-3 mb-2">
             <BookOpen className="w-8 h-8 text-blue-600" />
             <h1 className="text-3xl font-bold text-gray-900">
-              RAG de luchadores MMA/UFC
+              RAG de luchadores de MMA
             </h1>
           </div>
           <p className="text-gray-600">
@@ -123,7 +123,7 @@ function Aplicacion() {
 
         <footer className="mt-12 pt-6 border-t border-gray-200">
           <p className="text-center text-sm text-gray-600 mb-2">
-            Dominio: perfiles técnicos y competitivos de luchadores de MMA/UFC
+            Dominio: perfiles técnicos y competitivos de luchadores de MMA
           </p>
           <p className="text-center text-sm text-gray-500">
             Conectado a la API en{' '}

@@ -172,8 +172,8 @@ class PruebaControladorRag {
     void informaElDominioYElTipoDeDocumentoAceptado() throws Exception {
         simuladorMvc.perform(get("/informacion"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.sistema").value("RAG de luchadores MMA/UFC"))
-                .andExpect(jsonPath("$.dominio").value("MMA/UFC"))
+                .andExpect(jsonPath("$.sistema").value("RAG de luchadores de MMA"))
+                .andExpect(jsonPath("$.dominio").value("MMA"))
                 .andExpect(jsonPath("$.tipoDocumentoAceptado")
                         .value("Perfil técnico o competitivo de un luchador"));
     }
@@ -193,7 +193,7 @@ class PruebaControladorRag {
                         .param("rutaArchivo", "perfiles/ilia.pdf")
                         .param("idDocumento", "ilia"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Perfil MMA/UFC ingerido: ilia"));
+                .andExpect(content().string("Perfil de MMA ingerido: ilia"));
 
         verify(servicioIngesta).ingerirPdf(Path.of("perfiles/ilia.pdf"), "ilia");
     }
@@ -220,7 +220,7 @@ class PruebaControladorRag {
                         .param("idDocumento", "ilia"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.mensaje")
-                        .value("El archivo debe ser un PDF con el perfil de un luchador MMA/UFC"));
+                        .value("El archivo debe ser un PDF con el perfil de un luchador de MMA"));
     }
 
     @Test
@@ -254,7 +254,7 @@ class PruebaControladorRag {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.estado").value("ok"))
                 .andExpect(jsonPath("$.idDocumento").value("ilia"))
-                .andExpect(jsonPath("$.dominio").value("MMA/UFC"))
+                .andExpect(jsonPath("$.dominio").value("MMA"))
                 .andExpect(jsonPath("$.ruta").isNotEmpty());
 
         ArgumentCaptor<Path> rutaTemporal = ArgumentCaptor.forClass(Path.class);

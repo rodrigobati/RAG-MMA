@@ -60,7 +60,7 @@ public class ServicioClasificacionConsultas {
 
     private String construirInstruccionClasificacion(String pregunta) {
         return """
-                Eres un clasificador de consultas para un RAG adaptativo sobre luchadores de MMA/UFC.
+                Eres un clasificador de consultas para un RAG adaptativo sobre luchadores de MMA.
 
                 Clasifica la pregunta en UNA de estas categorías:
 

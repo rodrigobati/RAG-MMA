@@ -45,7 +45,7 @@ public class ServicioExtraccionMetadatos {
             Luchador luchador = interpretarDatosLuchador(idDocumento, respuesta, textoCompleto);
             if (!criterioPerfilLuchador.seCumplePara(luchador)) {
                 System.err.println("No se guardará metadatos para '" + idDocumento
-                        + "': la extracción no identificó un perfil de luchador MMA/UFC válido");
+                        + "': la extracción no identificó un perfil de luchador de MMA válido");
                 return;
             }
 
@@ -80,14 +80,14 @@ public class ServicioExtraccionMetadatos {
 
     private String construirInstruccionExtraccion(String texto) {
         return """
-                Analiza el siguiente texto sobre un peleador de MMA/UFC y extrae información estructurada.
+                Analiza el siguiente texto sobre un peleador de MMA y extrae información estructurada.
 
                 REGLAS OBLIGATORIAS:
                 - Usa exclusivamente datos escritos en el texto. No uses conocimiento externo ni completes por fama.
                 - Si el texto no declara un dato de forma explícita, devuelve null.
                 - nacionalidad debe ser un país. Si no hay nacionalidad explícita, puede usarse el país de nacimiento.
                   No confundas lugar de entrenamiento, residencia o formación con nacionalidad.
-                - categoriaPeso debe ser una categoría UFC canónica en inglés: Strawweight, Flyweight,
+                - categoriaPeso debe ser una categoría canónica reconocida por el sistema en inglés: Strawweight, Flyweight,
                   Bantamweight, Featherweight, Lightweight, Welterweight, Middleweight,
                   Light Heavyweight o Heavyweight.
                 - guardia solo puede ser Orthodox, Southpaw o Switch, y únicamente si está declarada.

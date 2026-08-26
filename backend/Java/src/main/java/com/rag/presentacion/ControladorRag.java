@@ -29,7 +29,7 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor
 public class ControladorRag {
-    private static final String DOMINIO = "MMA/UFC";
+    private static final String DOMINIO = "MMA";
     private static final String TIPO_DOCUMENTO = "Perfil técnico o competitivo de un luchador";
 
     private final ServicioIngesta servicioIngesta;
@@ -40,7 +40,7 @@ public class ControladorRag {
     @GetMapping("/informacion")
     public Map<String, Object> obtenerInformacion() {
         return Map.of(
-                "sistema", "RAG de luchadores MMA/UFC",
+                "sistema", "RAG de luchadores de MMA",
                 "dominio", DOMINIO,
                 "tipoDocumentoAceptado", TIPO_DOCUMENTO);
     }
@@ -68,7 +68,7 @@ public class ControladorRag {
         System.out.println("\n======================================");
         System.out.println("=== INGESTA EXITOSA ===");
         System.out.println("======================================\n");
-        return "Perfil MMA/UFC ingerido: " + idDocumento;
+        return "Perfil de MMA ingerido: " + idDocumento;
     }
 
     @PostMapping("/subir-pdf")
@@ -85,7 +85,7 @@ public class ControladorRag {
 
         if (archivo.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Debe proporcionar un PDF con el perfil de un luchador MMA/UFC");
+                    "Debe proporcionar un PDF con el perfil de un luchador de MMA");
         }
 
         idDocumento = validarIdDocumento(idDocumento);
@@ -96,7 +96,7 @@ public class ControladorRag {
         if (!nombreArchivo.endsWith(".pdf")
                 && (archivo.getContentType() == null || !archivo.getContentType().contains("pdf"))) {
             throw new IllegalArgumentException(
-                    "El archivo debe ser un PDF con el perfil de un luchador MMA/UFC");
+                    "El archivo debe ser un PDF con el perfil de un luchador de MMA");
         }
 
         Path temporal = Files.createTempFile("carga-", ".pdf");
@@ -112,7 +112,7 @@ public class ControladorRag {
         System.out.println("======================================\n");
 
         respuesta.put("estado", "ok");
-        respuesta.put("mensaje", "Perfil MMA/UFC ingerido correctamente: " + idDocumento);
+        respuesta.put("mensaje", "Perfil de MMA ingerido correctamente: " + idDocumento);
         respuesta.put("dominio", DOMINIO);
         respuesta.put("tipoDocumento", TIPO_DOCUMENTO);
         respuesta.put("idDocumento", idDocumento);

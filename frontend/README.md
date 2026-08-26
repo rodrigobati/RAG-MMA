@@ -1,4 +1,4 @@
-# Interfaz web del RAG de MMA/UFC
+# Interfaz web del RAG de MMA
 
 Interfaz React y TypeScript del sistema. Permite inicializar la colección, subir perfiles PDF y consultar el RAG.
 

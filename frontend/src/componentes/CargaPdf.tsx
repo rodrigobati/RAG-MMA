@@ -55,7 +55,7 @@ export const CargaPdf = ({
       establecerMensaje({
         tipo: 'error',
         texto:
-          'Seleccioná un PDF válido con el perfil de un luchador de MMA/UFC',
+          'Seleccioná un PDF válido con el perfil de un luchador de MMA',
       });
       establecerArchivo(null);
       evento.target.value = '';
@@ -139,7 +139,7 @@ export const CargaPdf = ({
       </div>
       <p className="text-sm text-gray-600 mb-4">
         El archivo debe contener un perfil técnico o competitivo de un
-        luchador de MMA/UFC.
+        luchador de MMA.
       </p>
 
       <form onSubmit={cargarArchivo} className="space-y-4" noValidate>

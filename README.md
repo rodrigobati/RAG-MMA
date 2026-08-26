@@ -1,6 +1,6 @@
-# Sistema RAG de luchadores de MMA/UFC
+# Sistema RAG de luchadores de MMA
 
-Este proyecto implementa un sistema de generación aumentada por recuperación (RAG) especializado en perfiles de luchadores de MMA y UFC. Su objetivo es recibir documentos PDF con información de luchadores y responder preguntas en español usando únicamente los datos incorporados al sistema.
+Este proyecto implementa un sistema de generación aumentada por recuperación (RAG) especializado en perfiles de luchadores de MMA. Su objetivo es recibir documentos PDF con información de luchadores y responder preguntas en español usando únicamente los datos incorporados al sistema.
 
 Cada PDF se conserva de dos maneras complementarias:
 

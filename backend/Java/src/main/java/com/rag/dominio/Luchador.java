@@ -243,4 +243,44 @@ public class Luchador {
         victoriasSumision = record.victoriasPorSumision();
         victoriasDecision = record.victoriasPorDecision();
     }
+
+    public void confirmarNombre(String nombreConfirmado) {
+        if (nombreConfirmado != null && !nombreConfirmado.isBlank()) {
+            nombre = nombreConfirmado.trim();
+        }
+    }
+
+    public void completarMetadatosCon(Luchador datosNuevos) {
+        if (datosNuevos == null) {
+            return;
+        }
+
+        nombre = conservarTextoOCompletar(nombre, datosNuevos.nombre);
+        apodo = conservarTextoOCompletar(apodo, datosNuevos.apodo);
+        fechaNacimiento = conservarOCompletar(fechaNacimiento, datosNuevos.fechaNacimiento);
+        nacionalidad = conservarTextoOCompletar(nacionalidad, datosNuevos.nacionalidad);
+        categoriaPeso = conservarTextoOCompletar(categoriaPeso, datosNuevos.categoriaPeso);
+        guardia = conservarTextoOCompletar(guardia, datosNuevos.guardia);
+        altura = conservarOCompletar(altura, datosNuevos.altura);
+        alcance = conservarOCompletar(alcance, datosNuevos.alcance);
+        victoriasTotales = conservarOCompletar(victoriasTotales, datosNuevos.victoriasTotales);
+        derrotasTotales = conservarOCompletar(derrotasTotales, datosNuevos.derrotasTotales);
+        empatesTotales = conservarOCompletar(empatesTotales, datosNuevos.empatesTotales);
+        victoriasKo = conservarOCompletar(victoriasKo, datosNuevos.victoriasKo);
+        victoriasSumision = conservarOCompletar(victoriasSumision, datosNuevos.victoriasSumision);
+        victoriasDecision = conservarOCompletar(victoriasDecision, datosNuevos.victoriasDecision);
+        estiloPelea = conservarTextoOCompletar(estiloPelea, datosNuevos.estiloPelea);
+        debutUfc = conservarOCompletar(debutUfc, datosNuevos.debutUfc);
+        poseeTitulo = conservarOCompletar(poseeTitulo, datosNuevos.poseeTitulo);
+        posicionRanking = conservarOCompletar(posicionRanking, datosNuevos.posicionRanking);
+        notas = conservarTextoOCompletar(notas, datosNuevos.notas);
+    }
+
+    private String conservarTextoOCompletar(String actual, String nuevo) {
+        return actual == null || actual.isBlank() ? nuevo : actual;
+    }
+
+    private <T> T conservarOCompletar(T actual, T nuevo) {
+        return actual == null ? nuevo : actual;
+    }
 }

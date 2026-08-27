@@ -153,6 +153,100 @@ class PruebaDominioLuchadores {
     }
 
     @Test
+    void completarMetadatosConservaLosDatosQueYaEstabanPresentes() {
+        Luchador existente = Luchador.builder()
+                .id(9L)
+                .idDocumento("ilia")
+                .nombre("Ilia Topuria")
+                .fechaNacimiento(LocalDate.of(1997, 7, 21))
+                .nacionalidad("Georgia")
+                .categoriaPeso("Featherweight")
+                .estiloPelea("Grappler/Striker")
+                .victoriasTotales(16)
+                .poseeTitulo(false)
+                .notas("Información original")
+                .build();
+        Luchador nuevaExtraccion = Luchador.builder()
+                .nombre("Nombre variable")
+                .fechaNacimiento(LocalDate.of(1990, 1, 1))
+                .nacionalidad("Spain")
+                .categoriaPeso("Lightweight")
+                .estiloPelea("Wrestler")
+                .victoriasTotales(1)
+                .poseeTitulo(true)
+                .notas("Información variable")
+                .build();
+
+        existente.completarMetadatosCon(nuevaExtraccion);
+        existente.completarMetadatosCon(null);
+        existente.confirmarNombre("  ");
+        existente.confirmarNombre(null);
+
+        assertEquals(9L, existente.id());
+        assertEquals("ilia", existente.idDocumento());
+        assertEquals("Ilia Topuria", existente.nombre());
+        assertEquals(LocalDate.of(1997, 7, 21), existente.fechaNacimiento());
+        assertEquals("Georgia", existente.nacionalidad());
+        assertEquals("Featherweight", existente.nombreCategoriaPeso());
+        assertEquals("Grappler/Striker", existente.descripcionEstilosPelea());
+        assertEquals(16, existente.victoriasTotales());
+        assertFalse(existente.poseeTitulo());
+        assertEquals("Información original", existente.notas());
+    }
+
+    @Test
+    void completarMetadatosLlenaLosCamposAusentes() {
+        Luchador existente = Luchador.builder()
+                .idDocumento("ilia")
+                .nombre(" ")
+                .build();
+        Luchador nuevaExtraccion = Luchador.builder()
+                .nombre("Nombre extraído")
+                .apodo("El Matador")
+                .fechaNacimiento(LocalDate.of(1997, 7, 21))
+                .nacionalidad("Georgia")
+                .categoriaPeso("Featherweight")
+                .guardia("Orthodox")
+                .altura(170)
+                .alcance(175)
+                .victoriasTotales(16)
+                .derrotasTotales(0)
+                .empatesTotales(0)
+                .victoriasKo(6)
+                .victoriasSumision(4)
+                .victoriasDecision(6)
+                .estiloPelea("Grappler/Striker")
+                .debutUfc(LocalDate.of(2020, 10, 10))
+                .poseeTitulo(false)
+                .posicionRanking(1)
+                .notas("Perfil técnico")
+                .build();
+
+        existente.completarMetadatosCon(nuevaExtraccion);
+        existente.confirmarNombre("  Ilia Topuria  ");
+
+        assertEquals("Ilia Topuria", existente.nombre());
+        assertEquals("El Matador", existente.apodo());
+        assertEquals(LocalDate.of(1997, 7, 21), existente.fechaNacimiento());
+        assertEquals("Georgia", existente.nacionalidad());
+        assertEquals("Featherweight", existente.nombreCategoriaPeso());
+        assertEquals("Orthodox", existente.nombreGuardia());
+        assertEquals(170, existente.altura());
+        assertEquals(175, existente.alcance());
+        assertEquals(16, existente.victoriasTotales());
+        assertEquals(0, existente.derrotasTotales());
+        assertEquals(0, existente.empatesTotales());
+        assertEquals(6, existente.victoriasKo());
+        assertEquals(4, existente.victoriasSumision());
+        assertEquals(6, existente.victoriasDecision());
+        assertEquals("Grappler/Striker", existente.descripcionEstilosPelea());
+        assertEquals(LocalDate.of(2020, 10, 10), existente.debutUfc());
+        assertFalse(existente.poseeTitulo());
+        assertEquals(1, existente.posicionRanking());
+        assertEquals("Perfil técnico", existente.notas());
+    }
+
+    @Test
     void validaParametrosDeIngestaYRespuestaSinCitas() {
         assertThrows(IllegalArgumentException.class, () -> new ParametrosIngesta(0, 100, 0));
         assertThrows(IllegalArgumentException.class, () -> new ParametrosIngesta(1, 0, 0));

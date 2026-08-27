@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -23,6 +24,7 @@ public class ServicioExtraccionMetadatos {
     private final ModeloLenguaje modeloLenguaje;
     private final NormalizadorMetadatosLuchador normalizadorMetadatos;
     private final CriterioPerfilLuchador criterioPerfilLuchador;
+    private final ExtractorNombreLuchador extractorNombre;
 
     public void extraerYGuardarMetadatosLuchador(String idDocumento, String textoCompleto) {
         System.out.println("\n======================================");
@@ -43,31 +45,31 @@ public class ServicioExtraccionMetadatos {
 
             // Interpretar la respuesta y crear la entidad Luchador
             Luchador luchador = interpretarDatosLuchador(idDocumento, respuesta, textoCompleto);
-            if (!criterioPerfilLuchador.seCumplePara(luchador)) {
+            Optional<Luchador> existente = repositorioLuchadores.buscarPorIdDocumento(idDocumento);
+            Luchador guardado;
+
+            if (existente.isPresent()) {
+                guardado = existente.get();
+                System.out.println("Actualizando luchador existente: " + idDocumento);
+                extractorNombre.nombreExplicito(textoCompleto).ifPresent(guardado::confirmarNombre);
+                guardado.completarMetadatosCon(luchador);
+            } else {
+                guardado = luchador;
+                System.out.println("Creando nuevo luchador: " + idDocumento);
+            }
+
+            if (!criterioPerfilLuchador.seCumplePara(guardado)) {
                 System.err.println("No se guardará metadatos para '" + idDocumento
                         + "': la extracción no identificó un perfil de luchador de MMA válido");
                 return;
             }
 
-            if (luchador != null) {
-                // Verificar si ya existe
-                repositorioLuchadores.buscarPorIdDocumento(idDocumento).ifPresentOrElse(
-                        existente -> {
-                            System.out.println("Actualizando luchador existente: " + idDocumento);
-                            luchador.setId(existente.id());
-                            repositorioLuchadores.guardar(luchador);
-                        },
-                        () -> {
-                            System.out.println("Creando nuevo luchador: " + idDocumento);
-                            repositorioLuchadores.guardar(luchador);
-                        });
-
-                System.out.println("✓ Metadatos guardados en PostgreSQL");
-                System.out.println("  - Nombre: " + luchador.nombre());
-                System.out.println("  - Nacionalidad: " + luchador.nacionalidad());
-                System.out.println("  - Categoría: " + luchador.nombreCategoriaPeso());
-                System.out.println("  - Estilo: " + luchador.descripcionEstilosPelea());
-            }
+            repositorioLuchadores.guardar(guardado);
+            System.out.println("✓ Metadatos guardados en PostgreSQL");
+            System.out.println("  - Nombre: " + guardado.nombre());
+            System.out.println("  - Nacionalidad: " + guardado.nacionalidad());
+            System.out.println("  - Categoría: " + guardado.nombreCategoriaPeso());
+            System.out.println("  - Estilo: " + guardado.descripcionEstilosPelea());
 
             System.out.println("======================================\n");
 
@@ -139,9 +141,12 @@ public class ServicioExtraccionMetadatos {
 
             JsonNode json = conversorJson.readTree(respuestaLimpia);
 
+            String nombre = extractorNombre.nombreExplicito(textoCompleto)
+                    .orElse(obtenerTextoONulo(json, "nombre"));
+
             Luchador.LuchadorBuilder constructor = Luchador.builder()
                     .idDocumento(idDocumento)
-                    .nombre(obtenerTextoONulo(json, "nombre"))
+                    .nombre(nombre)
                     .apodo(obtenerTextoONulo(json, "apodo"))
                     .nacionalidad(obtenerTextoONulo(json, "nacionalidad"))
                     .categoriaPeso(obtenerTextoONulo(json, "categoriaPeso"))
@@ -167,8 +172,7 @@ public class ServicioExtraccionMetadatos {
             // Validación mínima
             if (luchador.nombre() == null || luchador.nombre().trim().isEmpty()) {
                 System.err.println("⚠️ No se pudo extraer el nombre del peleador, usando alternativo");
-                // Intentar extraer nombre del texto con regex simple
-                luchador.setNombre(extraerNombreAlternativo(textoCompleto, idDocumento));
+                luchador.setNombre(extractorNombre.nombreAlternativo(textoCompleto, idDocumento));
             }
 
             return normalizadorMetadatos.normalizar(luchador, textoCompleto);
@@ -178,7 +182,7 @@ public class ServicioExtraccionMetadatos {
             // Crear luchador mínimo con nombre extraído del idDocumento
             Luchador alternativo = Luchador.builder()
                     .idDocumento(idDocumento)
-                    .nombre(extraerNombreAlternativo(textoCompleto, idDocumento))
+                    .nombre(extractorNombre.nombreAlternativo(textoCompleto, idDocumento))
                     .build();
             return normalizadorMetadatos.normalizar(alternativo, textoCompleto);
         }
@@ -243,30 +247,4 @@ public class ServicioExtraccionMetadatos {
         return null;
     }
 
-    private String extraerNombreAlternativo(String texto, String idDocumento) {
-        // Intentar encontrar patrón "Name:" o líneas con nombres propios
-        Pattern patronNombre = Pattern
-                .compile("(?i)(?:nombre|luchador|peleador)\\s*:?\\s*([A-Z][a-z]+\\s+[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?)");
-        Matcher coincidencia = patronNombre.matcher(texto);
-        if (coincidencia.find()) {
-            return coincidencia.group(1).trim();
-        }
-
-        // Alternativa: usar idDocumento formateado con capitalización simple
-        String[] palabras = idDocumento.replaceAll("-", " ")
-                .replaceAll("profile", "")
-                .trim()
-                .split("\\s+");
-
-        StringBuilder resultado = new StringBuilder();
-        for (String palabra : palabras) {
-            if (!palabra.isEmpty()) {
-                resultado.append(Character.toUpperCase(palabra.charAt(0)))
-                        .append(palabra.substring(1).toLowerCase())
-                        .append(" ");
-            }
-        }
-
-        return resultado.toString().trim();
-    }
 }

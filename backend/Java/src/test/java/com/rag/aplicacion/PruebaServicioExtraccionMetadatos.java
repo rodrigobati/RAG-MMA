@@ -46,7 +46,8 @@ class PruebaServicioExtraccionMetadatos {
                 repositorio,
                 modeloLenguaje,
                 normalizador,
-                new CriterioPerfilLuchador());
+                new CriterioPerfilLuchador(),
+                new ExtractorNombreLuchador());
         lenient().when(normalizador.normalizar(any(Luchador.class), anyString()))
                 .thenAnswer(invocacion -> invocacion.getArgument(0));
     }
@@ -104,7 +105,9 @@ class PruebaServicioExtraccionMetadatos {
         when(repositorio.buscarPorIdDocumento("merab"))
                 .thenReturn(Optional.of(existente));
 
-        servicio.extraerYGuardarMetadatosLuchador("merab", "Perfil");
+        servicio.extraerYGuardarMetadatosLuchador(
+                "merab",
+                "Merab Dvalishvili – Perfil técnico y competitivo");
 
         ArgumentCaptor<Luchador> captor = ArgumentCaptor.forClass(Luchador.class);
         verify(repositorio).guardar(captor.capture());
@@ -113,12 +116,71 @@ class PruebaServicioExtraccionMetadatos {
     }
 
     @Test
+    void unaRecargaNoDegradaLosMetadatosExistentes() throws Exception {
+        responder("""
+                {
+                  "nombre":"cuya identidad competitiva",
+                  "nacionalidad":"Georgia",
+                  "categoriaPeso":"Featherweight",
+                  "fechaNacimiento":null,
+                  "estiloPelea":null,
+                  "notas":null
+                }
+                """);
+        Luchador existente = Luchador.builder()
+                .id(7L)
+                .idDocumento("ilia")
+                .nombre("cuya identidad competitiva")
+                .fechaNacimiento(LocalDate.of(1997, 7, 21))
+                .nacionalidad("Georgia")
+                .categoriaPeso("Featherweight")
+                .estiloPelea("Grappler/Striker/Wrestler")
+                .notas("Presión constante y boxeo técnico")
+                .build();
+        when(repositorio.buscarPorIdDocumento("ilia"))
+                .thenReturn(Optional.of(existente));
+
+        servicio.extraerYGuardarMetadatosLuchador(
+                "ilia",
+                "Ilia Topuria – Perfil técnico y competitivo\nNacionalidad: Georgia\nCategoría: Featherweight");
+
+        ArgumentCaptor<Luchador> captor = ArgumentCaptor.forClass(Luchador.class);
+        verify(repositorio).guardar(captor.capture());
+        Luchador guardado = captor.getValue();
+        assertEquals(7L, guardado.id());
+        assertEquals("Ilia Topuria", guardado.nombre());
+        assertEquals(LocalDate.of(1997, 7, 21), guardado.fechaNacimiento());
+        assertEquals("Grappler/Striker/Wrestler", guardado.descripcionEstilosPelea());
+        assertEquals("Presión constante y boxeo técnico", guardado.notas());
+    }
+
+    @Test
+    void priorizaElNombreDelEncabezadoSobreUnaFraseDevueltaPorElModelo() throws Exception {
+        responder("""
+                {
+                  "nombre":"cuya identidad competitiva",
+                  "categoriaPeso":"Featherweight",
+                  "estiloPelea":"Striker"
+                }
+                """);
+        when(repositorio.buscarPorIdDocumento("ilia-nuevo"))
+                .thenReturn(Optional.empty());
+
+        servicio.extraerYGuardarMetadatosLuchador(
+                "ilia-nuevo",
+                "Ilia Topuria – Perfil técnico y competitivo");
+
+        ArgumentCaptor<Luchador> captor = ArgumentCaptor.forClass(Luchador.class);
+        verify(repositorio).guardar(captor.capture());
+        assertEquals("Ilia Topuria", captor.getValue().nombre());
+    }
+
+    @Test
     void noGuardaUnaExtraccionInsuficiente() throws Exception {
         responder("{\"nombre\":\"Nombre aislado\"}");
 
         servicio.extraerYGuardarMetadatosLuchador("aislado", "Texto sin datos");
 
-        verify(repositorio, never()).buscarPorIdDocumento(anyString());
         verify(repositorio, never()).guardar(any());
     }
 

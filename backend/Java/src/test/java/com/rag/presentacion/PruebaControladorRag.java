@@ -27,7 +27,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
@@ -255,11 +257,11 @@ class PruebaControladorRag {
                 .andExpect(jsonPath("$.estado").value("ok"))
                 .andExpect(jsonPath("$.idDocumento").value("ilia"))
                 .andExpect(jsonPath("$.dominio").value("MMA"))
-                .andExpect(jsonPath("$.ruta").isNotEmpty());
+                .andExpect(jsonPath("$.ruta").doesNotExist());
 
         ArgumentCaptor<Path> rutaTemporal = ArgumentCaptor.forClass(Path.class);
         verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("ilia"), eq("Topuria.PDF"));
-        Files.deleteIfExists(rutaTemporal.getValue());
+        assertFalse(Files.exists(rutaTemporal.getValue()));
     }
 
     @Test
@@ -274,7 +276,24 @@ class PruebaControladorRag {
 
         ArgumentCaptor<Path> rutaTemporal = ArgumentCaptor.forClass(Path.class);
         verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("ilia"), eq("perfil.bin"));
-        Files.deleteIfExists(rutaTemporal.getValue());
+        assertFalse(Files.exists(rutaTemporal.getValue()));
+    }
+
+    @Test
+    void eliminaElTemporalAunqueLaIngestaFalle() throws Exception {
+        MockMultipartFile archivo = new MockMultipartFile(
+                "archivo", "perfil.pdf", "application/pdf", "%PDF".getBytes());
+        doThrow(new IllegalStateException("fallo durante la ingesta"))
+                .when(servicioIngesta)
+                .ingerirPdf(any(Path.class), eq("fallo"), eq("perfil.pdf"));
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> controlador.subirPdf(archivo, "fallo"));
+
+        ArgumentCaptor<Path> rutaTemporal = ArgumentCaptor.forClass(Path.class);
+        verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("fallo"), eq("perfil.pdf"));
+        assertFalse(Files.exists(rutaTemporal.getValue()));
     }
 
     @Test
@@ -297,7 +316,7 @@ class PruebaControladorRag {
         controlador.subirPdf(sinNombre, "sin-nombre");
         ArgumentCaptor<Path> rutaTemporal = ArgumentCaptor.forClass(Path.class);
         verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("sin-nombre"), eq(null));
-        Files.deleteIfExists(rutaTemporal.getValue());
+        assertFalse(Files.exists(rutaTemporal.getValue()));
     }
 
     @Test

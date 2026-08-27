@@ -100,24 +100,27 @@ public class ControladorRag {
         }
 
         Path temporal = Files.createTempFile("carga-", ".pdf");
-        try (InputStream entrada = archivo.getInputStream()) {
-            Files.copy(entrada, temporal, StandardCopyOption.REPLACE_EXISTING);
+        try {
+            try (InputStream entrada = archivo.getInputStream()) {
+                Files.copy(entrada, temporal, StandardCopyOption.REPLACE_EXISTING);
+            }
+
+            System.out.println("Archivo guardado temporalmente en: " + temporal);
+            servicioIngesta.ingerirPdf(temporal, idDocumento, archivo.getOriginalFilename());
+
+            System.out.println("\n======================================");
+            System.out.println("=== SUBIDA E INGESTA EXITOSA ===");
+            System.out.println("======================================\n");
+
+            respuesta.put("estado", "ok");
+            respuesta.put("mensaje", "Perfil de MMA ingerido correctamente: " + idDocumento);
+            respuesta.put("dominio", DOMINIO);
+            respuesta.put("tipoDocumento", TIPO_DOCUMENTO);
+            respuesta.put("idDocumento", idDocumento);
+            return ResponseEntity.ok(respuesta);
+        } finally {
+            Files.deleteIfExists(temporal);
         }
-
-        System.out.println("Archivo guardado en: " + temporal);
-        servicioIngesta.ingerirPdf(temporal, idDocumento, archivo.getOriginalFilename());
-
-        System.out.println("\n======================================");
-        System.out.println("=== SUBIDA E INGESTA EXITOSA ===");
-        System.out.println("======================================\n");
-
-        respuesta.put("estado", "ok");
-        respuesta.put("mensaje", "Perfil de MMA ingerido correctamente: " + idDocumento);
-        respuesta.put("dominio", DOMINIO);
-        respuesta.put("tipoDocumento", TIPO_DOCUMENTO);
-        respuesta.put("idDocumento", idDocumento);
-        respuesta.put("ruta", temporal.toString());
-        return ResponseEntity.ok(respuesta);
     }
 
     @PostMapping("/consultar")

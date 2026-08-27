@@ -1,6 +1,7 @@
 package com.rag.aplicacion;
 
 import com.rag.aplicacion.modelo.FragmentoRecuperado;
+import com.rag.aplicacion.modelo.ResultadoValidacionDocumental;
 import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.aplicacion.puerto.GeneradorVectores;
 import com.rag.aplicacion.puerto.ModeloLenguaje;
@@ -10,32 +11,29 @@ import org.springframework.stereotype.Service;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @Service
 public class ServicioConsultaDocumental {
     private static final String RESPUESTA_INSUFICIENTE =
             "No hay información suficiente en los documentos proporcionados.";
-    private static final Pattern REFERENCIA_CITA =
-            Pattern.compile("\\[(C\\d+)]", Pattern.CASE_INSENSITIVE);
+    private static final int LONGITUD_MAXIMA_PASAJE = 500;
 
     private final GeneradorVectores generadorVectores;
     private final AlmacenDocumental almacenDocumental;
     private final ModeloLenguaje modeloLenguaje;
+    private final ValidadorRespuestaDocumental validadorRespuesta;
 
     public ServicioConsultaDocumental(
             GeneradorVectores generadorVectores,
             AlmacenDocumental almacenDocumental,
-            ModeloLenguaje modeloLenguaje) {
+            ModeloLenguaje modeloLenguaje,
+            ValidadorRespuestaDocumental validadorRespuesta) {
         this.generadorVectores = generadorVectores;
         this.almacenDocumental = almacenDocumental;
         this.modeloLenguaje = modeloLenguaje;
+        this.validadorRespuesta = validadorRespuesta;
     }
 
     public RespuestaConsulta consultar(String pregunta, int k) throws Exception {
@@ -77,7 +75,7 @@ public class ServicioConsultaDocumental {
         int utilizados = 0;
 
         for (FragmentoRecuperado fragmento : fragmentosRecuperados) {
-            String texto = fragmento.texto();
+            String texto = fragmento.texto() == null ? "" : fragmento.texto();
             String idDocumento = fragmento.idDocumento();
             int pagina = fragmento.pagina();
             int indiceFragmento = fragmento.indiceFragmento();
@@ -152,7 +150,78 @@ public class ServicioConsultaDocumental {
                         + utilizados
                         + "/"
                         + fragmentosRecuperados.size());
-        String instruccion = """
+        if (citas.isEmpty()) {
+            return new RespuestaConsulta(RESPUESTA_INSUFICIENTE, List.of());
+        }
+
+        String instruccion = construirInstruccion(
+                pregunta,
+                contexto.toString(),
+                false);
+
+        mostrarInstruccion(instruccion, contexto.length());
+
+        String respuesta = modeloLenguaje
+                .generarRespuesta(instruccion)
+                .contenido()
+                .trim();
+
+        if (respuesta.isBlank() || esRespuestaInsuficiente(respuesta)) {
+            System.out.println(
+                    "La primera generación no aprovechó el contexto; "
+                            + "se solicita una revisión guiada");
+            String instruccionRevision = construirInstruccion(
+                    pregunta,
+                    contexto.toString(),
+                    true);
+            respuesta = modeloLenguaje
+                    .generarRespuesta(instruccionRevision)
+                    .contenido()
+                    .trim();
+        }
+
+        if (respuesta.isBlank() || esRespuestaInsuficiente(respuesta)) {
+            return respuestaConPasajesRecuperados(citas);
+        }
+
+        ResultadoValidacionDocumental validacion =
+                validadorRespuesta.validar(respuesta, citas);
+        if (!validacion.verificable()) {
+            System.err.println(
+                    "La respuesta generada no contiene afirmaciones verificables; "
+                            + "se devuelven los pasajes recuperados");
+            return respuestaConPasajesRecuperados(citas);
+        }
+
+        System.out.println("\n=== RESPUESTA VERIFICADA ===");
+        System.out.println(validacion.respuesta());
+        System.out.println(
+                "\nCitas recuperadas: "
+                        + citas.size()
+                        + " | Citas respaldadas: "
+                        + validacion.citas().size());
+        System.out.println("=== FIN DE TRAZABILIDAD ===\n");
+
+        return new RespuestaConsulta(
+                validacion.respuesta(),
+                validacion.citas());
+    }
+
+    private String construirInstruccion(
+            String pregunta,
+            String contexto,
+            boolean revisionGuiada) {
+        String indicacionRevision = revisionGuiada
+                ? """
+                REVISIÓN GUIADA:
+                - Ya se recuperaron pasajes relacionados con la pregunta. Revisalos uno por uno.
+                - No declares ausencia de información sólo porque ningún pasaje responda todo por sí solo.
+                - Para una pregunta amplia, enumerá por separado cada característica explícitamente respaldada.
+                - Si al menos un pasaje permite responder una parte, respondé esa parte y no inventes el resto.
+                """
+                : "";
+
+        return """
                 Eres un asistente de análisis técnico. REGLAS ESTRICTAS:
 
                 1. Basá tu respuesta EXCLUSIVAMENTE en la información del CONTEXTO proporcionado.
@@ -165,6 +234,10 @@ public class ServicioConsultaDocumental {
                 8. Si el CONTEXTO no contiene información suficiente, responde exactamente:
                    "No hay información suficiente en los documentos proporcionados." y no agregues citas.
                 9. Responde en español de forma clara y precisa.
+                10. Escribí una sola afirmación factual por línea y colocá sus citas en esa misma línea.
+                11. No escribas introducciones, conclusiones ni encabezados que contengan datos sin citas.
+
+                %s
 
                 Pregunta: %s
 
@@ -172,8 +245,10 @@ public class ServicioConsultaDocumental {
                 %s
 
                 Respuesta basada únicamente en el contexto anterior:
-                """.formatted(pregunta, contexto.toString());
+                """.formatted(indicacionRevision, pregunta, contexto);
+    }
 
+    private void mostrarInstruccion(String instruccion, int longitudContexto) {
         System.out.println("\n=== INSTRUCCIÓN ENVIADA AL LLM ===");
         System.out.println(
                 "Longitud total: "
@@ -181,7 +256,7 @@ public class ServicioConsultaDocumental {
                         + " caracteres");
         System.out.println(
                 "Longitud del contexto: "
-                        + contexto.length()
+                        + longitudContexto
                         + " caracteres");
         System.out.println("\nInstrucción completa:");
         System.out.println(
@@ -189,83 +264,30 @@ public class ServicioConsultaDocumental {
                         ? instruccion.substring(0, 1500)
                                 + "\n... [truncada]"
                         : instruccion);
-
-        String respuesta = modeloLenguaje
-                .generarRespuesta(instruccion)
-                .contenido()
-                .trim();
-        if (esRespuestaInsuficiente(respuesta)) {
-            respuesta = RESPUESTA_INSUFICIENTE;
-        }
-
-        List<Cita> citasSeleccionadas =
-                seleccionarCitas(respuesta, citas);
-        if (citasSeleccionadas.isEmpty()
-                && !citas.isEmpty()
-                && !esRespuestaInsuficiente(respuesta)) {
-            String idsRecuperados = citas.stream()
-                    .map(Cita::id)
-                    .map(id -> "[" + id + "]")
-                    .reduce(
-                            (izquierdo, derecho) ->
-                                    izquierdo + " " + derecho)
-                    .orElse("");
-            respuesta +=
-                    "\n\nFuentes recuperadas "
-                            + "(sin referencias explícitas del modelo): "
-                            + idsRecuperados;
-            citasSeleccionadas = List.copyOf(citas);
-        }
-
-        System.out.println("\n=== RESPUESTA DEL LLM ===");
-        System.out.println(respuesta);
-        System.out.println(
-                "\nCitas recuperadas: "
-                        + citas.size()
-                        + " | Citas referenciadas: "
-                        + citasSeleccionadas.size());
-        System.out.println("=== FIN DE TRAZABILIDAD ===\n");
-
-        return new RespuestaConsulta(respuesta, citasSeleccionadas);
     }
 
-    private List<Cita> seleccionarCitas(
-            String respuesta,
-            List<Cita> candidatas) {
-        if (respuesta == null
-                || respuesta.isBlank()
-                || candidatas.isEmpty()
-                || esRespuestaInsuficiente(respuesta)) {
-            return List.of();
+    private RespuestaConsulta respuestaConPasajesRecuperados(List<Cita> citas) {
+        StringBuilder respuesta = new StringBuilder(
+                "No se pudo generar una síntesis completamente respaldada. "
+                        + "Estos son los pasajes recuperados más relacionados:\n");
+        for (Cita cita : citas) {
+            respuesta.append("\n- «")
+                    .append(limitarPasaje(cita.texto()))
+                    .append("» [")
+                    .append(cita.id())
+                    .append("]");
         }
+        return new RespuestaConsulta(respuesta.toString(), citas);
+    }
 
-        Map<String, Cita> porId = new LinkedHashMap<>();
-        for (Cita cita : candidatas) {
-            porId.put(cita.id().toUpperCase(Locale.ROOT), cita);
-        }
-
-        LinkedHashSet<Cita> seleccionadas = new LinkedHashSet<>();
-        Matcher coincidencia = REFERENCIA_CITA.matcher(respuesta);
-        while (coincidencia.find()) {
-            Cita cita = porId.get(
-                    coincidencia.group(1).toUpperCase(Locale.ROOT));
-            if (cita != null) {
-                seleccionadas.add(cita);
-            } else {
-                System.err.println(
-                        "Referencia desconocida generada por el modelo: ["
-                                + coincidencia.group(1)
-                                + "]");
-            }
-        }
-        return List.copyOf(seleccionadas);
+    private String limitarPasaje(String texto) {
+        String normalizado = texto.replaceAll("\\s+", " ").trim();
+        return normalizado.length() <= LONGITUD_MAXIMA_PASAJE
+                ? normalizado
+                : normalizado.substring(0, LONGITUD_MAXIMA_PASAJE) + "…";
     }
 
     private boolean esRespuestaInsuficiente(String respuesta) {
-        if (respuesta == null) {
-            return false;
-        }
-
         String normalizada = Normalizer.normalize(
                         respuesta,
                         Normalizer.Form.NFD)

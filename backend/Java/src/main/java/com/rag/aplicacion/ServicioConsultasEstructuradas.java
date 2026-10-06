@@ -60,7 +60,7 @@ public class ServicioConsultasEstructuradas {
             return resultadoMejorado;
         }
 
-        System.out.println("⚠️ No se pudo interpretar la consulta estructurada");
+        System.out.println("Advertencia: no se pudo interpretar la consulta estructurada");
         System.out.println("======================================\n");
         return new ResultadoConsultaEstructurada(
                 "No se pudo interpretar la consulta estructurada. Por favor reformula la pregunta.",
@@ -84,7 +84,7 @@ public class ServicioConsultasEstructuradas {
         }
         // Si es un listado completo, mostrar encabezado simple
         else if (descripcionConsulta.toLowerCase().contains("listado")) {
-            constructorRespuesta.append("📋 ").append(descripcionConsulta).append(" (").append(luchadores.size())
+            constructorRespuesta.append(descripcionConsulta).append(" (").append(luchadores.size())
                     .append(" peleador(es)):\n\n");
         } else {
             constructorRespuesta.append("Resultados para: ").append(descripcionConsulta).append("\n\n");

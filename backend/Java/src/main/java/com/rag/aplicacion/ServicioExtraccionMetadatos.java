@@ -65,7 +65,7 @@ public class ServicioExtraccionMetadatos {
             }
 
             repositorioLuchadores.guardar(guardado);
-            System.out.println("✓ Metadatos guardados en PostgreSQL");
+            System.out.println("Metadatos guardados en PostgreSQL");
             System.out.println("  - Nombre: " + guardado.nombre());
             System.out.println("  - Nacionalidad: " + guardado.nacionalidad());
             System.out.println("  - Categoría: " + guardado.nombreCategoriaPeso());
@@ -74,7 +74,7 @@ public class ServicioExtraccionMetadatos {
             System.out.println("======================================\n");
 
         } catch (Exception excepcion) {
-            System.err.println("⚠️ Error extrayendo metadatos: " + excepcion.getMessage());
+            System.err.println("Advertencia: error extrayendo metadatos: " + excepcion.getMessage());
             excepcion.printStackTrace();
             // No fallar la ingesta completa si falla la extracción
         }
@@ -171,7 +171,7 @@ public class ServicioExtraccionMetadatos {
 
             // Validación mínima
             if (luchador.nombre() == null || luchador.nombre().trim().isEmpty()) {
-                System.err.println("⚠️ No se pudo extraer el nombre del peleador, usando alternativo");
+                System.err.println("Advertencia: no se pudo extraer el nombre del peleador; se usa el alternativo");
                 luchador.setNombre(extractorNombre.nombreAlternativo(textoCompleto, idDocumento));
             }
 
@@ -227,7 +227,7 @@ public class ServicioExtraccionMetadatos {
         try {
             return LocalDate.parse(valor);
         } catch (DateTimeParseException excepcion) {
-            System.err.println("⚠️ No se pudo interpretar " + campo + ": " + valor);
+            System.err.println("Advertencia: no se pudo interpretar " + campo + ": " + valor);
             return null;
         }
     }

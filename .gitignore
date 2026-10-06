@@ -21,6 +21,11 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
 
 # Configuración local y secretos
 .env
@@ -32,10 +37,24 @@ pnpm-debug.log*
 .idea/
 .vscode/
 .bolt/
+.copilot/
+.codex/
+.claude/
+.cursor/
+*.code-workspace
 *.swp
 *.swo
 .DS_Store
 Thumbs.db
+
+# Informes y cachés adicionales
+repomix-output.*
+bitacoras/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+.coverage
+htmlcov/
 
 # Copias y archivos empaquetados
 *.zip

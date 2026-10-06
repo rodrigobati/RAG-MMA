@@ -1,5 +1,7 @@
 package com.rag.infraestructura.ollama;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rag.aplicacion.modelo.RespuestaGenerada;
 import com.rag.infraestructura.ClienteHttp;
 import com.rag.infraestructura.ollama.dto.RespuestaOllama;
@@ -50,5 +52,12 @@ class PruebaClienteOllama {
         assertEquals("llama3.1", captor.getValue().modelo());
         assertEquals("Instrucción", captor.getValue().instruccion());
         assertFalse(captor.getValue().transmitir());
+
+        JsonNode solicitudJson = new ObjectMapper()
+                .valueToTree(captor.getValue());
+        assertEquals(3, solicitudJson.size());
+        assertEquals("llama3.1", solicitudJson.path("model").asText());
+        assertEquals("Instrucción", solicitudJson.path("prompt").asText());
+        assertFalse(solicitudJson.path("stream").asBoolean());
     }
 }

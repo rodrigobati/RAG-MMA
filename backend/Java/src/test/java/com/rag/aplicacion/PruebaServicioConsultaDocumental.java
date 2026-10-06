@@ -2,17 +2,13 @@ package com.rag.aplicacion;
 
 import com.rag.aplicacion.modelo.FragmentoRecuperado;
 import com.rag.aplicacion.modelo.RespuestaGenerada;
-import com.rag.aplicacion.modelo.ResultadoValidacionDocumental;
 import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.aplicacion.puerto.GeneradorVectores;
 import com.rag.aplicacion.puerto.ModeloLenguaje;
-import com.rag.dto.Cita;
 import com.rag.dto.RespuestaConsulta;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -21,9 +17,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
@@ -34,15 +30,19 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class PruebaServicioConsultaDocumental {
 
+    private static final String FORTALEZA_TOPURIA =
+            "La principal fortaleza táctica de Ilia Topuria es la capacidad "
+                    + "de castigar errores mínimos.";
+    private static final String USO_DE_LA_FORTALEZA =
+            "Topuria aprovecha una mala lectura de distancia, un cambio de postura "
+                    + "o un paso mal ubicado para conectar golpes de alto impacto.";
+
     @Mock
     private GeneradorVectores generadorVectores;
     @Mock
     private AlmacenDocumental almacenDocumental;
     @Mock
     private ModeloLenguaje modeloLenguaje;
-    @Mock
-    private ValidadorRespuestaDocumental validadorRespuesta;
-
     private ServicioConsultaDocumental servicio;
 
     @BeforeEach
@@ -51,145 +51,74 @@ class PruebaServicioConsultaDocumental {
                 generadorVectores,
                 almacenDocumental,
                 modeloLenguaje,
-                validadorRespuesta);
+                new ValidadorRespuestaDocumental());
     }
 
     @Test
-    void devuelveSoloLaRespuestaYLasCitasAprobadasPorElValidador()
+    void generaUnaRespuestaYConservaSolamenteLasCitasRecuperadas()
             throws Exception {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada(
-                        "Afirmación uno [C1].\nAfirmación dos [C2]."));
-        when(validadorRespuesta.validar(anyString(), anyList()))
-                .thenAnswer(invocacion -> {
-                    List<Cita> citas = invocacion.getArgument(1);
-                    return new ResultadoValidacionDocumental(
-                            "- Afirmación dos [C2].",
-                            List.of(citas.get(1)),
-                            true);
-                });
+                        "Topuria aprovecha errores de distancia para conectar "
+                                + "golpes de alto impacto [C2]."));
 
-        RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
+        RespuestaConsulta respuesta = servicio.consultar(
+                "¿Cómo aprovecha Topuria los errores de distancia?",
+                3);
 
-        assertEquals("- Afirmación dos [C2].", respuesta.respuesta());
+        assertEquals(
+                "- Topuria aprovecha errores de distancia para conectar "
+                        + "golpes de alto impacto. [C2]",
+                respuesta.respuesta());
         assertEquals(1, respuesta.citas().size());
         assertEquals("C2", respuesta.citas().get(0).id());
+
+        ArgumentCaptor<String> instruccion = ArgumentCaptor.forClass(String.class);
+        verify(modeloLenguaje, times(1))
+                .generarRespuesta(instruccion.capture());
+        assertTrue(instruccion.getValue().contains(
+                "Pregunta: ¿Cómo aprovecha Topuria los errores de distancia?"));
+        assertTrue(instruccion.getValue().contains(FORTALEZA_TOPURIA));
+        assertTrue(instruccion.getValue().contains(USO_DE_LA_FORTALEZA));
+        assertTrue(instruccion.getValue().contains("[C1] Documento: topuria.pdf"));
+        assertTrue(instruccion.getValue().contains("[C2] Documento: topuria.pdf"));
+        assertFalse(instruccion.getValue().contains("\"afirmaciones\""));
     }
 
     @Test
-    @SuppressWarnings("unchecked")
-    void reintentaCuandoLaPrimeraGeneracionIgnoraContextoRelevante()
+    void devuelvePasajesSiLaGeneracionNoProduceAfirmacionesVerificables()
             throws Exception {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
-                .thenReturn(
-                        new RespuestaGenerada(
-                                "No hay información suficiente en los documentos."),
-                        new RespuestaGenerada(
-                                "La presión está descrita en el perfil [C1]."));
-        when(validadorRespuesta.validar(anyString(), anyList()))
-                .thenAnswer(invocacion -> new ResultadoValidacionDocumental(
-                        "- La presión está descrita en el perfil [C1].",
-                        List.of(((List<Cita>) invocacion.getArgument(1)).get(0)),
-                        true));
-
+                .thenReturn(new RespuestaGenerada(
+                        "No hay información suficiente en los documentos proporcionados."));
         RespuestaConsulta respuesta = servicio.consultar(
                 "¿Cuáles son sus fortalezas?",
                 3);
 
-        assertTrue(respuesta.respuesta().contains("presión"));
-        assertEquals(List.of("C1"), respuesta.citas().stream().map(Cita::id).toList());
-
-        ArgumentCaptor<String> instrucciones = ArgumentCaptor.forClass(String.class);
-        verify(modeloLenguaje, times(2)).generarRespuesta(instrucciones.capture());
-        assertTrue(instrucciones.getAllValues().get(1).contains("REVISIÓN GUIADA"));
-    }
-
-    @Test
-    void devuelvePasajesCuandoElModeloInsisteEnQueNoHayInformacion()
-            throws Exception {
-        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
-        when(modeloLenguaje.generarRespuesta(anyString()))
-                .thenReturn(new RespuestaGenerada(
-                        "Los documentos no contienen información suficiente."));
-
-        RespuestaConsulta respuesta = servicio.consultar("pregunta amplia", 3);
-
-        assertTrue(respuesta.respuesta().startsWith(
-                "No se pudo generar una síntesis completamente respaldada."));
-        assertTrue(respuesta.respuesta().contains("«Texto de A» [C1]"));
+        assertTrue(respuesta.respuesta().contains("pasajes recuperados"));
         assertEquals(2, respuesta.citas().size());
-        verify(modeloLenguaje, times(2)).generarRespuesta(anyString());
-        verify(validadorRespuesta, never()).validar(anyString(), anyList());
+        verify(modeloLenguaje).generarRespuesta(anyString());
     }
 
     @Test
-    void devuelvePasajesCuandoLaRespuestaNoSuperaLaVerificacion()
+    void devuelvePasajesCuandoLaRespuestaUsaUnaCitaNoRecuperada()
             throws Exception {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada(
-                        "Afirmación asociada a una cita incorrecta [C1]."));
-        when(validadorRespuesta.validar(anyString(), anyList()))
-                .thenReturn(ResultadoValidacionDocumental.noVerificable());
+                        "Afirmación asociada a una cita inexistente [C9]."));
 
         RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
 
-        assertFalse(respuesta.respuesta().contains("cita incorrecta"));
+        assertFalse(respuesta.respuesta().contains("cita inexistente"));
         assertTrue(respuesta.respuesta().contains("pasajes recuperados"));
         assertEquals(2, respuesta.citas().size());
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {
-            "No hay información en los documentos.",
-            "No hay mención en el documento.",
-            "No se menciona en documentos.",
-            "Los documentos no contienen información relevante."
-    })
-    @SuppressWarnings("unchecked")
-    void reconoceVariantesDeRechazoYSolicitaRevision(String rechazo)
-            throws Exception {
-        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
-        when(modeloLenguaje.generarRespuesta(anyString()))
-                .thenReturn(
-                        new RespuestaGenerada(rechazo),
-                        new RespuestaGenerada("Dato respaldado [C1]."));
-        when(validadorRespuesta.validar(anyString(), anyList()))
-                .thenAnswer(invocacion -> new ResultadoValidacionDocumental(
-                        "- Dato respaldado [C1].",
-                        List.of(((List<Cita>) invocacion.getArgument(1)).get(0)),
-                        true));
-
-        assertEquals(
-                "- Dato respaldado [C1].",
-                servicio.consultar("pregunta", 3).respuesta());
-        verify(modeloLenguaje, times(2)).generarRespuesta(anyString());
-    }
-
     @Test
-    @SuppressWarnings("unchecked")
-    void reintentaTambienUnaRespuestaEnBlanco() throws Exception {
-        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
-        when(modeloLenguaje.generarRespuesta(anyString()))
-                .thenReturn(
-                        new RespuestaGenerada("  "),
-                        new RespuestaGenerada("Dato respaldado [C1]."));
-        when(validadorRespuesta.validar(anyString(), anyList()))
-                .thenAnswer(invocacion -> new ResultadoValidacionDocumental(
-                        "- Dato respaldado [C1].",
-                        List.of(((List<Cita>) invocacion.getArgument(1)).get(0)),
-                        true));
-
-        assertEquals(
-                "- Dato respaldado [C1].",
-                servicio.consultar("pregunta", 3).respuesta());
-    }
-
-    @Test
-    void devuelvePasajesSiElSegundoIntentoTambienQuedaEnBlanco()
-            throws Exception {
+    void devuelvePasajesAnteUnaRespuestaEnBlanco() throws Exception {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada("  "));
@@ -197,18 +126,21 @@ class PruebaServicioConsultaDocumental {
         RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
 
         assertTrue(respuesta.respuesta().contains("pasajes recuperados"));
-        verify(validadorRespuesta, never()).validar(anyString(), anyList());
+        verify(modeloLenguaje).generarRespuesta(anyString());
     }
 
     @Test
     void enviaIdsEstructuradosALaBusquedaVectorial() throws Exception {
-        List<String> idsPermitidos = List.of("doc-a");
+        List<String> idsPermitidos = List.of("topuria");
         prepararRecuperacion(idsPermitidos, fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
-                .thenReturn(new RespuestaGenerada("Respuesta [C1]."));
-        aprobarPrimeraCita();
+                .thenReturn(new RespuestaGenerada(
+                        "Topuria castiga errores mínimos [C1]."));
 
-        servicio.consultar("pregunta filtrada", 3, idsPermitidos);
+        servicio.consultar(
+                "¿Cuál es la principal fortaleza de Topuria?",
+                3,
+                idsPermitidos);
 
         verify(almacenDocumental).buscar(
                 any(float[].class),
@@ -219,27 +151,33 @@ class PruebaServicioConsultaDocumental {
     @Test
     void omiteFragmentosVaciosLimitaPorKYCompletaCamposOpcionales()
             throws Exception {
+        String perfilExtenso = (
+                "Topuria controla la distancia corta y mantiene una postura equilibrada. "
+        ).repeat(30);
         List<FragmentoRecuperado> resultados = List.of(
                 fragmento(
                         "vacio", "doc-vacio", "", 1, 1,
                         10, 30, 0.5, "   "),
                 fragmento(
-                        "largo", "doc-largo", "", 2, 3,
-                        null, null, 0.9, "x".repeat(1700)),
+                        "perfil-topuria", "topuria-perfil", "", 2, 3,
+                        null, null, 0.9, perfilExtenso),
                 fragmento(
-                        "extra", "doc-extra", "extra.pdf", 3, 1,
-                        10, 30, 0.8, "No debe usarse"));
+                        "extra", "topuria-extra", "topuria-extra.pdf", 3, 1,
+                        10, 30, 0.8,
+                        "Topuria ajusta su estrategia durante el combate."));
         prepararRecuperacion(List.of(), resultados, 1);
         when(modeloLenguaje.generarRespuesta(anyString()))
-                .thenReturn(new RespuestaGenerada("Respuesta extensa [C1]."));
-        aprobarPrimeraCita();
+                .thenReturn(new RespuestaGenerada(
+                        "Topuria controla la distancia corta [C1]."));
 
-        RespuestaConsulta respuesta = servicio.consultar("pregunta", 1);
+        RespuestaConsulta respuesta = servicio.consultar(
+                "¿Cómo controla Topuria la distancia?",
+                1);
 
         assertEquals(1, respuesta.citas().size());
-        assertEquals("doc-largo", respuesta.citas().get(0).nombreFuente());
-        assertEquals(null, respuesta.citas().get(0).caracterInicio());
-        assertEquals(null, respuesta.citas().get(0).caracterFin());
+        assertEquals("topuria-perfil", respuesta.citas().get(0).nombreFuente());
+        assertNull(respuesta.citas().get(0).caracterInicio());
+        assertNull(respuesta.citas().get(0).caracterFin());
     }
 
     @Test
@@ -253,25 +191,30 @@ class PruebaServicioConsultaDocumental {
                 respuesta.respuesta());
         assertTrue(respuesta.citas().isEmpty());
         verify(modeloLenguaje, never()).generarRespuesta(anyString());
-        verify(validadorRespuesta, never()).validar(anyString(), anyList());
     }
 
     @Test
     void limitaLaLongitudDeLosPasajesDeRespaldo() throws Exception {
+        String pasajeLargo = (
+                "Topuria mantiene el control de la distancia y castiga errores mínimos. "
+        ).repeat(20).trim();
         prepararRecuperacion(
                 List.of(),
                 List.of(fragmento(
-                        "largo", "doc-largo", "largo.pdf", 1, 1,
-                        0, 700, 0.9, "x".repeat(700))),
+                        "perfil-largo", "topuria", "topuria.pdf", 1, 1,
+                        0, pasajeLargo.length(), 0.9, pasajeLargo)),
                 1);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada(
-                        "No hay información en los documentos."));
+                        "No hay información suficiente en los documentos proporcionados."));
+        RespuestaConsulta respuesta = servicio.consultar(
+                "¿Qué información contiene el perfil de Topuria?",
+                1);
 
-        RespuestaConsulta respuesta = servicio.consultar("pregunta", 1);
-
-        assertTrue(respuesta.respuesta().contains("x".repeat(500) + "…» [C1]"));
-        assertFalse(respuesta.respuesta().contains("x".repeat(501)));
+        assertTrue(respuesta.respuesta().contains(
+                pasajeLargo.substring(0, 500) + "…» [C1]"));
+        assertFalse(respuesta.respuesta().contains(
+                pasajeLargo.substring(0, 501)));
     }
 
     @Test
@@ -290,16 +233,29 @@ class PruebaServicioConsultaDocumental {
                 respuesta.respuesta());
     }
 
-    @SuppressWarnings("unchecked")
-    private void aprobarPrimeraCita() {
-        when(validadorRespuesta.validar(anyString(), anyList()))
-                .thenAnswer(invocacion -> {
-                    List<Cita> citas = invocacion.getArgument(1);
-                    return new ResultadoValidacionDocumental(
-                            "- Respuesta extensa [C1].",
-                            List.of(citas.get(0)),
-                            true);
-                });
+    @Test
+    void recorreLaGeneracionYLaValidacionDeUnaRespuestaMultiparte()
+            throws Exception {
+        prepararRecuperacion(List.of(), fragmentosRecuperados(), 2);
+        when(modeloLenguaje.generarRespuesta(anyString()))
+                .thenReturn(new RespuestaGenerada("""
+                        La principal fortaleza táctica de Topuria es castigar errores mínimos [C1].
+                        La utiliza aprovechando errores de distancia, postura o posición [C2].
+                        """));
+
+        RespuestaConsulta respuesta = servicio.consultar(
+                "¿Cuál es la principal fortaleza de Topuria y cómo la utiliza?",
+                2);
+
+        assertEquals(
+                """
+                - La principal fortaleza táctica de Topuria es castigar errores mínimos. [C1]
+                - La utiliza aprovechando errores de distancia, postura o posición. [C2]""",
+                respuesta.respuesta());
+        assertEquals(
+                List.of("C1", "C2"),
+                respuesta.citas().stream().map(cita -> cita.id()).toList());
+        verify(modeloLenguaje, times(1)).generarRespuesta(anyString());
     }
 
     private void prepararRecuperacion(
@@ -318,11 +274,11 @@ class PruebaServicioConsultaDocumental {
     private List<FragmentoRecuperado> fragmentosRecuperados() {
         return List.of(
                 fragmento(
-                        "punto-a", "doc-a", "a.pdf", 1, 2,
-                        10, 30, 0.91, "Texto de A"),
+                        "topuria-fortaleza", "topuria", "topuria.pdf", 2, 1,
+                        120, 220, 0.91, FORTALEZA_TOPURIA),
                 fragmento(
-                        "punto-b", "doc-b", "doc-b.pdf", 2, 1,
-                        10, 30, 0.82, "Texto de B"));
+                        "topuria-aplicacion", "topuria", "topuria.pdf", 2, 2,
+                        221, 380, 0.82, USO_DE_LA_FORTALEZA));
     }
 
     private FragmentoRecuperado fragmento(

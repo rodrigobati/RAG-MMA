@@ -336,7 +336,7 @@ public class NormalizadorMetadatosLuchador {
         luchador.actualizarRecord(record);
 
         if (desgloseInconsistente) {
-            System.err.println("⚠️ Desglose de victorias inconsistente; se descartan sus componentes");
+            System.err.println("Advertencia: desglose de victorias inconsistente; se descartan sus componentes");
         }
     }
 
@@ -418,7 +418,7 @@ public class NormalizadorMetadatosLuchador {
     }
 
     private void descartar(String campo, Object valor, String razon) {
-        System.err.println("⚠️ Metadatos descartados [" + campo + "=" + valor + "]: " + razon);
+        System.err.println("Advertencia: metadatos descartados [" + campo + "=" + valor + "]: " + razon);
     }
 
     private record DefinicionPais(String canonico, List<String> alias) {

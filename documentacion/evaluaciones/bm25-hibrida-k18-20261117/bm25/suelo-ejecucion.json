@@ -1,0 +1,36 @@
+{
+  "modalidad": "bm25",
+  "pregunta": "suelo",
+  "http": 200,
+  "segundos_http": 4.806,
+  "intentos": 1,
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "capturas/03-instruccion.txt",
+      "respuesta": "capturas/03-respuesta.txt"
+    },
+    {
+      "tipo": "generacion",
+      "instruccion": "capturas/04-instruccion.txt",
+      "respuesta": "capturas/04-respuesta.txt"
+    }
+  ],
+  "fragmentos_contexto": 18,
+  "perfiles_contexto": {
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+    "topuria-prueba": 2,
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 2
+  },
+  "citas_api": 18,
+  "perfiles_citas_api": {
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+    "topuria-prueba": 2,
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 2
+  },
+  "devolucion_de_pasajes": true
+}

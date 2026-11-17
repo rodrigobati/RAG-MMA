@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Python: errores"
+  short_description: "Diagnosticar fallos y disponibilidad de los vectores"
+  default_prompt: "Usá $rag-mma-python-errores para resolver el problema de errores o disponibilidad solicitado en RAG-MMA."

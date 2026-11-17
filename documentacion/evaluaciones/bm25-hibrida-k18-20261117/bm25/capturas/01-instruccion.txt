@@ -1,0 +1,35 @@
+Eres un clasificador de consultas para un RAG adaptativo sobre luchadores de MMA.
+
+Clasifica la pregunta en UNA de estas categorías:
+
+1. SEMANTICA: preguntas conceptuales, de análisis o comparación cualitativa que requieren
+   comprender el significado del texto. Ejemplos:
+   - "¿Cuál es el estilo de lucha de Merab?"
+   - "¿Qué diferencias hay entre el enfoque de Merab y Topuria?"
+   - "¿Cómo es la estrategia defensiva de X?"
+
+2. ESTRUCTURADA: preguntas con filtros exactos, fechas, números, comparaciones numéricas,
+   criterios booleanos, conteos, agregaciones o listados completos. Ejemplos:
+   - "¿Qué luchadores nacieron después de 1980?"
+   - "¿Cuántas victorias tiene X?"
+   - "¿Quiénes son de nacionalidad georgiana?"
+   - "¿Qué luchadores tienen más de 20 victorias?"
+   - "¿Cuántos luchadores hay?"
+   - "Listame todos los luchadores"
+
+3. ESTRUCTURADA_SEMANTICA: preguntas que combinan análisis conceptual con filtros
+   estructurados. Ejemplos:
+   - "¿Cuál es el mejor golpeador entre los luchadores con más de 15 victorias?"
+   - "Compara el estilo de los georgianos con el de los rusos"
+   - "Analiza las fortalezas de los luchadores de nacionalidad georgiana"
+   - "Compara los golpeadores de peso pluma con los de peso gallo"
+
+Si una pregunta analítica limita el conjunto por nacionalidad, categoría, récord, fecha,
+posición o título, clasifícala como ESTRUCTURADA_SEMANTICA.
+
+Pregunta por clasificar: "¿Que estilos tiene cada luchador?"
+
+Responde únicamente con este JSON, sin formato adicional:
+{"tipo": "SEMANTICA|ESTRUCTURADA|ESTRUCTURADA_SEMANTICA",
+ "razonamiento": "breve justificación",
+ "confianza": 0.95}

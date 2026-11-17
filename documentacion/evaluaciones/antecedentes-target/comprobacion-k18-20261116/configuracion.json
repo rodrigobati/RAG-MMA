@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-11-16T21:48:06.774928-03:00",
+  "proveedor": "gemini",
+  "modelo": "gemini-3.5-flash-lite",
+  "k": 18,
+  "modo": "VECTORIAL",
+  "coleccion": "docs_chunks",
+  "fragmentos": 55,
+  "vectorizador": "sentence-transformers/all-MiniLM-L6-v2",
+  "dimensiones": 384,
+  "distancia": "Cosine",
+  "umbral": 0.2,
+  "corpus_sha256": "e35a80a33cd350d65fccf1713407ea7eb4ebfbdb574db412be1521ccaea32316",
+  "jar_sha256": "fd4196c0075562b65caf75459c28174c734255960fcc9e7399da2a93481b4056",
+  "referencia_k6": "backend\\Java\\target\\prueba-cinco-perfiles-gemini-20261106-220201"
+}

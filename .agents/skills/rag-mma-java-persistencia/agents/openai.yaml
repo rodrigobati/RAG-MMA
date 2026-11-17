@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Java: persistencia"
+  short_description: "Trabajar con JPA, filtros y límites transaccionales"
+  default_prompt: "Usá $rag-mma-java-persistencia para resolver el cambio de persistencia solicitado en RAG-MMA."

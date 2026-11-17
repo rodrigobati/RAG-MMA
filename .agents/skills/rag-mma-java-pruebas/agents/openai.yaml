@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Java: pruebas"
+  short_description: "Crear y diagnosticar pruebas Java con JUnit y Mockito"
+  default_prompt: "Usá $rag-mma-java-pruebas para comprobar el comportamiento solicitado del backend Java de RAG-MMA."

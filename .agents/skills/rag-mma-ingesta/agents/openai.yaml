@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: ingesta documental"
+  short_description: "Modificar ingesta, fragmentación y metadatos del RAG"
+  default_prompt: "Usá $rag-mma-ingesta para resolver el cambio de ingesta documental solicitado en RAG-MMA."

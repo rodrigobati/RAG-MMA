@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Docker: configuración"
+  short_description: "Configurar Compose, imágenes y comunicación de servicios"
+  default_prompt: "Usá $rag-mma-docker-configuracion para resolver el cambio de configuración Docker solicitado en RAG-MMA."

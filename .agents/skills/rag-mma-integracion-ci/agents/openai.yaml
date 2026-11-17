@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: automatización y CI"
+  short_description: "Automatizar verificaciones con resultados comprobables"
+  default_prompt: "Usá $rag-mma-integracion-ci para resolver la automatización de verificaciones solicitada en RAG-MMA."

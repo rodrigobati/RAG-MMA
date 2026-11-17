@@ -1,7 +1,7 @@
 services:
   # Base de datos vectorial
   qdrant:
-    image: qdrant/qdrant:latest
+    image: qdrant/qdrant:${QDRANT_VERSION:-v1.20.0}
     restart: unless-stopped
     ports:
       - "6333:6333"
@@ -92,7 +92,17 @@ services:
       - "8080:8080"
     environment:
       - QDRANT_HOST=http://qdrant:6333
+      - QDRANT_COLECCION=${QDRANT_COLECCION:-docs_chunks}
       - QDRANT_DIMENSIONES=${QDRANT_DIMENSIONES:-384}
+      - QDRANT_DISTANCIA=${QDRANT_DISTANCIA:-Cosine}
+      - QDRANT_UMBRAL_PUNTUACION=${QDRANT_UMBRAL_PUNTUACION:-0.2}
+      - RAG_MODO_RECUPERACION=${RAG_MODO_RECUPERACION:-VECTORIAL}
+      - RAG_LIMITE_VECTORIAL=${RAG_LIMITE_VECTORIAL:-30}
+      - RAG_LIMITE_LEXICO=${RAG_LIMITE_LEXICO:-30}
+      - RAG_CONSTANTE_RRF=${RAG_CONSTANTE_RRF:-60}
+      - RAG_BM25_SATURACION=${RAG_BM25_SATURACION:-1.2}
+      - RAG_BM25_NORMALIZACION=${RAG_BM25_NORMALIZACION:-0.75}
+      - RAG_TIEMPO_QDRANT_SEGUNDOS=${RAG_TIEMPO_QDRANT_SEGUNDOS:-10}
       - URL_VECTORES=http://servicio-vectores:9000/generar-vectores
       - OLLAMA_URL=http://ollama:11434/api/generate
       - OLLAMA_MODEL=llama3.1:8b-instruct-q4_K_M

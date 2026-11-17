@@ -1,5 +1,6 @@
 package com.rag.infraestructura;
 
+import com.rag.error.ExcepcionServicioExterno;
 import com.rag.infraestructura.vectores.dto.RespuestaVectores;
 import com.rag.infraestructura.vectores.dto.SolicitudVectores;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,6 +14,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -77,10 +79,18 @@ class PruebaClienteVectoresSemanticos {
                 any(SolicitudVectores.class),
                 eq(RespuestaVectores.class)))
                 .thenReturn(new RespuestaVectores(
-                        List.of(List.of(0.1f, 0.2f, 0.3f))));
+                        List.of(List.of(0.1f, 0.2f))));
 
         float[] resultado = cliente.generarVector("consulta");
 
-        assertArrayEquals(new float[]{0.1f, 0.2f, 0.3f}, resultado);
+        assertArrayEquals(new float[]{0.1f, 0.2f}, resultado);
+    }
+
+    @Test
+    void unaConsultaSinVectorEsUnFalloDelProveedor() throws Exception {
+        when(clienteHttp.enviarPostJson(any(), any(SolicitudVectores.class), eq(RespuestaVectores.class)))
+                .thenReturn(new RespuestaVectores(List.of()));
+
+        assertThrows(ExcepcionServicioExterno.class, () -> cliente.generarVector("consulta"));
     }
 }

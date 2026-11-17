@@ -1,0 +1,3 @@
+{"tipo": "SEMANTICA",
+ "razonamiento": "La pregunta pide una descripción conceptual de los estilos de lucha sin aplicar ningún filtro estructurado específico (como nacionalidad, récord o fecha).",
+ "confianza": 0.98}

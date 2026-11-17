@@ -1,5 +1,6 @@
 package com.rag.aplicacion;
 
+import com.rag.aplicacion.modelo.AlcanceDocumental;
 import com.rag.aplicacion.modelo.ClasificacionConsulta;
 import com.rag.dto.RespuestaConsulta;
 import com.rag.aplicacion.modelo.ResultadoConsultaEstructurada;
@@ -64,7 +65,7 @@ public class OrquestadorConsultas {
             String pregunta,
             int k) throws Exception {
         System.out.println(
-                "\nEjecutando búsqueda SEMÁNTICA (RAG vectorial)...");
+                "\nEjecutando consulta documental...");
         try {
             return servicioDocumental.consultar(pregunta, k);
         } catch (Exception excepcion) {
@@ -107,7 +108,7 @@ public class OrquestadorConsultas {
             if (resultadoEstructurado.idsDocumentos().isEmpty()) {
                 System.out.println(
                         "La consulta estructurada no encontró luchadores; "
-                                + "se omite la búsqueda vectorial");
+                                + "se omite la recuperación documental");
                 return new RespuestaConsulta(
                         resultadoEstructurado.respuesta(),
                         List.of());
@@ -121,7 +122,7 @@ public class OrquestadorConsultas {
                     servicioDocumental.consultar(
                             pregunta,
                             k,
-                            resultadoEstructurado.idsDocumentos());
+                            AlcanceDocumental.soloDocumentos(resultadoEstructurado.idsDocumentos()));
 
             String respuestaCombinada = combinarResultados(
                     resultadoEstructurado.respuesta(),
@@ -129,7 +130,8 @@ public class OrquestadorConsultas {
 
             return new RespuestaConsulta(
                     respuestaCombinada,
-                    respuestaSemantica.citas());
+                    respuestaSemantica.citas(),
+                    respuestaSemantica.recuperacion());
         } catch (Exception excepcion) {
             System.err.println(
                     "Error en consulta estructurada-semántica: "

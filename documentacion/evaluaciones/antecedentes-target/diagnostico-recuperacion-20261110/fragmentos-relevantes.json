@@ -1,0 +1,29 @@
+[
+  {
+    "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f1",
+    "vectorial": 37,
+    "coseno": 0.3244468,
+    "bm25": 14,
+    "scoreBm25": 1.9133226,
+    "hibrida": 24,
+    "scoreRrf": 0.013513513513513514
+  },
+  {
+    "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f3",
+    "vectorial": 36,
+    "coseno": 0.32880652,
+    "bm25": 22,
+    "scoreBm25": 1.5685886,
+    "hibrida": 29,
+    "scoreRrf": 0.012195121951219513
+  },
+  {
+    "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f4",
+    "vectorial": 18,
+    "coseno": 0.39583337,
+    "bm25": 20,
+    "scoreBm25": 1.5931054,
+    "hibrida": 17,
+    "scoreRrf": 0.02532051282051282
+  }
+]

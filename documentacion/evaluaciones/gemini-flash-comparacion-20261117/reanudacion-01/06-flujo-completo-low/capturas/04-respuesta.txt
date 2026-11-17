@@ -1,0 +1,3 @@
+{"tipo": "SEMANTICA",
+ "razonamiento": "La pregunta es de carácter conceptual y busca comprender una descripción técnica específica dentro del texto, sin involucrar filtros numéricos, listas completas ni restricciones estructuradas.",
+ "confianza": 0.95}

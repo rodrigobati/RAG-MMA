@@ -1,0 +1,16 @@
+{
+  "query": {
+    "text": {
+      "query": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+      "scoring": {
+        "bm25": {
+          "b": 0.75,
+          "k": 1.2
+        }
+      }
+    }
+  },
+  "using": "text",
+  "with_payload": true,
+  "limit": 55
+}

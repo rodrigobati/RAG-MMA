@@ -1,0 +1,17 @@
+{
+  "intercambio" : 1,
+  "url" : "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "metodo" : "POST",
+  "sha256_cuerpo" : "16d9a50e2fc785e2d68eb5c4fec1337b577b729e6f76176399ab06d68588f228",
+  "bytes_cuerpo" : 3247,
+  "cabeceras" : {
+    "Accept-Encoding" : [ "gzip" ],
+    "Api-Revision" : [ "2026-05-20" ],
+    "Connection" : [ "Keep-Alive" ],
+    "Content-Length" : [ "3247" ],
+    "Content-Type" : [ "application/json; charset=utf-8" ],
+    "Host" : [ "generativelanguage.googleapis.com" ],
+    "User-Agent" : [ "okhttp/4.12.0" ],
+    "x-goog-api-key" : [ "[OCULTA]" ]
+  }
+}

@@ -1,0 +1,11 @@
+--- control-tres-pasajes
++++ 01-extraccion
+@@ -10,7 +10,7 @@
+ - Si no hay información suficiente, respondé exactamente:
+   "No hay información suficiente en los documentos proporcionados."
+ 
+-Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
++Pregunta: ¿Qué dice el CONTEXTO sobre el juego de suelo de Topuria y, por separado, sobre el de Pavlovich? Extraé los datos de cada luchador sin compararlos.
+ 
+ CONTEXTO:
+ [C5] Documento: topuria.pdf | ID documento: topuria-prueba | Página: 2 | Fragmento: 3

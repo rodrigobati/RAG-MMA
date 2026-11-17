@@ -84,10 +84,10 @@ class PruebaControladorRag {
     void rechazaKFueraDelRangoPermitido() throws Exception {
         simuladorMvc.perform(post("/consultar")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"pregunta\":\"Pregunta válida\",\"k\":16}"))
+                        .content("{\"pregunta\":\"Pregunta válida\",\"k\":19}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.codigo").value("ERROR_VALIDACION"))
-                .andExpect(jsonPath("$.mensaje").value("k: k no puede ser mayor a 15"));
+                .andExpect(jsonPath("$.mensaje").value("k: k no puede ser mayor a 18"));
     }
 
     @Test
@@ -114,16 +114,16 @@ class PruebaControladorRag {
     }
 
     @Test
-    void respetaUnKValidoExplicito() throws Exception {
-        when(orquestadorConsultas.procesarConsulta("Pregunta válida", 5))
+    void admiteElLimiteSuperiorDeDieciochoFragmentos() throws Exception {
+        when(orquestadorConsultas.procesarConsulta("Pregunta válida", 18))
                 .thenReturn(new RespuestaConsulta("respuesta", List.of()));
 
         simuladorMvc.perform(post("/consultar")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"pregunta\":\"Pregunta válida\",\"k\":5}"))
+                        .content("{\"pregunta\":\"Pregunta válida\",\"k\":18}"))
                 .andExpect(status().isOk());
 
-        verify(orquestadorConsultas).procesarConsulta("Pregunta válida", 5);
+        verify(orquestadorConsultas).procesarConsulta("Pregunta válida", 18);
     }
 
     @Test

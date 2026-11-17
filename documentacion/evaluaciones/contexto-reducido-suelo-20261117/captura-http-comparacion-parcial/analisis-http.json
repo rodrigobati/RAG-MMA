@@ -1,0 +1,68 @@
+{
+  "tipo": "Inspeccion del intercambio HTTP capturado y comparacion exacta con entradas y salida del adaptador",
+  "http": 200,
+  "estado_proveedor": "completed",
+  "modelo_proveedor": "gemini-3.5-flash-lite",
+  "caracteres_input": 3029,
+  "bytes_json_solicitud": 3202,
+  "tokens_reportados_por_proveedor": {
+    "total_tokens": 776,
+    "total_input_tokens": 766,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 766
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 10,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 766
+  },
+  "tipos_pasos_proveedor": [
+    "thought",
+    "model_output"
+  ],
+  "cantidad_bloques_model_output": 1,
+  "cantidad_textos_en_todo_el_json": 1,
+  "textos_model_output": [
+    "No hay información suficiente en los documentos proporcionados."
+  ],
+  "paso_thought_sin_texto": true,
+  "explicacion_textual_de_abstencion_disponible": false,
+  "resultado_validacion": {
+    "referencias_aceptadas": [],
+    "abstencion_literal": true,
+    "verificable_segun_codigo": false,
+    "tipo_comprobacion": "Formato y referencias; no comprueba respaldo semántico",
+    "texto_aceptado": ""
+  },
+  "conclusion": "En esta llamada la solicitud contiene el contexto completo y el adaptador conserva todos los textos recibidos. La abstencion ya esta en la respuesta del proveedor; no se determino su motivo interno.",
+  "invariantes": {
+    "mensaje_local_identico_al_control": true,
+    "input_enviado_identico_al_mensaje_local": true,
+    "pregunta_original_presente_en_input": true,
+    "pasajes_completos_presentes_en_input": {
+      "C5": true,
+      "C12": true,
+      "C17": true
+    },
+    "cantidad_bloques_documentales_enviados": 3,
+    "referencias_bloques_enviados": [
+      "C5",
+      "C12",
+      "C17"
+    ],
+    "modelo_enviado_igual_al_control": true,
+    "store_enviado": false,
+    "hash_cuerpo_solicitud_coincide": true,
+    "hash_cuerpo_respuesta_descomprimido_coincide": true,
+    "texto_adaptador_igual_a_todos_los_textos_model_output": true,
+    "todos_los_textos_del_json_son_los_que_leyo_el_adaptador": true,
+    "salida_es_abstencion_literal": true,
+    "cuerpo_respuesta_no_requirio_ocultar_credencial": true,
+    "cabecera_clave_oculta": true,
+    "intercambios_http_observados": 1
+  }
+}

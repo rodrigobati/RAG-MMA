@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "de entrada, presión o cierre. No busca volumen alto; construye la pelea a partir \nde golpes selectivos con impacto decisivo. En grappling, su estilo es ofensivo, orientado a \nfinalizaciones rápidas y transiciones eficientes que evitan quedar atrapado en defensa \nprolongada. \n4. Habilidades específicas \nTopuria se caracteriza por su precisión. Su golpeo corto tiene una sincronización exacta con \nlos desplazamientos del oponente, lo que le permite conectar sin necesidad de intercambios \nextensos. Posee un control corporal muy alto: mantiene equilibrio incluso en situaciones de \ncolisión y sabe"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "9. Identidad competitiva \nSergei Pavlovich representa el arquetipo del knockout artist puro: un peleador que combina \npotencia extrema, presión inmediata y la capacidad de definir peleas en segundos. Su \nidentidad competitiva está centrada en la agresión y el control del espacio mediante striking \npesado. Dentro del corpus funciona como referencia del estilo explosivo de peso pesado, \nútil para contrastar con peleadores tácticos, grapplers dominantes o strikers de volumen."
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "ente, la clave sería cortar trayectorias y no permitir retrocesos amplios. Frente a \nstrikers explosivos como Ilia Topuria, mantener cabeza baja y entradas limpias sería \nesencial para evitar golpes decisivos en corta distancia. Contra peleadores mixtos como \nArman Tsarukyan, la batalla giraría en torno a quién impone las transiciones y el control \ninicial. Ante presionadores como Merab Dvalishvili, el choque sería entre control posicional \ncontra volumen y resistencia."
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "9. Identidad competitiva \nKhabib Nurmagomedov representa el arquetipo del dominador posicional: un peleador que \nreduce progresivamente las opciones del rival mediante presión, estructura y un grappling \ndiseñado para desgastar. Su identidad competitiva se sostiene en la inevitabilidad de su \nestilo y en la eficiencia con la que lo ejecuta. Dentro del corpus funciona como uno de los \npilares del análisis grappler, fundamental para comparar estilos explosivos, técnicos o \nhíbridos y para evaluar cómo distintos enfoques interactúan con un estilo de control \nabsoluto."
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "derribos sólida, basada en equilibrio, control de caderas y gestión del clinch. Además, su \ncardio le permite mantener intercambio técnico sostenido sin perder precisión. \n5. Fortalezas tácticas \nSu principal fortaleza táctica es la capacidad de controlar el ritmo del combate. Puede \npelear a un ritmo alto sin perder orden, o puede ralentizar la pelea para forzar al rival a \ntomar decisiones incómodas. Esta capacidad de dictar el tempo lo vuelve extremadamente \ndifícil de leer. Además, su versatilidad le permite enfrentar strikers puros, grapplers \nofensivos y peleadores híbridos sin necesidad"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "sin exponerse tanto como otros peleadores explosivos. Aunque rara vez utiliza grappling \nofensivo, su defensa en pie es razonable, priorizando mantener peleas en distancia donde \nsu striking puede decidir. \n5. Fortalezas tácticas \nSu principal fortaleza táctica es el impacto inmediato. Pavlovich convierte el primer minuto \nde pelea en un territorio extremadamente peligroso para cualquier oponente. Su presión \nobliga a retroceder, y cuando el rival retrocede sin control, sus golpes lineales encuentran \nblancos limpios. La combinación de jab potente y manos explosivas lo hace particularmente \nef"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "rol ni precisión \ndesde temprano, puede verse obligado a perseguir intercambios donde sus ventajas \ndisminuyen. \n7. Análisis técnico general \nEn striking, Topuria se mueve en líneas cortas, combinando desplazamientos eficientes con \ngolpes tensos que salen de la guardia sin preparación visible. Su mano derecha es su \nherramienta principal, pero su gancho izquierdo y sus uppercuts cortos cumplen la función \nde castigar entradas desordenadas. En grappling, su transición de pie a suelo es fluida y \nagresiva: conecta golpes duros que obligan al rival a defenderse alto, y desde allí toma \nángulos p"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "ón de la pelea. \n6. Debilidades y limitaciones \nAunque su defensa es buena, cuando se ve obligado a retroceder demasiado tiende a \nperder parte de su precisión en el striking. Su estilo funciona mejor cuando él dicta el ritmo; \nsi un oponente logra presionarlo constantemente o ralentizar sus entradas, Tsarukyan \npuede tener dificultades para establecer su juego. Otra limitación es que, al explotar mucho \nlas transiciones, a veces deja espacios breves que rivales explosivos pueden aprovechar si \nanticipan correctamente los cambios de nivel o los desplazamientos laterales. \n7. Análisis técnico g"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    }
+  ]
+}

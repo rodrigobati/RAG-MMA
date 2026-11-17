@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Python: contratos"
+  short_description: "Definir contratos FastAPI y compatibilidad con Java"
+  default_prompt: "Usá $rag-mma-python-api para resolver el cambio de contrato del servicio vectorial solicitado en RAG-MMA."

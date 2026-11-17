@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "derecha, son herramientas principales en su ofensiva. Su movilidad es \ndirecta: pasos hacia adelante, control del centro y posicionamiento agresivo para disminuir \nlas opciones defensivas del rival. \n4. Habilidades específicas \nPavlovich combina potencia con velocidad, un rasgo distintivo en peso pesado. Su jab es \nuna de sus armas más eficientes: rápido, largo y lo suficientemente potente como para \ngenerar daño real. Sus combinaciones cortas, generalmente uno-dos o cruzados tensos, \nsalen sin telegráfico y pueden derribar incluso con golpes parciales. Además, su capacidad \npara mantener pre"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "ientan demasiado en retrocesos lineales o guardia \nalta estática. En escenarios donde el rival mezcla grappling o clinch persistente, su estilo \npuede verse interrumpido, ya que no es un especialista en defensa prolongada contra \nderribos o presión en corto. \n7. Análisis técnico general \nEn striking utiliza combinaciones directas y limpias, apoyadas en un jab fuerte que establece \nel ritmo inicial. Sus golpes nacen desde postura firme y un eje vertical estable, lo que le \npermite generar potencia sin comprometer demasiado su equilibrio. Su defensa suele \nbasarse en distancia, guardia alta y re"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "y cuándo apoyar la ofensiva en \ngolpes cortos o en fintas que obligan al oponente a reaccionar. Posee una defensa de"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "s derribos le permiten imponer su ritmo \ncasi siempre. Además, su control en el suelo evita que el rival pueda generar ofensiva real, \nya que incluso pequeñas aperturas son cerradas de inmediato mediante presión superior y \ngolpes cortos. Su estilo convierte cada minuto de pelea en un proceso de desgaste \nacumulado. \n6. Debilidades y limitaciones \nAunque su striking funcional le permite crear oportunidades de entrada, no es un área \ndiseñada para sostener intercambios prolongados. Rivales con golpes lineales precisos \npueden complicarlo antes de que establezca contacto. Además, si un oponente"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "ntado a \nimponer una dinámica en la que él decide cuándo se intercambia, cuándo se derriba y \ncuándo se acelera el ritmo. \n2. Trayectoria y evolución \nArman Tsarukyan nació en Georgia, pero se mudó a Rusia siendo muy chico, donde realizó \nprácticamente toda su formación deportiva. Ese entorno, marcado por escuelas de sambo, \nwrestling y sistemas mixtos de combate, influyó directamente en su estilo temprano, que \ncombina agarres dinámicos, transiciones rápidas y un enfoque físico disciplinado. Con el \ntiempo incorporó entrenamiento en distintas disciplinas de striking y desarrolló un estilo más"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "técnicas del sambo adaptadas para MMA, con dominio de montada, control lateral, media \nguardia aplastada y la famosa secuencia de “trap the legs” para reducir movilidad del rival. \nSu cardio es consistente y su resistencia física le permite sostener presión intensa por \nlargos tramos. \n5. Fortalezas tácticas \nSu principal fortaleza táctica es la inevitabilidad de su estilo. Khabib reduce las opciones del \noponente a defender sin descanso, lo que genera desgaste físico y mental. Su clinch, su \ncapacidad para cerrar distancia y su precisión en los derribos le permiten imponer su ritmo \ncasi siem"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "Arman Tsarukyan – Perfil técnico y \ncompetitivo \nFecha de nacimiento: 1996-10-11 \n1. Introducción general \nArman Tsarukyan es un peleador que se caracteriza por integrar de manera equilibrada \nelementos del sambo, el wrestling y un striking en avance diseñado para controlar el ritmo \nde la pelea. Compite en la división de peso ligero, donde se destaca por su movilidad, su \ncapacidad de mezclar golpes con entradas limpias y un control posicional sólido que le \npermite alternar entre presión y contraataque. Su estilo es versátil y adaptable, orientado a \nimponer una dinámica en la que él decide"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "to, evitando intercambios fijos. Su \nestilo, al ser completo, le permite competir bien contra perfiles variados, siempre que pueda \ncontrolar el ritmo y la dirección del combate."
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    }
+  ]
+}

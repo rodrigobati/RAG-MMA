@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "incipio: llevar la pelea a su terreno y forzar al \noponente a defenderse sin descanso. A medida que avanzó en su carrera, su estilo se \nvolvió aún más eficiente, reduciendo errores y perfeccionando detalles en las transiciones y \nel control en el suelo. \n3. Estilo de combate \nEl estilo de Khabib se articula alrededor de derribos insistentes, clinch agresivo y control \naplastante desde arriba. No se conforma con un solo derribo; si el rival se levanta, vuelve a \nderribarlo. Si defiende, cambia ángulos. Si intenta escapar, transforma esa reacción en una \noportunidad de transición. Su striking es"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "ntentos de derribo que nacen desde ángulos poco predecibles. No depende \nexclusivamente del wrestling ni del striking; su fortaleza es la transición entre ambos. Busca \nmantener al rival adivinando, alternando ritmo y dirección. En pie trabaja con combinaciones \nrápidas, desplazamientos cortos y cambios de nivel súbitos. En el grappling, se siente \ncómodo tanto en el control superior como en las transiciones laterales, priorizando \nposiciones donde puede desgastar sin quedar expuesto. \n4. Habilidades específicas"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "Alexander Volkanovski – Perfil técnico y \ncompetitivo \nFecha de nacimiento: 1988-04-19 \n1. Introducción general \nAlexander Volkanovski es un peleador cuya identidad competitiva se sostiene en una \ncombinación de eficiencia táctica, gestión precisa de la distancia y una capacidad \nexcepcional para neutralizar los puntos fuertes del rival. Compite en el peso pluma y se ha \ndestacado por su habilidad para imponer un ritmo inteligente, mantener control estructural \nen los intercambios y ejecutar ajustes técnicos en tiempo real. Su estilo mezcla \ndesplazamientos calculados, presión selectiva y una"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "e que establezca contacto. Además, si un oponente logra cortar \nsus entradas repetidamente o mantener distancia amplia, su estilo pierde parte de su inercia \ninicial. Su juego depende de cerrar distancia; si el rival logra evitar ese primer paso, puede \nneutralizar temporalmente su plan. Aun así, estas ventanas suelen ser pequeñas, ya que su \npresión tiende a imponerse con el tiempo. \n7. Análisis técnico general \nEn striking utiliza jabs y rectos simples, sumados a fintas cortas que lo ayudan a entrar. No \nbusca intercambiar golpes: busca crear una reacción. En grappling es uno de los ejemplos"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "disciplinas de striking y desarrolló un estilo más \nversátil, integrando su base grappler con desplazamientos fluidos y golpes en movimiento. \nAunque en competencia internacional representa a Armenia, su formación técnica y \ncompetitiva proviene en gran medida de su desarrollo en Rusia. Su llegada a UFC consolidó \neste estilo mixto, permitiéndole afinar ritmo, movilidad y capacidad de adaptación frente a \nrivales de alto nivel. \n \n3. Estilo de combate \nEl estilo de Tsarukyan se basa en la variación constante: combina golpes en movimiento \ncon intentos de derribo que nacen desde ángulos poco pr"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "era en UFC, su evolución se ha caracterizado por la capacidad de \najustar su plan de pelea a mitad del combate y por perfeccionar un sistema de control del \nritmo que minimiza riesgos y maximiza la eficacia de cada acción. \n3. Estilo de combate \nEl estilo de Volkanovski se basa en tomar decisiones precisas mientras controla el espacio. \nNo presiona de forma caótica: avanza y retrocede con intención, buscando posiciones \ndonde pueda castigar sin exponerse. Su striking está compuesto por golpes rectos, fintas \nconstantes y entradas que rompen el timing del rival. Utiliza bien las transiciones en"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "nsa suele \nbasarse en distancia, guardia alta y retrocesos cortos, intentando mantener los intercambios \nen el rango donde su potencia puede surgir. Aunque no utiliza grappling de forma ofensiva, \nsu intención técnica es siempre regresar a pie y mantener la pelea en el espacio donde su \nstriking domina. \n8. Rivalidades significativas y matchups relevantes \nContra grapplers dominantes como Khabib Nurmagomedov en escenarios hipotéticos de \npeso equivalente o ajustado, su vulnerabilidad principal estaría en la defensa del clinch y del \nderribo. Frente a strikers técnicos como Alex Pereira, la pel"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "o del \noponente lo posicionan como uno de los referentes más claros del estilo grappler-posicional \nen MMA. \n2. Trayectoria y evolución \nNacido y formado en Rusia, Khabib creció en un entorno donde el sambo y el wrestling eran \nejes centrales del entrenamiento, moldeando desde temprano su enfoque basado en control \ny presión. A lo largo de su carrera profesional fue refinando su striking hasta convertirlo en \nuna herramienta útil para preparar entradas y romper la estructura defensiva del rival. Su \nevolución se mantuvo siempre en torno a un principio: llevar la pelea a su terreno y forzar al"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    }
+  ]
+}

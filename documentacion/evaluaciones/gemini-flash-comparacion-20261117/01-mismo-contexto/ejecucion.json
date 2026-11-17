@@ -1,0 +1,10 @@
+{
+  "fecha" : "2026-11-17T17:08:40.119962880-03:00",
+  "modelo" : "gemini-3.5-flash",
+  "llamadas_generacion" : 1,
+  "completada" : false,
+  "tipo_error" : "ExcepcionServicioExterno",
+  "mensaje" : "Gemini respondió con estado HTTP 503",
+  "intercambios_http_observados" : 1,
+  "segundos_tramo_medido" : 0.710761164
+}

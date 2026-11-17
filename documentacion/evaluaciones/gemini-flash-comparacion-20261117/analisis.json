@@ -1,0 +1,75 @@
+{
+  "intentos": [
+    {
+      "carpeta": "01-mismo-contexto",
+      "modelo": "gemini-3.5-flash",
+      "fecha": "2026-11-17T17:08:40.119962880-03:00",
+      "http_capturado": 503,
+      "generacion_recibida": false,
+      "segundos_tramo_medido": 0.710761164,
+      "error_adaptador": "Gemini respondió con estado HTTP 503",
+      "error_proveedor": {
+        "message": "gemini-3.5-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+        "code": "service_unavailable"
+      },
+      "solo_cambia_modelo_en_solicitud": true,
+      "hay_respuesta_adaptador": false,
+      "hay_validacion": false
+    },
+    {
+      "carpeta": "01-mismo-contexto-reintento-01",
+      "modelo": "gemini-3.5-flash",
+      "fecha": "2026-11-17T17:09:56.064467536-03:00",
+      "http_capturado": 503,
+      "generacion_recibida": false,
+      "segundos_tramo_medido": 0.609002152,
+      "error_adaptador": "Gemini respondió con estado HTTP 503",
+      "error_proveedor": {
+        "message": "gemini-3.5-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+        "code": "service_unavailable"
+      },
+      "solo_cambia_modelo_en_solicitud": true,
+      "hay_respuesta_adaptador": false,
+      "hay_validacion": false
+    },
+    {
+      "carpeta": "01-mismo-contexto-flash-3-8",
+      "modelo": "gemini-3.8-flash",
+      "fecha": "2026-11-17T17:11:44.121800403-03:00",
+      "http_capturado": null,
+      "generacion_recibida": false,
+      "segundos_tramo_medido": 120.288135818,
+      "error_adaptador": "No se pudo completar la solicitud a Gemini",
+      "error_proveedor": null,
+      "solo_cambia_modelo_en_solicitud": true,
+      "hay_respuesta_adaptador": false,
+      "hay_validacion": false
+    },
+    {
+      "carpeta": "01-mismo-contexto-flash-3-8-reintento-01",
+      "modelo": "gemini-3.8-flash",
+      "fecha": "2026-11-17T17:15:28.047206351-03:00",
+      "http_capturado": null,
+      "generacion_recibida": false,
+      "segundos_tramo_medido": 120.314508973,
+      "error_adaptador": "No se pudo completar la solicitud a Gemini",
+      "error_proveedor": null,
+      "solo_cambia_modelo_en_solicitud": true,
+      "hay_respuesta_adaptador": false,
+      "hay_validacion": false
+    }
+  ],
+  "total_intentos_generacion": 4,
+  "generaciones_recibidas": 0,
+  "http_503_capturados": 2,
+  "errores_transporte_sin_respuesta_capturada": 2,
+  "causa_503_reportada": "Alta demanda; service_unavailable; Retry-After: 30",
+  "interpretacion_fallos_120s": "Compatibles con el limite de lectura de 120 segundos; el adaptador oculta la causa IOException original, por lo que no se afirma un diagnostico de red mas preciso",
+  "comparacion_entre_calidad_de_modelos": "No evaluable: ningun texto de Flash recibido",
+  "consulta_completa_ejecutada": false,
+  "pregunta_sin_respuesta_ejecutada": false,
+  "motivo_no_ejecutar_etapa_2": "No se obtuvo comparacion respaldada en la etapa inicial",
+  "configuracion_cambiada": false,
+  "modelo_persistido": "gemini-3.5-flash-lite",
+  "decision": "Mantener configuracion anterior; no se cumplio la condicion de adopcion del modelo candidato"
+}

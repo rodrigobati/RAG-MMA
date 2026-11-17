@@ -1,10 +1,16 @@
 import { Database, FileCheck2 } from 'lucide-react';
-import { RespuestaConsulta } from '../tipos';
+import { ModoRecuperacion, RespuestaConsulta } from '../tipos';
 import { ListaCitas } from './ListaCitas';
 
 interface PropiedadesPanelRespuesta {
   respuesta: RespuestaConsulta;
 }
+
+const etiquetasRecuperacion: Record<ModoRecuperacion, string> = {
+  VECTORIAL: 'Búsqueda vectorial',
+  LEXICA: 'Búsqueda léxica (BM25)',
+  HIBRIDA: 'Búsqueda híbrida',
+};
 
 const representarRespuesta = (
   textoRespuesta: string,
@@ -75,6 +81,13 @@ export const PanelRespuesta = ({
               : 'Sin fragmentos documentales citados'}
           </span>
         </div>
+
+        {respuesta.recuperacion && (
+          <p className="mb-2 text-xs text-gray-600">
+            {etiquetasRecuperacion[respuesta.recuperacion.modo]}
+            {respuesta.recuperacion.degradada && ' · modo parcial'}
+          </p>
+        )}
 
         <p className="whitespace-pre-wrap leading-relaxed text-gray-900">
           {representarRespuesta(respuesta.respuesta, idsCitas)}

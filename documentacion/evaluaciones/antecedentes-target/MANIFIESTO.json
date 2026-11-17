@@ -1,0 +1,449 @@
+{
+  "motivo": "Conservar evidencias historicas referenciadas al guardar el avance en Git; no se ejecutaron de nuevo las pruebas",
+  "archivos": [
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/configuracion.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/configuracion.json",
+      "bytes": 1079,
+      "sha256": "27bf3c84b3d99c4755376c3c51c033fca166609c0ae5e4405529f41e3c9c17ef"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/estilos-HIBRIDA-tiempo.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/estilos-HIBRIDA-tiempo.json",
+      "bytes": 113,
+      "sha256": "3450b98032de9cf0521ad6146f589f76185613faf0759396672cf4fc6c02e8a5"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/estilos-HIBRIDA.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/estilos-HIBRIDA.json",
+      "bytes": 4300,
+      "sha256": "a4d4a7021995f3d701f400895892ba84437fbc5fd0d49cd90cf229e6615dfc18"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/estilos-LEXICA-tiempo.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/estilos-LEXICA-tiempo.json",
+      "bytes": 112,
+      "sha256": "03e3b9cd64fe707b20dab310bc56a4ec4f8dd57703260cffa2e5a07dc42134df"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/estilos-LEXICA.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/estilos-LEXICA.json",
+      "bytes": 2424,
+      "sha256": "254851e1808bdea6eeaa987a08f7d9cbb6bb547c87386107461d8298080190fc"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/estilos-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/estilos-solicitud.json",
+      "bytes": 61,
+      "sha256": "90cc9a7de98454cdb2e2435f9a811666a5349db1b2c677209f513028975d2497"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/estilos-VECTORIAL-tiempo.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/estilos-VECTORIAL-tiempo.json",
+      "bytes": 115,
+      "sha256": "b6b1582abf282fe63410a49153e8c03f816192e0d8997e61ad8edd20ab7bce42"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/estilos-VECTORIAL.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/estilos-VECTORIAL.json",
+      "bytes": 3678,
+      "sha256": "b6ee327a60a9c15febdacc1b845bba39da12609e64ed774f7c962ca0542ec808"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/HIBRIDA.log",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/HIBRIDA.log",
+      "bytes": 11661,
+      "sha256": "90078b8b4a16bc18cb964c7ddce2c402a2e34770cf630302c07e6f51772450c3"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/LEXICA.log",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/LEXICA.log",
+      "bytes": 10647,
+      "sha256": "6d7a5798447da4d3558f28b30d5d23fad84619386d314cc6ae187f570be923e2"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/RESULTADOS.md",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/RESULTADOS.md",
+      "bytes": 5120,
+      "sha256": "f3721f3e08627dadedee1a6184b5aea54a83febc2c92eb4889b088b5363eaa2a"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/suelo-HIBRIDA-tiempo.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/suelo-HIBRIDA-tiempo.json",
+      "bytes": 111,
+      "sha256": "d4127d7292a81f79334d8b85f5ec90e3fbe52335588d48b0d82e561bbbfd3503"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/suelo-HIBRIDA.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/suelo-HIBRIDA.json",
+      "bytes": 4484,
+      "sha256": "0dce0a353c33ef42ded9fdcd93388a943cb87d31b85d9f9a09714fa6f5dc0ba5"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/suelo-LEXICA-tiempo.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/suelo-LEXICA-tiempo.json",
+      "bytes": 110,
+      "sha256": "6279e7f2a581b555980c6d31cbfd9835c491c394764a6fc3727aa33e1dd9c121"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/suelo-LEXICA.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/suelo-LEXICA.json",
+      "bytes": 3475,
+      "sha256": "22f9af2c3db167b343ade8d70a070f9f7f923150b3bf07e7c6c5eae5587c1784"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/suelo-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/suelo-solicitud.json",
+      "bytes": 107,
+      "sha256": "057eef311397fc4dfabb245b2ecd71e0d5cc286a66450318814bf491962e24cf"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/suelo-VECTORIAL-tiempo.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/suelo-VECTORIAL-tiempo.json",
+      "bytes": 113,
+      "sha256": "668bc4a94525d7f83b85d631b5a42245ed16824fd245cc2d693b56ce74b17c47"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/suelo-VECTORIAL.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/suelo-VECTORIAL.json",
+      "bytes": 3586,
+      "sha256": "6a0fb363fb8f96a3d6e62ff010cd9a6090868644966478c61af421cab7eeabf2"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-20261105-171826/VECTORIAL.log",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-20261105-171826/VECTORIAL.log",
+      "bytes": 5025,
+      "sha256": "ade67810005bf1e8ef5047a75beed12a2916bfb490121dab8c8279da00d933f0"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/configuracion.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/configuracion.json",
+      "bytes": 1967,
+      "sha256": "a9e00f85d4cf8fa66a23de3955005400f08b6d9177d87e09832f1843d5c8b1d0"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/ejecuciones.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/ejecuciones.json",
+      "bytes": 2842,
+      "sha256": "42986f7cfe2acf303998c6f9f2b1102c89c1c490ba07d79dedcac54965769f0b"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-HIBRIDA-intento1.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-HIBRIDA-intento1.json",
+      "bytes": 6698,
+      "sha256": "4bb754c91cce05532ac5e0df80fbc52b27b7e34121dadbaece2bb36ada776645"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-LEXICA-intento1.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-LEXICA-intento1.json",
+      "bytes": 198,
+      "sha256": "163c822093a69cfa2ee3bd8eaec2815b8d20b7ffc0f263eb524046a560788c00"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-LEXICA-intento2.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-LEXICA-intento2.json",
+      "bytes": 6803,
+      "sha256": "95a30330744cc410639a0b88ccfa720b683d07392676e84a1875bd432d4bda66"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-solicitud.json",
+      "bytes": 61,
+      "sha256": "90cc9a7de98454cdb2e2435f9a811666a5349db1b2c677209f513028975d2497"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-VECTORIAL-intento1.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-VECTORIAL-intento1.json",
+      "bytes": 5612,
+      "sha256": "dfc5684e2a438f7ca8fefa900c1b17f11b9200e376d742d8e728c60c100dc191"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/HIBRIDA-traza.txt",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/HIBRIDA-traza.txt",
+      "bytes": 557,
+      "sha256": "987a5c41e44d3fcd9fce6b9203cb424cdfae862b94d8bef85490d12bc95267fc"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/LEXICA-traza.txt",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/LEXICA-traza.txt",
+      "bytes": 873,
+      "sha256": "1354b618ab87c7a8400a42a2071a237ee2ae38135a7172e0632677843477d800"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/RESULTADOS.md",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/RESULTADOS.md",
+      "bytes": 3054,
+      "sha256": "ae277dc8caa03f804bab063c0c5266ddab02fb29621b49fc996a916fcc4d1301"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-HIBRIDA-intento1.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-HIBRIDA-intento1.json",
+      "bytes": 8422,
+      "sha256": "ae22a48f87eff801a4b0d2cdfeff981d47edd1930c1e8c1fa19ef3b47efaa0c9"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-LEXICA-intento1.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-LEXICA-intento1.json",
+      "bytes": 9355,
+      "sha256": "e61d9caba62db9a05dfdeb65825c49069173af9c8d05e09b3e5babc9984b68ed"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-solicitud.json",
+      "bytes": 107,
+      "sha256": "057eef311397fc4dfabb245b2ecd71e0d5cc286a66450318814bf491962e24cf"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-VECTORIAL-intento1.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-VECTORIAL-intento1.json",
+      "bytes": 9314,
+      "sha256": "eed066dd4772a8f0149444b3211bd30593c9ebc9764c6129d09977224f25c0d9"
+    },
+    {
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/VECTORIAL-traza.txt",
+      "copia": "documentacion/evaluaciones/antecedentes-target/prueba-cinco-perfiles-gemini-20261106-220201/VECTORIAL-traza.txt",
+      "bytes": 557,
+      "sha256": "987a5c41e44d3fcd9fce6b9203cb424cdfae862b94d8bef85490d12bc95267fc"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/coleccion.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/coleccion.json",
+      "bytes": 1764,
+      "sha256": "726a56044ed23626989b439677f033e15cc43e9dc5e0f34ca98614683209cceb"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/comparacion-prueba-anterior.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/comparacion-prueba-anterior.json",
+      "bytes": 2071,
+      "sha256": "5018115cb7ec9c4ecd5d1c28468fe40adcf59928c47f955fd17f36b817b9028f"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/configuracion.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/configuracion.json",
+      "bytes": 1967,
+      "sha256": "4dda65c83eab439286beb0ac02e8aa9b97620d37cd9e8733a71bf28a91d12c83"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/fragmentos-relevantes.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/fragmentos-relevantes.json",
+      "bytes": 712,
+      "sha256": "455951b43f2066eb008b33754c4765cd631058790413131b08107eb2f890db78"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/hashes-codigo-local.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/hashes-codigo-local.json",
+      "bytes": 844,
+      "sha256": "88d708412ecfc77eb41b40fafabf00e51ddb7a827cdc2e00c590a73982f7549b"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/hibrida-rrf.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/hibrida-rrf.json",
+      "bytes": 7742,
+      "sha256": "7c4eba940dc862feca0e077820771a1e62807ada464141db8782151d857ef797"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/indice-antes.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/indice-antes.json",
+      "bytes": 565442,
+      "sha256": "3cf8d8887049adf1f446b2ab1ee32b39cdf97bcbb263c78b812e1c575c601f88"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/indice-despues.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/indice-despues.json",
+      "bytes": 565442,
+      "sha256": "552a3e87852cfe7fbf7ac6ae91b7d06867a5dcf79e5fb50a04c492cabeb2f708"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/lexica-30-respuesta.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/lexica-30-respuesta.json",
+      "bytes": 30567,
+      "sha256": "4350e617eb10fe44957d83a930b475b8fe60a73a7030476e4343971bd32de506"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/lexica-30-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/lexica-30-solicitud.json",
+      "bytes": 303,
+      "sha256": "37520a103f3e2521c451277fa54da4e1dc3bb426563890a386bbec614e93fd1a"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/lexica-55-respuesta.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/lexica-55-respuesta.json",
+      "bytes": 30567,
+      "sha256": "de03d2378c3ee535d361702f1c6767a7e1b189158feeb1ba5c52bf7fd162953e"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/lexica-55-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/lexica-55-solicitud.json",
+      "bytes": 303,
+      "sha256": "0c58a24dae1efc17ef48892a0fd7b54a34ed858043d00ba5907df45f2bdf365c"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/lexica-6-respuesta.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/lexica-6-respuesta.json",
+      "bytes": 6412,
+      "sha256": "f35804ef2c63448c96d0fbc8c39e22927c1101f994cdf49ed5c9b6220e8a1296"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/lexica-6-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/lexica-6-solicitud.json",
+      "bytes": 302,
+      "sha256": "cadf3ba64abf5f5cf0eaebcf61b1c10ebe984295088c1b509d84472768838f5c"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/ranking-lexica.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/ranking-lexica.json",
+      "bytes": 5323,
+      "sha256": "bf4fb055afd3d7e793fdca87ff58cc964509b9288efa784437442afa00988286"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/ranking-vectorial.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/ranking-vectorial.json",
+      "bytes": 9940,
+      "sha256": "4a53982e32dd5ab39726cdc1331635d678d80eaa7787746847afa6f7ea8ded03"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/RESULTADOS.md",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/RESULTADOS.md",
+      "bytes": 4412,
+      "sha256": "5ede97728f2cc516909116abe8bee4cdab1e03fc309a0d00974f1e737fd43cca"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/resumen.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/resumen.json",
+      "bytes": 8945,
+      "sha256": "dc8c34f1b813972e334b614302c27168e97f706159a60f377e858557d9a020c3"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/vector-consulta.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/vector-consulta.json",
+      "bytes": 11168,
+      "sha256": "9cb9d05d60c486417b7c057034b0930f654dfe0b4e5431eac1742808cab3b1f7"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/vectorial-30-respuesta.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/vectorial-30-respuesta.json",
+      "bytes": 29191,
+      "sha256": "5b32cbec33443fb196cc03f9b47b90cdd074b462ee67b0a1b0093ec4d9e6ca7f"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/vectorial-30-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/vectorial-30-solicitud.json",
+      "bytes": 10451,
+      "sha256": "c55258ded0b98e9892bfcc68a7379865a84fb3081a3dcab2311d5ea83a240af3"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/vectorial-55-respuesta.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/vectorial-55-respuesta.json",
+      "bytes": 54292,
+      "sha256": "13fa8ecbd666ac7731b0e370ef13546a6f602bef4433a7c99e44c488b443eebe"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/vectorial-55-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/vectorial-55-solicitud.json",
+      "bytes": 10451,
+      "sha256": "286629b8b095ccda994be6c8ebc956a59c1e8392413a462c5ab2fc013dc03e25"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/vectorial-6-respuesta.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/vectorial-6-respuesta.json",
+      "bytes": 6318,
+      "sha256": "586d3113b23e4ba699c07115a957f4e03ca66e48ed878997a7125b0110e34737"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/vectorial-6-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/vectorial-6-solicitud.json",
+      "bytes": 10450,
+      "sha256": "2360cb5f616086ba7844fb9aa6c8c95a7816da464f461b7e6e96de29247bee5c"
+    },
+    {
+      "origen": "backend/Java/target/diagnostico-recuperacion-20261110/verificar.ps1",
+      "copia": "documentacion/evaluaciones/antecedentes-target/diagnostico-recuperacion-20261110/verificar.ps1",
+      "bytes": 6202,
+      "sha256": "b9e1f0e42de6a7c8daf5affb08fe741a4ea9569c9745a23bf0f4ecbf6bbd54b5"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/compose.prueba.yml",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/compose.prueba.yml",
+      "bytes": 400,
+      "sha256": "480bd4b0e5167d783e3cf45d41685ed313447caba0d0b4604dc86d7990a21bf3"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/comprobaciones.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/comprobaciones.json",
+      "bytes": 292,
+      "sha256": "745b80d55a9d5655c1cd674303d889fa32b36a53ebd027857e8a1ceadc17a659"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/comprobar.py",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/comprobar.py",
+      "bytes": 4972,
+      "sha256": "19e6b9a5866d76acd858a4c1bdddfe5206d9bb026f269f5c70314ac429fffaa1"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/configuracion.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/configuracion.json",
+      "bytes": 597,
+      "sha256": "8544c495b22402ece694986e0fac25e203d31bb1dfb9df734a00e150bb5bdff5"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/ejecuciones.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/ejecuciones.json",
+      "bytes": 18564,
+      "sha256": "b27669e3be54b0b0eec1dac0727a978a447d5e67b9fb5fefab5875136f6cd066"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/estilos-intento1.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/estilos-intento1.json",
+      "bytes": 28488,
+      "sha256": "abd383c28a8e73d385ce2a9596fbf7da886aa17bd33f53acc550edbceee9c4b4"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/estilos-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/estilos-solicitud.json",
+      "bytes": 70,
+      "sha256": "c54e7c019041bc1a9c83cf5c979bce5148205a05d222a653dc1cabee126f7134"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/java-traza.txt",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/java-traza.txt",
+      "bytes": 9997,
+      "sha256": "0bacaea7e3f1ddbe84a28874a11cda958cb4149879cd7ee8e4e53526362a5b88"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/limite19.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/limite19.json",
+      "bytes": 206,
+      "sha256": "559c56d935c78b9c8327b9a4c2783271df810f1f7bc0ff96b1d2e347b5479f3a"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/puntos-antes.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/puntos-antes.json",
+      "bytes": 477766,
+      "sha256": "7c0aa40bfb9b1d19da3acb3978a9aaed9e1a18b6dd7ea514bef9cc43189da643"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/puntos-despues.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/puntos-despues.json",
+      "bytes": 477766,
+      "sha256": "7c0aa40bfb9b1d19da3acb3978a9aaed9e1a18b6dd7ea514bef9cc43189da643"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/resumen.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/resumen.json",
+      "bytes": 1203,
+      "sha256": "deba930dbd174a2eb2ed413907250751a3cce162a1eabb2503c3302c1116bf7a"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/suelo-intento1.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/suelo-intento1.json",
+      "bytes": 28108,
+      "sha256": "4602207f8afd9c803d9e494e46e68a136063261c7fd0d8df4206e77bb6c8027d"
+    },
+    {
+      "origen": "backend/Java/target/comprobacion-k18-20261116/suelo-solicitud.json",
+      "copia": "documentacion/evaluaciones/antecedentes-target/comprobacion-k18-20261116/suelo-solicitud.json",
+      "bytes": 112,
+      "sha256": "b96058c336a654d611bfcb27b4db07b1a5be98c14882e270368048edd397fe58"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Docker: diagnóstico"
+  short_description: "Diagnosticar arranque, salud y comunicación de servicios"
+  default_prompt: "Usá $rag-mma-docker-diagnostico para investigar el fallo de servicios solicitado en RAG-MMA."

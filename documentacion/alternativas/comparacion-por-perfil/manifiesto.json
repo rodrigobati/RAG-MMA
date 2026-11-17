@@ -1,0 +1,61 @@
+{
+  "fecha": "2026-11-04",
+  "base_git": "ae59f5a con la implementacion local de BM25",
+  "archivos": [
+    {
+      "ruta": "backend/Java/src/main/java/com/rag/aplicacion/ServicioConsultaDocumental.java",
+      "sha256_base_restaurada_lf": "2d9030378b90a8a3f480c18c9775e141ac9e6df360f64ed0f5d3e5cc05306885",
+      "sha256_alternativa_lf": "68fd754d8658f5a242fc60c1aca16a3e72ab2737d4e054ce87a2eda46c8a9003"
+    },
+    {
+      "ruta": "backend/Java/src/main/java/com/rag/aplicacion/ServicioConsultasEstructuradas.java",
+      "sha256_base_restaurada_lf": "30bd72dd3c24c7204393ec129f6429815a1fadc63ff20dd30a6e65447e0e8f21",
+      "sha256_alternativa_lf": "a454c3718e722e7eec126a62656bd6c621c2a49e91e8883c5dc69c8ee1e7a172"
+    },
+    {
+      "ruta": "backend/Java/src/main/java/com/rag/aplicacion/OrquestadorConsultas.java",
+      "sha256_base_restaurada_lf": "10951d4c134e63f169468457a8ba2d9ec01c322d82abbef9a4407bf3f16d7238",
+      "sha256_alternativa_lf": "86c04c263dc7a8152fed8ab7ecd7e6f877cf461b8818e94fee8e2f599de5f333"
+    },
+    {
+      "ruta": "backend/Java/src/main/java/com/rag/aplicacion/puerto/ModeloLenguaje.java",
+      "sha256_base_restaurada_lf": "81244bd3f2f562c3195c1ff9ba16fbe14e802dc1737120d1d9986910980f2f12",
+      "sha256_alternativa_lf": "0e2c133ed600359a818a5cd4b2c0e8c3214a2ef3a741f0318dc6cd7984a14b1e"
+    },
+    {
+      "ruta": "backend/Java/src/main/java/com/rag/infraestructura/ollama/ClienteOllama.java",
+      "sha256_base_restaurada_lf": "bb725e7d16c766dd0e4581c2d6e525e87513ea5aab8fe982e72bca5648d5a9e5",
+      "sha256_alternativa_lf": "441025120e2d10e89ada624c3cd70e04a4ea9c6e5913e305671e830115b2a3e2"
+    },
+    {
+      "ruta": "backend/Java/src/main/java/com/rag/infraestructura/ollama/dto/SolicitudOllama.java",
+      "sha256_base_restaurada_lf": "e56e7b8034ea29d9276aed5031bf7d1430fa0fa9b7e6e48bbfc66935c974dc5d",
+      "sha256_alternativa_lf": "6e7396b84cba10216d05ce52ee8c529bea14776424d2b5820a7b8981f222fd1d"
+    },
+    {
+      "ruta": "backend/Java/src/test/java/com/rag/aplicacion/PruebaServicioConsultaDocumental.java",
+      "sha256_base_restaurada_lf": "642b3269a38958c28f629b2a86135c429563aeac217b2b9e16e4f5129e160b28",
+      "sha256_alternativa_lf": "ee3dbab3f444be68fd7c59d6af42fd9e26afd17b1513e7ab9c9429535d256dbb"
+    },
+    {
+      "ruta": "backend/Java/src/test/java/com/rag/aplicacion/PruebaServicioConsultasEstructuradas.java",
+      "sha256_base_restaurada_lf": "cb008499178860e5e2dc34f101298bbba57d4367d4034f1253d88fb73caede6d",
+      "sha256_alternativa_lf": "0fb23ec17451411f6353730dd4f5f5f2b7f60e8a2d43bb10f02d4811edb9c72a"
+    },
+    {
+      "ruta": "backend/Java/src/test/java/com/rag/aplicacion/PruebaOrquestadorConsultas.java",
+      "sha256_base_restaurada_lf": "63a0eb786ea9535d5f47bfb8de05f63085a7f698c725964dca644de62c495ab5",
+      "sha256_alternativa_lf": "d85af54782473bb2093e6a8a4283d3c6ce985356d3d4b9c37abb789ec4587672"
+    },
+    {
+      "ruta": "backend/Java/src/test/java/com/rag/infraestructura/ollama/PruebaClienteOllama.java",
+      "sha256_base_restaurada_lf": "3298cc82206360574c41ae3028492d2fe3d20d3b230293b328da4e30061f9a16",
+      "sha256_alternativa_lf": "78cd0027fb02a9fb8781d411a18ff5849b2fc37beed88dc237ce48582a233d2d"
+    },
+    {
+      "ruta": "documentacion/ARQUITECTURA_Y_FUNCIONAMIENTO.md",
+      "sha256_base_restaurada_lf": "c66431d0e66ef11433ce2805020edfce1667d21d27fe3c607ebc3d66ee83efd9",
+      "sha256_alternativa_lf": "be052abe01c27968d6f8b4dec6e7d17e511f52f4419d33e6e3324c24813878d1"
+    }
+  ]
+}

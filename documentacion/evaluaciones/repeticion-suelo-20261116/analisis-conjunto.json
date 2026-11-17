@@ -1,0 +1,334 @@
+{
+  "nota": "Análisis de respuestas guardadas. No se ejecutaron nuevas consultas para este recuento. Las fuentes originales no se modificaron.",
+  "casos": [
+    {
+      "pregunta": "estilos",
+      "k": 6,
+      "modo": "VECTORIAL",
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-VECTORIAL-intento1.json",
+      "copia": "comparacion/estilos-vectorial-k6.json",
+      "sha256": "dfc5684e2a438f7ca8fefa900c1b17f11b9200e376d742d8e728c60c100dc191",
+      "tipo_salida": "respuesta_con_citas",
+      "cantidad_citas": 5,
+      "cantidad_perfiles_en_citas": 3,
+      "fragmentos_por_perfil": {
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 1,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 1,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 3
+      },
+      "referencias_por_perfil": {
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": [
+          "C1"
+        ],
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": [
+          "C2"
+        ],
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": [
+          "C4",
+          "C6",
+          "C3"
+        ]
+      }
+    },
+    {
+      "pregunta": "estilos",
+      "k": 6,
+      "modo": "LEXICA",
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-LEXICA-intento2.json",
+      "copia": "comparacion/estilos-lexica-k6.json",
+      "sha256": "95a30330744cc410639a0b88ccfa720b683d07392676e84a1875bd432d4bda66",
+      "tipo_salida": "respuesta_con_citas",
+      "cantidad_citas": 6,
+      "cantidad_perfiles_en_citas": 4,
+      "fragmentos_por_perfil": {
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 1,
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 2,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 2,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 1
+      },
+      "referencias_por_perfil": {
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": [
+          "C1"
+        ],
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": [
+          "C2",
+          "C6"
+        ],
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": [
+          "C3",
+          "C5"
+        ],
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": [
+          "C4"
+        ]
+      }
+    },
+    {
+      "pregunta": "estilos",
+      "k": 6,
+      "modo": "HIBRIDA",
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/estilos-HIBRIDA-intento1.json",
+      "copia": "comparacion/estilos-hibrida-k6.json",
+      "sha256": "4bb754c91cce05532ac5e0df80fbc52b27b7e34121dadbaece2bb36ada776645",
+      "tipo_salida": "respuesta_con_citas",
+      "cantidad_citas": 6,
+      "cantidad_perfiles_en_citas": 3,
+      "fragmentos_por_perfil": {
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 2,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 2
+      },
+      "referencias_por_perfil": {
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": [
+          "C1",
+          "C6"
+        ],
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": [
+          "C2",
+          "C3"
+        ],
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": [
+          "C4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "pregunta": "estilos",
+      "k": 18,
+      "modo": "VECTORIAL",
+      "origen": "backend/Java/target/comprobacion-k18-20261116/estilos-intento1.json",
+      "copia": "comparacion/estilos-vectorial-k18.json",
+      "sha256": "abd383c28a8e73d385ce2a9596fbf7da886aa17bd33f53acc550edbceee9c4b4",
+      "tipo_salida": "pasajes_de_respaldo",
+      "cantidad_citas": 18,
+      "cantidad_perfiles_en_citas": 5,
+      "fragmentos_por_perfil": {
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 4,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 6,
+        "topuria-prueba": 2,
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 1
+      },
+      "referencias_por_perfil": {
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": [
+          "C1",
+          "C5",
+          "C7",
+          "C8",
+          "C11"
+        ],
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": [
+          "C2",
+          "C12",
+          "C16",
+          "C18"
+        ],
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": [
+          "C3",
+          "C4",
+          "C6",
+          "C9",
+          "C14",
+          "C17"
+        ],
+        "topuria-prueba": [
+          "C10",
+          "C13"
+        ],
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": [
+          "C15"
+        ]
+      }
+    },
+    {
+      "pregunta": "suelo",
+      "k": 6,
+      "modo": "VECTORIAL",
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-VECTORIAL-intento1.json",
+      "copia": "comparacion/suelo-vectorial-k6.json",
+      "sha256": "eed066dd4772a8f0149444b3211bd30593c9ebc9764c6129d09977224f25c0d9",
+      "tipo_salida": "pasajes_de_respaldo",
+      "cantidad_citas": 6,
+      "cantidad_perfiles_en_citas": 3,
+      "fragmentos_por_perfil": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 4,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 1,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 1
+      },
+      "referencias_por_perfil": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": [
+          "C1",
+          "C2",
+          "C4",
+          "C6"
+        ],
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": [
+          "C3"
+        ],
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": [
+          "C5"
+        ]
+      }
+    },
+    {
+      "pregunta": "suelo",
+      "k": 6,
+      "modo": "LEXICA",
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-LEXICA-intento1.json",
+      "copia": "comparacion/suelo-lexica-k6.json",
+      "sha256": "e61d9caba62db9a05dfdeb65825c49069173af9c8d05e09b3e5babc9984b68ed",
+      "tipo_salida": "pasajes_de_respaldo",
+      "cantidad_citas": 6,
+      "cantidad_perfiles_en_citas": 4,
+      "fragmentos_por_perfil": {
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 2,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+        "topuria-prueba": 1,
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 1
+      },
+      "referencias_por_perfil": {
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": [
+          "C1",
+          "C2"
+        ],
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": [
+          "C3",
+          "C6"
+        ],
+        "topuria-prueba": [
+          "C4"
+        ],
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": [
+          "C5"
+        ]
+      }
+    },
+    {
+      "pregunta": "suelo",
+      "k": 6,
+      "modo": "HIBRIDA",
+      "origen": "backend/Java/target/prueba-cinco-perfiles-gemini-20261106-220201/suelo-HIBRIDA-intento1.json",
+      "copia": "comparacion/suelo-hibrida-k6.json",
+      "sha256": "ae22a48f87eff801a4b0d2cdfeff981d47edd1930c1e8c1fa19ef3b47efaa0c9",
+      "tipo_salida": "pasajes_de_respaldo",
+      "cantidad_citas": 6,
+      "cantidad_perfiles_en_citas": 3,
+      "fragmentos_por_perfil": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 2,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 3,
+        "topuria-prueba": 1
+      },
+      "referencias_por_perfil": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": [
+          "C1",
+          "C4"
+        ],
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": [
+          "C2",
+          "C3",
+          "C6"
+        ],
+        "topuria-prueba": [
+          "C5"
+        ]
+      }
+    },
+    {
+      "pregunta": "suelo",
+      "k": 18,
+      "modo": "VECTORIAL",
+      "origen": "backend/Java/target/comprobacion-k18-20261116/suelo-intento1.json",
+      "copia": "comparacion/suelo-vectorial-k18.json",
+      "sha256": "4602207f8afd9c803d9e494e46e68a136063261c7fd0d8df4206e77bb6c8027d",
+      "tipo_salida": "pasajes_de_respaldo",
+      "cantidad_citas": 18,
+      "cantidad_perfiles_en_citas": 5,
+      "fragmentos_por_perfil": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 6,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+        "topuria-prueba": 5,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+      },
+      "referencias_por_perfil": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": [
+          "C1",
+          "C2",
+          "C4",
+          "C6",
+          "C8",
+          "C18"
+        ],
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": [
+          "C3",
+          "C7",
+          "C9",
+          "C13",
+          "C14"
+        ],
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": [
+          "C5"
+        ],
+        "topuria-prueba": [
+          "C10",
+          "C11",
+          "C12",
+          "C16",
+          "C17"
+        ],
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": [
+          "C15"
+        ]
+      }
+    },
+    {
+      "pregunta": "suelo-repeticion",
+      "k": 18,
+      "modo": "VECTORIAL",
+      "origen": "documentacion/evaluaciones/repeticion-suelo-20261116/respuesta-api.json",
+      "copia": "comparacion/suelo-repeticion-vectorial-k18.json",
+      "sha256": "4602207f8afd9c803d9e494e46e68a136063261c7fd0d8df4206e77bb6c8027d",
+      "tipo_salida": "pasajes_de_respaldo",
+      "cantidad_citas": 18,
+      "cantidad_perfiles_en_citas": 5,
+      "fragmentos_por_perfil": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 6,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+        "topuria-prueba": 5,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+      },
+      "referencias_por_perfil": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": [
+          "C1",
+          "C2",
+          "C4",
+          "C6",
+          "C8",
+          "C18"
+        ],
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": [
+          "C3",
+          "C7",
+          "C9",
+          "C13",
+          "C14"
+        ],
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": [
+          "C5"
+        ],
+        "topuria-prueba": [
+          "C10",
+          "C11",
+          "C12",
+          "C16",
+          "C17"
+        ],
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": [
+          "C15"
+        ]
+      }
+    }
+  ]
+}

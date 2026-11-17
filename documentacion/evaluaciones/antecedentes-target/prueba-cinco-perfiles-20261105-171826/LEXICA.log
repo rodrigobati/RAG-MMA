@@ -1,0 +1,173 @@
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.2)
+
+2026-11-05T20:20:36.070Z  INFO 1 --- [           main] com.rag.AplicacionRag                    : Starting AplicacionRag v0.0.1-SNAPSHOT using Java 17.0.21 with PID 1 (/app/app.jar started by root in /app)
+2026-11-05T20:20:36.074Z  INFO 1 --- [           main] com.rag.AplicacionRag                    : No active profile set, falling back to 1 default profile: "default"
+2026-11-05T20:20:36.908Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-05T20:20:36.945Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 31 ms. Found 1 JPA repository interface.
+2026-11-05T20:20:37.452Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-05T20:20:37.462Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-05T20:20:37.462Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-11-05T20:20:37.491Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-05T20:20:37.492Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1358 ms
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-05T20:20:37.696Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-05T20:20:37.753Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-11-05T20:20:37.785Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-05T20:20:38.000Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-05T20:20:38.020Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-05T20:20:38.176Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3f908bc0
+2026-11-05T20:20:38.178Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-05T20:20:38.223Z  WARN 1 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-05T20:20:38.938Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-05T20:20:38.940Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-05T20:20:39.462Z  INFO 1 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-05T20:20:39.828Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-05T20:20:40.310Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-05T20:20:40.376Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-05T20:20:40.386Z  INFO 1 --- [           main] com.rag.AplicacionRag                    : Started AplicacionRag in 4.915 seconds (process running for 5.489)
+2026-11-05T20:20:41.724Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-05T20:20:41.724Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-05T20:20:41.725Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+
+======================================
+=== INICIALIZANDO ALMACÉN DOCUMENTAL ===
+======================================
+[HTTP] GET http://qdrant:6333/
+[HTTP] Tamaño del cuerpo: 4 caracteres
+[HTTP] 200 correcto (respuesta: 112 caracteres)
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: docs_chunks
+URL base: http://qdrant:6333
+[HTTP] PUT http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 44 caracteres
+[HTTP] ERROR 409 Conflict
+[HTTP] Respuesta: {"status":{"error":"Wrong input: Collection `docs_chunks` already exists!"},"time":0.009732877}
+Error al crear la colección: Qdrant respondió con estado HTTP 409
+La colección ya existía; se verifica su configuración
+[HTTP] GET http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 4 caracteres
+[HTTP] 200 correcto (respuesta: 1072 caracteres)
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/count?timeout=10
+[HTTP] Tamaño del cuerpo: 62 caracteres
+[HTTP] 200 correcto (respuesta: 55 caracteres)
+=== FIN DE INICIALIZACIÓN ===
+
+======================================
+
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: ¿Que estilos tiene cada luchador?
+K: 6
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: ¿Que estilos tiene cada luchador?
+K solicitado: 6
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Que estilos tiene cada luchador?
+[HTTP] POST http://ollama:11434/api/generate
+[HTTP] Tamaño del cuerpo: 1773 caracteres
+[HTTP] 200 correcto (respuesta: 3217 caracteres)
+Respuesta del LLM para clasificación:
+{"tipo": "SEMANTICA", 
+"razonamiento": "Se requiere comprender el significado del texto y analizar los estilos de cada luchador, sin necesidad de filtros o comparaciones estructuradas",
+"confianza": 0.95}
+Tipo determinado: SEMANTICA
+Confianza: 0.95
+======================================
+
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: Se requiere comprender el significado del texto y analizar los estilos de cada luchador, sin necesidad de filtros o comparaciones estructuradas
+Confianza: 0.95
+-------------------------------
+
+Ejecutando consulta documental...
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 147 caracteres
+[HTTP] 200 correcto (respuesta: 5382 caracteres)
+2026-11-05T20:20:52.679Z  INFO 1 --- [nio-8080-exec-3] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=LEXICA alcance=SIN_RESTRICCION k=6 vectoriales=0 léxicos=6 duplicados=0 seleccionados=6 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=94, totalMs=96]
+[HTTP] POST http://ollama:11434/api/generate
+[HTTP] Tamaño del cuerpo: 5372 caracteres
+[HTTP] 200 correcto (respuesta: 9524 caracteres)
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+K: 6
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+K solicitado: 6
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+[HTTP] POST http://ollama:11434/api/generate
+[HTTP] Tamaño del cuerpo: 1814 caracteres
+[HTTP] 200 correcto (respuesta: 3316 caracteres)
+Respuesta del LLM para clasificación:
+{"tipo": "SEMANTICA", 
+"razonamiento": "La pregunta requiere comprender el significado del texto y analizar las diferencias conceptuales entre dos luchadores, sin necesidad de filtros o criterios estructurados.",
+"confianza": 0.95}
+Tipo determinado: SEMANTICA
+Confianza: 0.95
+======================================
+
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: La pregunta requiere comprender el significado del texto y analizar las diferencias conceptuales entre dos luchadores, sin necesidad de filtros o criterios estructurados.
+Confianza: 0.95
+-------------------------------
+
+Ejecutando consulta documental...
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 188 caracteres
+[HTTP] 200 correcto (respuesta: 5350 caracteres)
+2026-11-05T20:22:03.166Z  INFO 1 --- [nio-8080-exec-5] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=LEXICA alcance=SIN_RESTRICCION k=6 vectoriales=0 léxicos=6 duplicados=0 seleccionados=6 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=95, totalMs=95]
+[HTTP] POST http://ollama:11434/api/generate
+[HTTP] Tamaño del cuerpo: 5384 caracteres
+[HTTP] 200 correcto (respuesta: 8911 caracteres)
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+

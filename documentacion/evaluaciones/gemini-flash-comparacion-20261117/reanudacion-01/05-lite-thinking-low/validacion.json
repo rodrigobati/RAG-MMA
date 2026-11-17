@@ -1,0 +1,7 @@
+{
+  "abstencion_literal" : false,
+  "referencias_aceptadas" : [ "C5", "C12", "C17" ],
+  "texto_aceptado" : "- Topuria cuenta con un grappling ofensivo altamente especializado y transiciones fluidas y agresivas de pie a suelo. [C5][C12]\n- Pavlovich no utiliza el grappling de forma ofensiva y su intención técnica es regresar de pie. [C17]",
+  "tipo_comprobacion" : "Formato y referencias; no comprueba respaldo semántico",
+  "verificable_segun_codigo" : true
+}

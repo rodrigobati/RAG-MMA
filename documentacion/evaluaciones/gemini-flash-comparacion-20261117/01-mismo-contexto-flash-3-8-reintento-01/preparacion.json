@@ -1,0 +1,30 @@
+{
+  "modelo": "gemini-3.8-flash",
+  "proveedor": "gemini",
+  "pregunta": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+  "cambio": "Solo cambia el modelo del control gemini-3.5-flash-lite a gemini-3.8-flash; mensaje, contexto, adaptador y captura sin cambios",
+  "control": "../../contexto-reducido-suelo-20261117/captura-http-comparacion-parcial/ejecucion.json",
+  "referencias": [
+    "C5",
+    "C12",
+    "C17"
+  ],
+  "pasajes_seleccionados": 3,
+  "contexto_completo_y_cierre_identicos_al_control": true,
+  "sha256_prompt": "d4576bd8536e899ba36400d9c16e9baf17f2513d02e67094447e341bf859e1db",
+  "sha256_contexto": "0a47ee677d644b879173ca6f1fe5c95396e1426a03ff71fb9b81a9ccae760c23",
+  "caracteres_prompt": 3029,
+  "jar_sha256": "fd4196c0075562b65caf75459c28174c734255960fcc9e7399da2a93481b4056",
+  "llamadas_planeadas": 1,
+  "sin_respuesta_de_la_otra_prueba_como_entrada": true,
+  "sin_nueva_recuperacion": true,
+  "captura": "Cuerpo JSON de solicitud, cabeceras con credenciales ocultas y cuerpo completo descomprimido de respuesta; sin alterar el cuerpo que consume el adaptador",
+  "revision_git": "ae59f5acf02974d673742028ef9a1c729600f6c0",
+  "fuente_auxiliar_sha256": "0ebbe6366ab703be128eead2f974d005a7ecaf87083ee335d920893b3fed45ff",
+  "clase_auxiliar_sha256": "2c334bdd80e05cc711ff6f68ef84d3a045773756b52af4ade8997b8bd2b65c0d",
+  "modelo_control": "gemini-3.5-flash-lite",
+  "motivo_version": "Gemini 3.5 Flash no pudo atender dos intentos: HTTP 503 por alta demanda. Se conserva la prueba de Gemini Flash con una version estable compatible.",
+  "documentacion_modelo": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+  "intento_previo": "../01-mismo-contexto-flash-3-8/ejecucion.json",
+  "motivo_reintento": "La primera llamada no se completo en aproximadamente 120 segundos y no capturo respuesta HTTP. Un unico reintento final, tras pausa; modelo y entrada sin cambios."
+}

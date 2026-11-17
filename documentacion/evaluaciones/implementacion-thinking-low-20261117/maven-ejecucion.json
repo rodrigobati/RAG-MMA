@@ -1,0 +1,5 @@
+{
+  "comando": "mvn -o verify",
+  "codigo_salida": 0,
+  "segundos": 19.158
+}

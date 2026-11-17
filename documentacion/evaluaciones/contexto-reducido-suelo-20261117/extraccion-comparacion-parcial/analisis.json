@@ -1,0 +1,37 @@
+{
+  "tipo_revision": "Manual por el asistente, sin juez LLM adicional",
+  "casos": [
+    {
+      "caso": "01-extraccion",
+      "http": 200,
+      "generacion_completada": true,
+      "llamadas_generacion": 1,
+      "fecha": "2026-11-17T16:22:07.522028985-03:00",
+      "segundos_tramo_medido": 3.918516321,
+      "respuesta_original": "No hay información suficiente en los documentos proporcionados.",
+      "abstencion_literal": true,
+      "lineas_no_vacias": 1,
+      "afirmaciones_descriptivas_extraidas": 0,
+      "comparacion_generada": false,
+      "referencias_aceptadas": [],
+      "verificable_segun_codigo": false,
+      "revision_contenido": "Revisión manual del texto capturado: solo abstención; no hay afirmaciones descriptivas ni citas que contrastar."
+    },
+    {
+      "caso": "02-comparacion-parcial",
+      "http": 200,
+      "generacion_completada": true,
+      "llamadas_generacion": 1,
+      "fecha": "2026-11-17T16:22:28.801345407-03:00",
+      "segundos_tramo_medido": 4.179771583,
+      "respuesta_original": "No hay información suficiente en los documentos proporcionados.",
+      "abstencion_literal": true,
+      "lineas_no_vacias": 1,
+      "afirmaciones_descriptivas_extraidas": 0,
+      "comparacion_generada": false,
+      "referencias_aceptadas": [],
+      "verificable_segun_codigo": false,
+      "revision_contenido": "Revisión manual del texto capturado: solo abstención; no hay afirmaciones descriptivas ni citas que contrastar."
+    }
+  ]
+}

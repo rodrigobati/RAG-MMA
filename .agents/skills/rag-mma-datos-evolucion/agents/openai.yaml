@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA datos: evolución"
+  short_description: "Planificar migraciones, colecciones e índices"
+  default_prompt: "Usá $rag-mma-datos-evolucion para resolver el cambio de esquema o índices solicitado en RAG-MMA."

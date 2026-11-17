@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: generación y citas"
+  short_description: "Trabajar con prompts, referencias y abstención del RAG"
+  default_prompt: "Usá $rag-mma-generacion-citas para resolver el cambio de generación o citas solicitado en RAG-MMA."

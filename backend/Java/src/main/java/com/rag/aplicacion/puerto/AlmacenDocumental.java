@@ -18,4 +18,9 @@ public interface AlmacenDocumental {
             float[] vectorConsulta,
             int cantidad,
             List<String> idsDocumentosPermitidos) throws Exception;
+
+    List<FragmentoRecuperado> buscarLexico(
+            String pregunta,
+            int cantidad,
+            List<String> idsDocumentosPermitidos) throws Exception;
 }

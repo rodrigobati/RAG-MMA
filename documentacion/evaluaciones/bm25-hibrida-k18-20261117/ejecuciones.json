@@ -1,0 +1,146 @@
+[
+  {
+    "modalidad": "bm25",
+    "pregunta": "estilos",
+    "http": 200,
+    "segundos_http": 7.092,
+    "intentos": 1,
+    "llamadas_modelo": [
+      {
+        "tipo": "clasificacion",
+        "instruccion": "capturas/01-instruccion.txt",
+        "respuesta": "capturas/01-respuesta.txt"
+      },
+      {
+        "tipo": "generacion",
+        "instruccion": "capturas/02-instruccion.txt",
+        "respuesta": "capturas/02-respuesta.txt"
+      }
+    ],
+    "fragmentos_contexto": 18,
+    "perfiles_contexto": {
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 4,
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 4,
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 4,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 4,
+      "topuria-prueba": 2
+    },
+    "citas_api": 5,
+    "perfiles_citas_api": {
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 1,
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 1,
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 1,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+      "topuria-prueba": 1
+    },
+    "devolucion_de_pasajes": false
+  },
+  {
+    "modalidad": "bm25",
+    "pregunta": "suelo",
+    "http": 200,
+    "segundos_http": 4.806,
+    "intentos": 1,
+    "llamadas_modelo": [
+      {
+        "tipo": "clasificacion",
+        "instruccion": "capturas/03-instruccion.txt",
+        "respuesta": "capturas/03-respuesta.txt"
+      },
+      {
+        "tipo": "generacion",
+        "instruccion": "capturas/04-instruccion.txt",
+        "respuesta": "capturas/04-respuesta.txt"
+      }
+    ],
+    "fragmentos_contexto": 18,
+    "perfiles_contexto": {
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+      "topuria-prueba": 2,
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 2
+    },
+    "citas_api": 18,
+    "perfiles_citas_api": {
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+      "topuria-prueba": 2,
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 2
+    },
+    "devolucion_de_pasajes": true
+  },
+  {
+    "modalidad": "hibrida",
+    "pregunta": "estilos",
+    "http": 200,
+    "segundos_http": 20.969,
+    "intentos": 1,
+    "llamadas_modelo": [
+      {
+        "tipo": "clasificacion",
+        "instruccion": "capturas/01-instruccion.txt",
+        "respuesta": "capturas/01-respuesta.txt"
+      },
+      {
+        "tipo": "generacion",
+        "instruccion": "capturas/02-instruccion.txt",
+        "respuesta": "capturas/02-respuesta.txt"
+      }
+    ],
+    "fragmentos_contexto": 18,
+    "perfiles_contexto": {
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 3,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 5,
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 4,
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 4,
+      "topuria-prueba": 2
+    },
+    "citas_api": 11,
+    "perfiles_citas_api": {
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 2,
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 2,
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 3,
+      "topuria-prueba": 2
+    },
+    "devolucion_de_pasajes": false
+  },
+  {
+    "modalidad": "hibrida",
+    "pregunta": "suelo",
+    "http": 200,
+    "segundos_http": 6.138,
+    "intentos": 1,
+    "llamadas_modelo": [
+      {
+        "tipo": "clasificacion",
+        "instruccion": "capturas/03-instruccion.txt",
+        "respuesta": "capturas/03-respuesta.txt"
+      },
+      {
+        "tipo": "generacion",
+        "instruccion": "capturas/04-instruccion.txt",
+        "respuesta": "capturas/04-respuesta.txt"
+      }
+    ],
+    "fragmentos_contexto": 18,
+    "perfiles_contexto": {
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 6,
+      "topuria-prueba": 3,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+    },
+    "citas_api": 18,
+    "perfiles_citas_api": {
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 6,
+      "topuria-prueba": 3,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+    },
+    "devolucion_de_pasajes": true
+  }
+]

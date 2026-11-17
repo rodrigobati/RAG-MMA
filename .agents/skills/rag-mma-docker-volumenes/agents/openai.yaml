@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Docker: volúmenes"
+  short_description: "Conservar volúmenes y separar entornos de prueba"
+  default_prompt: "Usá $rag-mma-docker-volumenes para resolver el cambio de almacenamiento o aislamiento solicitado en RAG-MMA."

@@ -1,0 +1,1689 @@
+Acceso denegado.
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.rag:java-api >--------------------------
+[INFO] Building java-api 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (preparar-cobertura) @ java-api ---
+[INFO] argLine set to "-javaagent:C:\\Users\\pelud\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.14\\org.jacoco.agent-0.8.14-runtime.jar=destfile=C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\backend\\Java\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ java-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ java-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 74 source files with javac [debug parameters release 17] to target\classes
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ java-api ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ java-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 23 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] /C:/Users/pelud/Documents/UNRN/Trabajo Final de Carrera/RAG-MMA/backend/Java/src/test/java/com/rag/aplicacion/PruebaServicioRecuperacionDocumental.java: C:\Users\pelud\Documents\UNRN\Trabajo Final de Carrera\RAG-MMA\backend\Java\src\test\java\com\rag\aplicacion\PruebaServicioRecuperacionDocumental.java uses unchecked or unsafe operations.
+[INFO] /C:/Users/pelud/Documents/UNRN/Trabajo Final de Carrera/RAG-MMA/backend/Java/src/test/java/com/rag/aplicacion/PruebaServicioRecuperacionDocumental.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ java-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.rag.aplicacion.fabrica.PruebaFabricasTiposLuchador
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in com.rag.aplicacion.fabrica.PruebaFabricasTiposLuchador
+[INFO] Running com.rag.aplicacion.modelo.PruebaFragmentoVectorizado
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.rag.aplicacion.modelo.PruebaFragmentoVectorizado
+[INFO] Running com.rag.aplicacion.PruebaNormalizadorMetadatosLuchador
+Advertencia: metadatos descartados [apodo='']: no aparece en el texto fuente
+Advertencia: metadatos descartados [apodo=Inventado]: no aparece en el texto fuente
+Advertencia: metadatos descartados [nacionalidad=Spain]: no tiene evidencia suficiente en el texto fuente
+Advertencia: metadatos descartados [categoriaPeso=Heavyweight]: no aparece en el texto fuente
+Advertencia: metadatos descartados [guardia=Southpaw]: la guardia no está declarada en el texto fuente
+Advertencia: metadatos descartados [estiloPelea=Wrestler]: los estilos extraídos no están respaldados por el texto
+Advertencia: metadatos descartados [fechaNacimiento=1990-01-01]: fecha sin evidencia en el texto fuente
+Advertencia: metadatos descartados [altura=190]: el número no aparece asociado al campo en el texto fuente
+Advertencia: metadatos descartados [victoriasTotales=20]: el número no aparece asociado al campo en el texto fuente
+Advertencia: metadatos descartados [poseeTitulo=true]: el estado del título no está declarado explícitamente
+Advertencia: metadatos descartados [altura=119]: valor fuera del rango permitido 120-230
+Advertencia: metadatos descartados [reach=261]: valor fuera del rango permitido 120-260
+Advertencia: metadatos descartados [rankPosition=0]: valor fuera del rango permitido 1-100
+Advertencia: metadatos descartados [fechaNacimiento=2016-11-17]: fecha fuera del rango plausible
+Advertencia: metadatos descartados [fechaNacimiento=1926-11-17]: fecha fuera del rango plausible
+Advertencia: metadatos descartados [debutUfc=2026-11-18]: fecha fuera del rango plausible
+Advertencia: metadatos descartados [debutUfc=2010-01-01]: fecha fuera del rango plausible
+Advertencia: desglose de victorias inconsistente; se descartan sus componentes
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.rag.aplicacion.PruebaNormalizadorMetadatosLuchador
+[INFO] Running com.rag.aplicacion.PruebaOrquestadorConsultas
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: cuantos luchadores hay
+K solicitado: 5
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: ESTRUCTURADA
+Razonamiento: test
+Confianza: 1,00
+-------------------------------
+
+Ejecutando consulta ESTRUCTURADA (SQL)...
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: analiza campeones de Marte
+K solicitado: 3
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: ESTRUCTURADA_SEMANTICA
+Razonamiento: test
+Confianza: 1,00
+-------------------------------
+
+Ejecutando consulta ESTRUCTURADA-SEMÁNTICA (SQL + RAG)...
+La consulta estructurada no encontró luchadores; se omite la recuperación documental
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: fortalezas de Topuria
+K solicitado: 5
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: test
+Confianza: 1,00
+-------------------------------
+
+Ejecutando consulta documental...
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: compara georgianos
+K solicitado: 4
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: ESTRUCTURADA_SEMANTICA
+Razonamiento: test
+Confianza: 1,00
+-------------------------------
+
+Ejecutando consulta ESTRUCTURADA-SEMÁNTICA (SQL + RAG)...
+IDs de documentos habilitados por PostgreSQL: [ilia, merab]
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: consulta
+K solicitado: 4
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: test
+Confianza: 1,00
+-------------------------------
+
+Ejecutando consulta documental...
+Error en búsqueda semántica: Qdrant no disponible
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: consulta ambigua
+K solicitado: 7
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: ESTRUCTURADA_SEMANTICA
+Razonamiento: test
+Confianza: 1,00
+-------------------------------
+
+Ejecutando consulta ESTRUCTURADA-SEMÁNTICA (SQL + RAG)...
+La consulta estructurada no se pudo interpretar; se usa búsqueda semántica sin filtro
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.554 s -- in com.rag.aplicacion.PruebaOrquestadorConsultas
+[INFO] Running com.rag.aplicacion.PruebaServicioClasificacionConsultas
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: Compara la estrategia de los georgianos
+Respuesta del LLM para clasificación:
+{"tipo":"ESTRUCTURADA_SEMANTICA","razonamiento":"correcto","confianza":0.98}
+Tipo determinado: ESTRUCTURADA_SEMANTICA
+Confianza: 0.98
+======================================
+
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: consulta general
+Respuesta del LLM para clasificación:
+respuesta completamente desconocida
+Error al interpretar la clasificación JSON: Unrecognized token 'respuesta': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 10]
+Tipo determinado: SEMANTICA
+Confianza: 0.6
+======================================
+
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Cómo pelea Topuria?
+Respuesta del LLM para clasificación:
+```json
+{"tipo":"SEMANTICA","razonamiento":"Requiere contexto","confianza":0.87}
+```
+Tipo determinado: SEMANTICA
+Confianza: 0.87
+======================================
+
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: Analiza las fortalezas de los peleadores de peso pluma
+Respuesta del LLM para clasificación:
+{"tipo":"SEMANTICA","razonamiento":"inicial","confianza":0.5}
+Ajuste determinístico: análisis y filtro estructurado => ESTRUCTURADA_SEMANTICA
+Tipo determinado: ESTRUCTURADA_SEMANTICA
+Confianza: 0.95
+======================================
+
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: null
+Respuesta del LLM para clasificación:
+{"tipo":"ESTRUCTURADA"}
+Tipo determinado: ESTRUCTURADA
+Confianza: 0.8
+======================================
+
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: consulta general
+Respuesta del LLM para clasificación:
+La pregunta consulta cuántos nacieron después de 1990
+Error al interpretar la clasificación JSON: Unrecognized token 'La': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 3]
+Tipo determinado: ESTRUCTURADA
+Confianza: 0.7
+======================================
+
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: consulta
+Error en clasificación; se usa SEMANTICA: modelo caído
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: Luchadores con más de 20 victorias
+Respuesta del LLM para clasificación:
+{"tipo":"SEMANTICA","razonamiento":"inicial","confianza":0.4}
+Ajuste determinístico: filtro estructurado => ESTRUCTURADA
+Tipo determinado: ESTRUCTURADA
+Confianza: 0.9
+======================================
+
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.242 s -- in com.rag.aplicacion.PruebaServicioClasificacionConsultas
+[INFO] Running com.rag.aplicacion.PruebaServicioConsultaDocumental
+18:18:11.714 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=1 vectoriales=1 léxicos=0 duplicados=0 seleccionados=1 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=1, lexicoMs=0, totalMs=3]
+La respuesta generada no contiene afirmaciones verificables; se devuelven los pasajes recuperados
+18:18:11.726 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=1 vectoriales=3 léxicos=0 duplicados=0 seleccionados=1 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:11.730 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=LEXICA alcance=SIN_RESTRICCION k=1 vectoriales=0 léxicos=1 duplicados=0 seleccionados=1 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:11.778 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SOLO_DOCUMENTOS k=3 vectoriales=2 léxicos=0 duplicados=0 seleccionados=2 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:11.779 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=1 vectoriales=1 léxicos=0 duplicados=0 seleccionados=0 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:11.781 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=2 vectoriales=2 léxicos=0 duplicados=0 seleccionados=2 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:11.783 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=3 vectoriales=2 léxicos=0 duplicados=0 seleccionados=2 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+La respuesta generada no contiene afirmaciones verificables; se devuelven los pasajes recuperados
+18:18:11.784 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=3 vectoriales=2 léxicos=0 duplicados=0 seleccionados=2 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:11.786 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=3 vectoriales=2 léxicos=0 duplicados=0 seleccionados=2 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:11.788 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=3 vectoriales=2 léxicos=0 duplicados=0 seleccionados=2 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+La respuesta generada no contiene afirmaciones verificables; se devuelven los pasajes recuperados
+18:18:11.790 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=3 vectoriales=0 léxicos=0 duplicados=0 seleccionados=0 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.154 s -- in com.rag.aplicacion.PruebaServicioConsultaDocumental
+[INFO] Running com.rag.aplicacion.PruebaServicioConsultasEstructuradas
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Lista georgianos con mas de 15 victorias
+Consulta ejecutada: Filtros estructurados - victorias mayores que 15; nacionalidad: Georgia
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Dame la lista
+Consulta ejecutada: Listado completo de peleadores
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: numero de peleadores
+Consulta ejecutada: Conteo de peleadores - todos los peleadores
+Resultados encontrados: 0
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: numero de luchadores
+Consulta ejecutada: Conteo de peleadores - todos los peleadores
+Resultados encontrados: 0
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: total de peleadores
+Consulta ejecutada: Conteo de peleadores - todos los peleadores
+Resultados encontrados: 0
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: total de luchadores
+Consulta ejecutada: Conteo de peleadores - todos los peleadores
+Resultados encontrados: 0
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: null
+Advertencia: no se pudo interpretar la consulta estructurada
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cual es la categoria de Holloway?
+Consulta ejecutada: Datos estructurados de Max Holloway
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cual es el estilo de Holloway?
+Consulta ejecutada: Datos estructurados de Max Holloway
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Holloway es campeon?
+Consulta ejecutada: Datos estructurados de Max Holloway
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cuantas victorias tiene Ilia Topuria?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Lista de campeones
+Consulta ejecutada: Filtros estructurados - campeones actuales
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Lista de peleadores sin titulo
+Consulta ejecutada: Filtros estructurados - sin titulo actual
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores del top 5 del ranking
+Consulta ejecutada: Filtros estructurados - ranking top 5
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Lista los grappler de peso pluma
+Consulta ejecutada: Filtros estructurados - categoria: Featherweight; estilo: Grappler
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cual es el record de Ilia Topuria?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cuantas derrotas tiene Ilia Topuria?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cuantos empates tiene Ilia Topuria?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cual es el ranking de Ilia Topuria?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Que altura tiene Ilia?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Que alcance tiene Ilia?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cuando nacio Ilia?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cual es la categoria de Ilia?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Que guardia usa Ilia?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Ilia es campeon?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cual es el estilo de Ilia?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Que peleadores tienen mas de 15 victorias?
+Consulta ejecutada: Filtros estructurados - victorias mayores que 15
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Lista peso mosca
+Consulta ejecutada: Filtros estructurados - categoria: Flyweight
+Resultados encontrados: 2
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cual es el record de Luchador Desconocido?
+Consulta ejecutada: Datos estructurados de Luchador Desconocido
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cuantas victorias tiene Luchador Desconocido?
+Consulta ejecutada: Datos estructurados de Luchador Desconocido
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cual es el ranking de Luchador Desconocido?
+Consulta ejecutada: Datos estructurados de Luchador Desconocido
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Que altura tiene Luchador Desconocido?
+Consulta ejecutada: Datos estructurados de Luchador Desconocido
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Que alcance tiene Luchador Desconocido?
+Consulta ejecutada: Datos estructurados de Luchador Desconocido
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cuando nacio Luchador Desconocido?
+Consulta ejecutada: Datos estructurados de Luchador Desconocido
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cual es la nacionalidad de Luchador Desconocido?
+Consulta ejecutada: Datos estructurados de Luchador Desconocido
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Luchador Desconocido es campeon?
+Consulta ejecutada: Datos estructurados de Luchador Desconocido
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Lista de peso mosca
+Consulta ejecutada: Filtros estructurados - categoria: Flyweight
+Resultados encontrados: 0
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores con al menos 10 victorias
+Consulta ejecutada: Filtros estructurados - victorias mayores o iguales que 10
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores con como maximo 10 victorias
+Consulta ejecutada: Filtros estructurados - victorias menores o iguales que 10
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores con menos de 10 victorias
+Consulta ejecutada: Filtros estructurados - victorias menores que 10
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores con exactamente 10 victorias
+Consulta ejecutada: Filtros estructurados - victorias iguales a 10
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores con mas de 3 derrotas
+Consulta ejecutada: Filtros estructurados - derrotas mayores que 3
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores con al menos 3 derrotas
+Consulta ejecutada: Filtros estructurados - derrotas mayores o iguales que 3
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores con menos de 3 derrotas
+Consulta ejecutada: Filtros estructurados - derrotas menores que 3
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores con como maximo 3 derrotas
+Consulta ejecutada: Filtros estructurados - derrotas menores o iguales que 3
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Peleadores con exactamente 3 derrotas
+Consulta ejecutada: Filtros estructurados - derrotas iguales a 3
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Luchadores nacidos despues de 1990
+Consulta ejecutada: Filtros estructurados - nacidos despues de 1990
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Luchadores nacidos antes de 1990
+Consulta ejecutada: Filtros estructurados - nacidos antes de 1990
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Luchadores nacidos en 1990
+Consulta ejecutada: Filtros estructurados - nacidos en 1990
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Color favorito del arbitro
+Advertencia: no se pudo interpretar la consulta estructurada
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cuantos luchadores hay
+Consulta ejecutada: Conteo de peleadores - todos los peleadores
+Resultados encontrados: 0
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Dame la lista
+Consulta ejecutada: Listado completo de peleadores
+Resultados encontrados: 1
+======================================
+
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: Cuantos luchadores hay?
+Consulta ejecutada: Conteo de peleadores - todos los peleadores
+Resultados encontrados: 2
+======================================
+
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.125 s -- in com.rag.aplicacion.PruebaServicioConsultasEstructuradas
+[INFO] Running com.rag.aplicacion.PruebaServicioExtraccionMetadatos
+
+======================================
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+======================================
+ID del documento: ilia
+Respuesta LLM extracción:
+{
+  "nombre":"Ilia Topuria",
+  "apodo":"El Matador",
+  "fechaNacimiento":"1997-07-21",
+  "nacionalidad":"Georgia",
+  "categoriaPeso":"Featherweight",
+  "guardia":"Orthodox",
+  "altura":"170 cm",
+  "alcance":175,
+  "victoriasTotales":"16",
+  "derrotasTotales":0,
+  "empatesTotales":null,
+  "victoriasKo":6,
+  "victoriasSumision":4,
+  "victoriasDecision":6,
+  "estiloPelea":"Grappler/Striker",
+  "debutUfc":"2020-10-10",
+  "posicionRanking":1,
+  "poseeTitulo":"true",
+  "notas":"Perfil técnico"
+}
+Creando nuevo luchador: ilia
+Metadatos guardados en PostgreSQL
+  - Nombre: Ilia Topuria
+  - Nacionalidad: Georgia
+  - Categoría: Featherweight
+  - Estilo: Grappler/Striker
+======================================
+
+
+======================================
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+======================================
+ID del documento: ilia
+Respuesta LLM extracción:
+{
+  "nombre":"cuya identidad competitiva",
+  "nacionalidad":"Georgia",
+  "categoriaPeso":"Featherweight",
+  "fechaNacimiento":null,
+  "estiloPelea":null,
+  "notas":null
+}
+Actualizando luchador existente: ilia
+Metadatos guardados en PostgreSQL
+  - Nombre: Ilia Topuria
+  - Nacionalidad: Georgia
+  - Categoría: Featherweight
+  - Estilo: Grappler/Striker/Wrestler
+======================================
+
+
+======================================
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+======================================
+ID del documento: max
+Respuesta LLM extracción:
+{"nombre":null,"categoriaPeso":"Featherweight","estiloPelea":"Striker"}
+Creando nuevo luchador: max
+Metadatos guardados en PostgreSQL
+  - Nombre: Max Holloway
+  - Nacionalidad: null
+  - Categoría: Featherweight
+  - Estilo: Striker
+======================================
+
+
+======================================
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+======================================
+ID del documento: formatos
+Respuesta LLM extracción:
+{
+  "nombre":"Prueba Formatos",
+  "categoriaPeso":"Welterweight",
+  "estiloPelea":"Wrestler",
+  "fechaNacimiento":"fecha-invalida",
+  "debutUfc":"tambien-invalida",
+  "altura":"alta",
+  "alcance":180.5,
+  "poseeTitulo":"quizas",
+  "notas":"n/a"
+}
+Advertencia: no se pudo interpretar fechaNacimiento: fecha-invalida
+Advertencia: no se pudo interpretar debutUfc: tambien-invalida
+Creando nuevo luchador: formatos
+Metadatos guardados en PostgreSQL
+  - Nombre: Prueba Formatos
+  - Nacionalidad: null
+  - Categoría: Welterweight
+  - Estilo: Wrestler
+======================================
+
+
+======================================
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+======================================
+ID del documento: aislado
+Respuesta LLM extracción:
+{"nombre":"Nombre aislado"}
+Creando nuevo luchador: aislado
+No se guardará metadatos para 'aislado': la extracción no identificó un perfil de luchador de MMA válido
+
+======================================
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+======================================
+ID del documento: fallo
+Advertencia: error extrayendo metadatos: sin modelo
+java.lang.IllegalStateException: sin modelo
+	at com.rag.aplicacion.ServicioExtraccionMetadatos.extraerYGuardarMetadatosLuchador(ServicioExtraccionMetadatos.java:39)
+	at com.rag.aplicacion.PruebaServicioExtraccionMetadatos.manejaElFalloDelModeloSinGuardar(PruebaServicioExtraccionMetadatos.java:251)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+======================================
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+======================================
+ID del documento: merab
+Respuesta LLM extracción:
+{"nombre":"Merab Dvalishvili","categoriaPeso":"Bantamweight","estiloPelea":"Wrestler"}
+Actualizando luchador existente: merab
+Metadatos guardados en PostgreSQL
+  - Nombre: Merab Dvalishvili
+  - Nacionalidad: null
+  - Categoría: Bantamweight
+  - Estilo: Wrestler
+======================================
+
+
+======================================
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+======================================
+ID del documento: ilia-nuevo
+Respuesta LLM extracción:
+{
+  "nombre":"cuya identidad competitiva",
+  "categoriaPeso":"Featherweight",
+  "estiloPelea":"Striker"
+}
+Creando nuevo luchador: ilia-nuevo
+Metadatos guardados en PostgreSQL
+  - Nombre: Ilia Topuria
+  - Nacionalidad: null
+  - Categoría: Featherweight
+  - Estilo: Striker
+======================================
+
+
+======================================
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+======================================
+ID del documento: archivo-profile
+Respuesta LLM extracción:
+esto no es json
+Error interpretando el JSON del luchador: Unrecognized token 'esto': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 5]
+Creando nuevo luchador: archivo-profile
+No se guardará metadatos para 'archivo-profile': la extracción no identificó un perfil de luchador de MMA válido
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.rag.aplicacion.PruebaServicioExtraccionMetadatos
+[INFO] Running com.rag.aplicacion.PruebaServicioIngesta
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+18:18:12.360 [main] WARN org.apache.pdfbox.pdmodel.font.FileSystemFontProvider -- 9 new fonts found, font cache will be re-built
+18:18:12.361 [main] WARN org.apache.pdfbox.pdmodel.font.FileSystemFontProvider -- Building on-disk font cache, this may take a while
+18:18:16.186 [main] WARN org.apache.pdfbox.pdmodel.font.FileSystemFontProvider -- Could not write to font cache
+java.io.FileNotFoundException: C:\Users\pelud\.pdfbox.cache (Acceso denegado)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:255)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:210)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:171)
+	at java.base/java.io.FileWriter.<init>(FileWriter.java:98)
+	at org.apache.pdfbox.pdmodel.font.FileSystemFontProvider.saveDiskCache(FileSystemFontProvider.java:442)
+	at org.apache.pdfbox.pdmodel.font.FileSystemFontProvider.<init>(FileSystemFontProvider.java:373)
+	at org.apache.pdfbox.pdmodel.font.FontMapperImpl$DefaultFontProvider.<clinit>(FontMapperImpl.java:141)
+	at org.apache.pdfbox.pdmodel.font.FontMapperImpl.getProvider(FontMapperImpl.java:160)
+	at org.apache.pdfbox.pdmodel.font.FontMapperImpl.findFont(FontMapperImpl.java:430)
+	at org.apache.pdfbox.pdmodel.font.FontMapperImpl.findFontBoxFont(FontMapperImpl.java:393)
+	at org.apache.pdfbox.pdmodel.font.FontMapperImpl.getFontBoxFont(FontMapperImpl.java:367)
+	at org.apache.pdfbox.pdmodel.font.PDType1Font.<init>(PDType1Font.java:146)
+	at org.apache.pdfbox.pdmodel.font.PDType1Font.<clinit>(PDType1Font.java:79)
+	at com.rag.aplicacion.PruebaServicioIngesta.crearPdf(PruebaServicioIngesta.java:200)
+	at com.rag.aplicacion.PruebaServicioIngesta.rechazaUnaCantidadDeVectoresDistintaALosFragmentos(PruebaServicioIngesta.java:164)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+18:18:16.190 [main] WARN org.apache.pdfbox.pdmodel.font.FileSystemFontProvider -- Installed fonts information will have to be reloaded for each start
+18:18:16.190 [main] WARN org.apache.pdfbox.pdmodel.font.FileSystemFontProvider -- You can assign a directory to the 'pdfbox.fontcache' property
+18:18:16.190 [main] WARN org.apache.pdfbox.pdmodel.font.FileSystemFontProvider -- Finished building on-disk font cache, found 301 fonts
+Iniciando ingesta de PDF: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\junit16021680498760821018\fighter.pdf
+Total de páginas: 1
+Procesando página 1/1
+=== PÁGINA 1 ===
+Longitud del texto extraído: 22 caracteres
+Total de fragmentos generados de la página 1: 1
+Procesando lote de 1 fragmentos...
+Iniciando ingesta de PDF: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\junit11389478702584404085\fighter.pdf
+Total de páginas: 1
+Procesando página 1/1
+=== PÁGINA 1 ===
+Longitud del texto extraído: 56 caracteres
+Total de fragmentos generados de la página 1: 1
+Procesando lote de 1 fragmentos...
+
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+Iniciando ingesta de PDF: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\junit11389478702584404085\fighter.pdf
+Total de páginas: 1
+Procesando página 1/1
+=== PÁGINA 1 ===
+Longitud del texto extraído: 56 caracteres
+Total de fragmentos generados de la página 1: 1
+Procesando lote de 1 fragmentos...
+
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+Iniciando ingesta de PDF: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\junit17353957507268918396\vacio.pdf
+Total de páginas: 1
+Procesando página 1/1
+=== PÁGINA 1 ===
+Longitud del texto extraído: 0 caracteres
+Página vacía, omitida
+
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+No se pudo extraer texto del documento para generar metadatos
+Iniciando ingesta de PDF: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\junit17353957507268918396\vacio.pdf
+Total de páginas: 1
+Procesando página 1/1
+=== PÁGINA 1 ===
+Longitud del texto extraído: 0 caracteres
+Página vacía, omitida
+
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+No se pudo extraer texto del documento para generar metadatos
+Iniciando ingesta de PDF: \
+Iniciando ingesta de PDF: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\junit2072379167480737846\fighter.pdf
+Total de páginas: 1
+Procesando página 1/1
+=== PÁGINA 1 ===
+Longitud del texto extraído: 55 caracteres
+Procesando lote de 1 fragmentos...
+Procesando lote de 1 fragmentos...
+Procesando lote de 1 fragmentos...
+Total de fragmentos generados de la página 1: 3
+
+=== EXTRAYENDO METADATOS ESTRUCTURADOS ===
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.383 s -- in com.rag.aplicacion.PruebaServicioIngesta
+[INFO] Running com.rag.aplicacion.PruebaServicioRecuperacionDocumental
+18:18:16.333 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=HIBRIDA alcance=SIN_COINCIDENCIAS k=6 vectoriales=0 léxicos=0 duplicados=0 seleccionados=0 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:16.336 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=HIBRIDA alcance=SIN_RESTRICCION k=1 vectoriales=1 léxicos=1 duplicados=0 seleccionados=1 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=1]
+18:18:16.336 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=HIBRIDA alcance=SIN_RESTRICCION k=2 vectoriales=1 léxicos=0 duplicados=0 seleccionados=1 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:16.337 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=HIBRIDA alcance=SIN_RESTRICCION k=2 vectoriales=0 léxicos=0 duplicados=0 seleccionados=0 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:16.338 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=HIBRIDA alcance=SIN_RESTRICCION k=3 vectoriales=3 léxicos=0 duplicados=1 seleccionados=1 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:16.339 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=LEXICA alcance=SIN_RESTRICCION k=1 vectoriales=0 léxicos=1 duplicados=0 seleccionados=1 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+18:18:16.340 [main] WARN com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación fallida. modo=HIBRIDA alcance=SIN_RESTRICCION etapa=selección totalMs=0 error=ExcepcionServicioExterno
+18:18:16.341 [main] WARN com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación fallida. modo=HIBRIDA alcance=SIN_RESTRICCION etapa=BM25 totalMs=0 error=ExcepcionServicioExterno
+18:18:16.342 [main] INFO com.rag.aplicacion.ServicioRecuperacionDocumental -- Recuperación modo=HIBRIDA alcance=SOLO_DOCUMENTOS k=2 vectoriales=2 léxicos=2 duplicados=1 seleccionados=2 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=0, totalMs=0]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.rag.aplicacion.PruebaServicioRecuperacionDocumental
+[INFO] Running com.rag.aplicacion.PruebaValidadorRespuestaDocumental
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.rag.aplicacion.PruebaValidadorRespuestaDocumental
+[INFO] Running com.rag.configuracion.PruebaConfiguracionAplicacion
+18:18:16.443 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.rag.configuracion.PruebaConfiguracionAplicacion]: PruebaConfiguracionAplicacion does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:18:16.567 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.rag.AplicacionRag for test class com.rag.configuracion.PruebaConfiguracionAplicacion
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.2)
+
+2026-11-17T18:18:16.985-03:00  INFO 27720 --- [           main] c.r.c.PruebaConfiguracionAplicacion      : Starting PruebaConfiguracionAplicacion using Java 25.0.3 with PID 27720 (started by pelud in C:\Users\pelud\Documents\UNRN\Trabajo Final de Carrera\RAG-MMA\backend\Java)
+2026-11-17T18:18:16.986-03:00  INFO 27720 --- [           main] c.r.c.PruebaConfiguracionAplicacion      : No active profile set, falling back to 1 default profile: "default"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/C:/Users/pelud/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.26/tomcat-embed-core-10.1.26.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-11-17T18:18:19.233-03:00  INFO 27720 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:19.233-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:19.240-03:00  INFO 27720 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-17T18:18:19.249-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 16 ms
+2026-11-17T18:18:19.288-03:00  INFO 27720 --- [           main] c.r.c.PruebaConfiguracionAplicacion      : Started PruebaConfiguracionAplicacion in 2.58 seconds (process running for 9.328)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.082 s -- in com.rag.configuracion.PruebaConfiguracionAplicacion
+[INFO] Running com.rag.configuracion.PruebaConfiguracionModeloLenguaje
+2026-11-17T18:18:19.689-03:00  WARN 27720 --- [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'modeloLenguaje' defined in com.rag.configuracion.ConfiguracionAdaptadores: Failed to instantiate [com.rag.aplicacion.puerto.ModeloLenguaje]: Factory method 'modeloLenguaje' threw exception with message: Falta OPENAI_API_KEY para el proveedor OpenAI
+2026-11-17T18:18:19.740-03:00  WARN 27720 --- [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'modeloLenguaje' defined in com.rag.configuracion.ConfiguracionAdaptadores: Failed to instantiate [com.rag.aplicacion.puerto.ModeloLenguaje]: Factory method 'modeloLenguaje' threw exception with message: Falta OPENAI_MODEL para el proveedor OpenAI
+2026-11-17T18:18:19.783-03:00  WARN 27720 --- [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'modeloLenguaje' defined in com.rag.configuracion.ConfiguracionAdaptadores: Failed to instantiate [com.rag.aplicacion.puerto.ModeloLenguaje]: Factory method 'modeloLenguaje' threw exception with message: Falta GEMINI_API_KEY para el proveedor Gemini
+2026-11-17T18:18:19.825-03:00  WARN 27720 --- [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'modeloLenguaje' defined in com.rag.configuracion.ConfiguracionAdaptadores: Failed to instantiate [com.rag.aplicacion.puerto.ModeloLenguaje]: Factory method 'modeloLenguaje' threw exception with message: Falta GEMINI_MODEL para el proveedor Gemini
+2026-11-17T18:18:19.858-03:00  WARN 27720 --- [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.boot.context.properties.ConfigurationPropertiesBindException: Error creating bean with name 'rag-com.rag.configuracion.PropiedadesRag': Could not bind properties to 'PropiedadesRag' : prefix=rag, ignoreInvalidFields=false, ignoreUnknownFields=true
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.509 s -- in com.rag.configuracion.PruebaConfiguracionModeloLenguaje
+[INFO] Running com.rag.dominio.PruebaDominioLuchadores
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.rag.dominio.PruebaDominioLuchadores
+[INFO] Running com.rag.evaluacion.PruebaEvaluacionRecuperacion
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.rag.evaluacion.PruebaEvaluacionRecuperacion
+[INFO] Running com.rag.infraestructura.gemini.PruebaClienteGemini
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.rag.infraestructura.gemini.PruebaClienteGemini
+[INFO] Running com.rag.infraestructura.ollama.PruebaClienteOllama
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.rag.infraestructura.ollama.PruebaClienteOllama
+[INFO] Running com.rag.infraestructura.openai.PruebaClienteOpenAI
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.rag.infraestructura.openai.PruebaClienteOpenAI
+[INFO] Running com.rag.infraestructura.PruebaClienteHttp
+[HTTP] POST http://ollama:11434/api/generate
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] GET http://servicio/recurso
+[HTTP] Tamaño del cuerpo: 4 caracteres
+[HTTP] 200 correcto (respuesta: 19 caracteres)
+[HTTP] PUT http://servicio/recurso
+[HTTP] Tamaño del cuerpo: 11 caracteres
+[HTTP] 200 correcto (respuesta: 11 caracteres)
+[HTTP] POST http://localhost/api
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] 200 correcto (respuesta: 10 caracteres)
+[HTTP] POST http://localhost:9000/generar-vectores
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] POST http://qdrant:6333/collections
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] ERROR 503 estado
+[HTTP] Respuesta: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...
+[HTTP] PUT http://desconocido/api
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] ERROR 400 estado
+[HTTP] Respuesta: solicitud inválida
+[HTTP] POST http://localhost:6333/api
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] POST http://localhost:9000/api
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] POST http://localhost:11434/api
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] POST http://servicio/api
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] 200 correcto (respuesta: 0 caracteres)
+[HTTP] POST http://servicio/api
+[HTTP] Tamaño del cuerpo: 2 caracteres
+[HTTP] 200 correcto (respuesta: 0 caracteres)
+[HTTP] POST http://servicio/api
+[HTTP] Tamaño del cuerpo: 20 caracteres
+[HTTP] 200 correcto (respuesta: 11 caracteres)
+[HTTP] POST http://servicio/api
+[HTTP] Tamaño del cuerpo: 20 caracteres
+[HTTP] 200 correcto (respuesta: 17 caracteres)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.rag.infraestructura.PruebaClienteHttp
+[INFO] Running com.rag.infraestructura.PruebaClienteQdrant
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: ya existe
+La colección ya existía; se verifica su configuración
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Colección 'fighters' creada
+=== FIN DE INICIALIZACIÓN ===
+
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: sin estado
+
+--- INSERCIÓN O ACTUALIZACIÓN EN QDRANT ---
+Fragmentos recibidos: 1
+Primer vector: 3 dimensiones
+Primera carga útil - ID documento: ilia-profile, página: 2
+Enviando 1 puntos a Qdrant
+Inserción o actualización exitosa
+--- FIN DE ENVÍO A QDRANT ---
+
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: no disponible
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: ya existe
+La colección ya existía; se verifica su configuración
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: ya existe
+La colección ya existía; se verifica su configuración
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+=== FIN DE INICIALIZACIÓN ===
+
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: ya existe
+La colección ya existía; se verifica su configuración
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+=== FIN DE INICIALIZACIÓN ===
+
+
+--- INSERCIÓN O ACTUALIZACIÓN EN QDRANT ---
+Fragmentos recibidos: 1
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Colección 'fighters' creada
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: ya existe
+La colección ya existía; se verifica su configuración
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+=== FIN DE INICIALIZACIÓN ===
+
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: ya existe
+La colección ya existía; se verifica su configuración
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+
+--- INSERCIÓN O ACTUALIZACIÓN EN QDRANT ---
+Fragmentos recibidos: 0
+Enviando 0 puntos a Qdrant
+Inserción o actualización exitosa
+--- FIN DE ENVÍO A QDRANT ---
+
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: ya existe
+La colección ya existía; se verifica su configuración
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Colección 'fighters' creada
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: fighters
+URL base: http://qdrant:6333
+Error al crear la colección: ya existe
+La colección ya existía; se verifica su configuración
+Eliminando fragmentos anteriores del documento: ilia
+Fragmentos anteriores eliminados
+[INFO] Tests run: 35, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.rag.infraestructura.PruebaClienteQdrant
+[INFO] Running com.rag.infraestructura.PruebaClienteVectoresSemanticos
+--- Vector semántico único (texto: 8 caracteres) ---
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 1
+Vectores generados: 1
+Dimensiones: 2
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 0
+Vectores generados: 0
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 2
+Vectores generados: 2
+Dimensiones: 3
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+--- Vector semántico único (texto: 8 caracteres) ---
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 1
+Vectores generados: 0
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.rag.infraestructura.PruebaClienteVectoresSemanticos
+[INFO] Running com.rag.infraestructura.PruebaIntegracionBm25Qdrant
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.rag.infraestructura.PruebaIntegracionBm25Qdrant
+[INFO] Running com.rag.presentacion.PruebaControladorRag
+2026-11-17T18:18:20.154-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.155-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.155-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== INICIALIZANDO ALMACÉN DOCUMENTAL ===
+======================================
+======================================
+
+2026-11-17T18:18:20.173-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.173-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.173-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-17T18:18:20.248-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.248-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.248-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: perfil.bin
+ID del documento: ilia
+Archivo guardado temporalmente en: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\carga-12613583969164468956.pdf
+
+======================================
+=== SUBIDA E INGESTA EXITOSA ===
+======================================
+
+2026-11-17T18:18:20.261-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.262-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.262-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-17T18:18:20.274-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.274-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.274-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: perfil.pdf
+ID del documento: fallo
+Archivo guardado temporalmente en: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\carga-6858805350316855602.pdf
+2026-11-17T18:18:20.281-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.281-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.281-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-17T18:18:20.290-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.290-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.290-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-17T18:18:20.306-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.306-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.306-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-17T18:18:20.320-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.320-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.320-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: Topuria.PDF
+ID del documento:   ilia  
+Archivo guardado temporalmente en: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\carga-13908132267509391810.pdf
+
+======================================
+=== SUBIDA E INGESTA EXITOSA ===
+======================================
+
+2026-11-17T18:18:20.329-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.329-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.329-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: perfil.txt
+ID del documento: ilia
+2026-11-17T18:18:20.336-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.337-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.337-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-17T18:18:20.344-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.344-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.344-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== INICIALIZANDO ALMACÉN DOCUMENTAL ===
+======================================
+2026-11-17T18:18:20.345-03:00 ERROR 27720 --- [           main] c.rag.error.ManejadorGlobalExcepciones   : Falló la dependencia externa Qdrant
+
+com.rag.error.ExcepcionServicioExterno: No se pudo contactar con Qdrant
+	at com.rag.presentacion.ControladorRag.inicializar(ControladorRag.java:53) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.11.jar:6.1.11]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.11.jar:6.1.11]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.11.jar:6.1.11]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.11.jar:6.1.11]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.11.jar:6.1.11]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.11.jar:6.1.11]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.11.jar:6.1.11]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.11.jar:6.1.11]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.11.jar:6.1.11]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.11.jar:6.1.11]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.26.jar:10.1.26]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.11.jar:6.1.11]
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72) ~[spring-test-6.1.11.jar:6.1.11]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.26.jar:10.1.26]
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165) ~[spring-test-6.1.11.jar:6.1.11]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.11.jar:6.1.11]
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201) ~[spring-test-6.1.11.jar:6.1.11]
+	at com.rag.presentacion.PruebaControladorRag.devuelveServicioNoDisponibleCuandoQdrantFalla(PruebaControladorRag.java:167) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728) ~[junit-platform-commons-1.10.3.jar:1.10.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.2.5.jar:3.2.5]
+
+2026-11-17T18:18:20.353-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.353-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.353-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: perfil.pdf
+ID del documento:    
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: perfil.pdf
+ID del documento: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+2026-11-17T18:18:20.359-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.359-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.359-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-17T18:18:20.365-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.365-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.365-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: Pregunta válida
+K: 6
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+
+2026-11-17T18:18:20.377-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.377-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.377-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: perfil.pdf
+ID del documento: null
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: perfil.bin
+ID del documento: ilia
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: null
+ID del documento: sin-nombre
+Archivo guardado temporalmente en: C:\Users\pelud\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{d350602b-d7a2-49e5-9db4-e9c4c0903995}\Temp\carga-8582458768148415412.pdf
+
+======================================
+=== SUBIDA E INGESTA EXITOSA ===
+======================================
+
+2026-11-17T18:18:20.392-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.392-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.392-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== SUBIENDO E INGIRIENDO PDF ===
+======================================
+Nombre del archivo: perfil.pdf
+ID del documento: ilia
+2026-11-17T18:18:20.398-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.398-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.398-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== INICIANDO INGESTA DE PDF ===
+======================================
+Archivo: perfiles/ilia.pdf
+ID del documento: ilia
+
+======================================
+=== INGESTA EXITOSA ===
+======================================
+
+2026-11-17T18:18:20.402-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.402-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.403-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-17T18:18:20.409-03:00  INFO 27720 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-17T18:18:20.409-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-17T18:18:20.409-03:00  INFO 27720 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: Pregunta válida
+K: 18
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.284 s -- in com.rag.presentacion.PruebaControladorRag
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 204, Failures: 0, Errors: 0, Skipped: 2
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ java-api ---
+[INFO] Building jar: C:\Users\pelud\Documents\UNRN\Trabajo Final de Carrera\RAG-MMA\backend\Java\target\java-api-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.2:repackage (repackage) @ java-api ---
+[INFO] Replacing main artifact C:\Users\pelud\Documents\UNRN\Trabajo Final de Carrera\RAG-MMA\backend\Java\target\java-api-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\pelud\Documents\UNRN\Trabajo Final de Carrera\RAG-MMA\backend\Java\target\java-api-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.14:report (verificar-cobertura) @ java-api ---
+[INFO] Loading execution data file C:\Users\pelud\Documents\UNRN\Trabajo Final de Carrera\RAG-MMA\backend\Java\target\jacoco.exec
+[INFO] Analyzed bundle 'java-api' with 82 classes
+[INFO] 
+[INFO] --- jacoco:0.8.14:check (verificar-cobertura) @ java-api ---
+[INFO] Loading execution data file C:\Users\pelud\Documents\UNRN\Trabajo Final de Carrera\RAG-MMA\backend\Java\target\jacoco.exec
+[INFO] Analyzed bundle 'java-api' with 82 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.001 s
+[INFO] Finished at: 2026-11-17T18:18:21-03:00
+[INFO] ------------------------------------------------------------------------

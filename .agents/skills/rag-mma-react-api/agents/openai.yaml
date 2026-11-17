@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA React: contratos y API"
+  short_description: "Sincronizar contratos TypeScript y peticiones HTTP"
+  default_prompt: "Usá $rag-mma-react-api para resolver el cambio de contratos o cliente HTTP solicitado en RAG-MMA."

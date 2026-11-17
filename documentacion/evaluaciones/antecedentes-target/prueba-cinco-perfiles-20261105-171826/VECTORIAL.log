@@ -1,0 +1,130 @@
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: ¿Que estilos tiene cada luchador?
+K: 6
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: ¿Que estilos tiene cada luchador?
+K solicitado: 6
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Que estilos tiene cada luchador?
+[HTTP] POST http://ollama:11434/api/generate
+[HTTP] Tamaño del cuerpo: 1773 caracteres
+[HTTP] 200 correcto (respuesta: 3156 caracteres)
+Respuesta del LLM para clasificación:
+{
+"tipo": "SEMANTICA",
+"razonamiento": "La pregunta requiere comprender el significado del texto y analizar la información sobre los estilos de cada luchador.",
+"confianza": 0.95
+}
+Tipo determinado: SEMANTICA
+Confianza: 0.95
+======================================
+
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: La pregunta requiere comprender el significado del texto y analizar la información sobre los estilos de cada luchador.
+Confianza: 0.95
+-------------------------------
+
+Ejecutando consulta documental...
+--- Vector semántico único (texto: 33 caracteres) ---
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 1
+[HTTP] POST http://servicio-vectores:9000/generar-vectores
+[HTTP] Tamaño del cuerpo: 48 caracteres
+[HTTP] 200 correcto (respuesta: 8051 caracteres)
+Vectores generados: 1
+Dimensiones: 384
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 4752 caracteres
+[HTTP] 200 correcto (respuesta: 4987 caracteres)
+2026-11-05T20:18:49.295Z  INFO 1 --- [nio-8080-exec-7] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=6 vectoriales=6 léxicos=0 duplicados=0 seleccionados=6 tiempos=Tiempos[vectorizacionMs=217, vectorialMs=164, lexicoMs=0, totalMs=392]
+[HTTP] POST http://ollama:11434/api/generate
+[HTTP] Tamaño del cuerpo: 4966 caracteres
+[HTTP] 200 correcto (respuesta: 8502 caracteres)
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+K: 6
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+K solicitado: 6
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+[HTTP] POST http://ollama:11434/api/generate
+[HTTP] Tamaño del cuerpo: 1814 caracteres
+[HTTP] 200 correcto (respuesta: 3269 caracteres)
+Respuesta del LLM para clasificación:
+{"tipo": "SEMANTICA", 
+ "razonamiento": "La pregunta requiere analizar y comparar el estilo de suelo de dos luchadores, lo que implica comprender sus estrategias y tácticas.", 
+ "confianza": 0.95}
+Tipo determinado: SEMANTICA
+Confianza: 0.95
+======================================
+
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: La pregunta requiere analizar y comparar el estilo de suelo de dos luchadores, lo que implica comprender sus estrategias y tácticas.
+Confianza: 0.95
+-------------------------------
+
+Ejecutando consulta documental...
+--- Vector semántico único (texto: 74 caracteres) ---
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 1
+[HTTP] POST http://servicio-vectores:9000/generar-vectores
+[HTTP] Tamaño del cuerpo: 89 caracteres
+[HTTP] 200 correcto (respuesta: 8073 caracteres)
+Vectores generados: 1
+Dimensiones: 384
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 4751 caracteres
+[HTTP] 200 correcto (respuesta: 5266 caracteres)
+2026-11-05T20:19:46.309Z  INFO 1 --- [nio-8080-exec-3] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=6 vectoriales=6 léxicos=0 duplicados=0 seleccionados=6 tiempos=Tiempos[vectorizacionMs=34, vectorialMs=49, lexicoMs=0, totalMs=84]
+[HTTP] POST http://ollama:11434/api/generate
+[HTTP] Tamaño del cuerpo: 5298 caracteres
+[HTTP] 200 correcto (respuesta: 8866 caracteres)
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+

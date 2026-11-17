@@ -1,0 +1,35 @@
+{
+  "referencia": "La comparación k=6 usa las respuestas guardadas del 6 de noviembre; no se volvieron a ejecutar con k=6.",
+  "resultados": [
+    {
+      "pregunta": "estilos",
+      "k": 18,
+      "respuesta_generada_aceptada": false,
+      "fragmentos_de_respaldo": 18,
+      "perfiles_en_pasajes": [
+        "alexander-volkanovski-perfil-tecnico-y-competitivo",
+        "arman-tsarukyan-perfil-tecnico-y-competitivo",
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+        "sergei-pavlovich-perfil-tecnico-y-competitivo",
+        "topuria-prueba"
+      ],
+      "pasaje_topuria_suelo": false,
+      "pasaje_pavlovich_suelo": true
+    },
+    {
+      "pregunta": "suelo",
+      "k": 18,
+      "respuesta_generada_aceptada": false,
+      "fragmentos_de_respaldo": 18,
+      "perfiles_en_pasajes": [
+        "alexander-volkanovski-perfil-tecnico-y-competitivo",
+        "arman-tsarukyan-perfil-tecnico-y-competitivo",
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+        "sergei-pavlovich-perfil-tecnico-y-competitivo",
+        "topuria-prueba"
+      ],
+      "pasaje_topuria_suelo": true,
+      "pasaje_pavlovich_suelo": true
+    }
+  ]
+}

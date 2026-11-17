@@ -1,0 +1,26 @@
+{
+  "modelo": "gemini-3.5-flash-lite",
+  "proveedor": "gemini",
+  "pregunta": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+  "cambio": "Solo se agrega generation_config.thinking_level=low a la solicitud del control; mismo modelo Gemini 3.5 Flash-Lite, mensaje y pasajes. Inyeccion en auxiliar de diagnostico, sin modificar adaptador de produccion.",
+  "control": "../../../contexto-reducido-suelo-20261117/captura-http-comparacion-parcial/ejecucion.json",
+  "referencias": [
+    "C5",
+    "C12",
+    "C17"
+  ],
+  "pasajes_seleccionados": 3,
+  "contexto_completo_y_cierre_identicos_al_control": true,
+  "sha256_prompt": "d4576bd8536e899ba36400d9c16e9baf17f2513d02e67094447e341bf859e1db",
+  "sha256_contexto": "0a47ee677d644b879173ca6f1fe5c95396e1426a03ff71fb9b81a9ccae760c23",
+  "caracteres_prompt": 3029,
+  "jar_sha256": "fd4196c0075562b65caf75459c28174c734255960fcc9e7399da2a93481b4056",
+  "llamadas_planeadas": 1,
+  "sin_respuesta_de_la_otra_prueba_como_entrada": true,
+  "sin_nueva_recuperacion": true,
+  "captura": "Cuerpo JSON de solicitud, cabeceras con credenciales ocultas y cuerpo completo descomprimido de respuesta; sin alterar el cuerpo que consume el adaptador",
+  "revision_git": "ae59f5acf02974d673742028ef9a1c729600f6c0",
+  "fuente_auxiliar_sha256": "f5d5c5c3674b5887a6c1b22dfac4c5f36fc5e6f6f25f3b371e768adadfbd7d4f",
+  "clase_auxiliar_sha256": "5d5ceeaa2385c3260f9946e3a3e2d846e657cf30333931698c31a220dfa96d52",
+  "documentacion": "https://aistudio.google.com/docs/thinking"
+}

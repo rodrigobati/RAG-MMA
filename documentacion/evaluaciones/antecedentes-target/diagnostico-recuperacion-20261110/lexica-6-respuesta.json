@@ -1,0 +1,92 @@
+{
+  "result": {
+    "points": [
+      {
+        "id": "753452c3-6476-3005-b29b-e07ac3ff4b60",
+        "version": 13,
+        "score": 4.024022,
+        "payload": {
+          "doc_id": "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+          "source_name": "Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+          "page": 1,
+          "chunk_index": 1,
+          "char_start": 0,
+          "char_end": 600,
+          "text": "Khabib Nurmagomedov – Perfil técnico y \ncompetitivo \nFecha de nacimiento: 1988-09-20 \n1. Introducción general \nKhabib Nurmagomedov es un peleador cuya identidad competitiva se sostiene en un \ngrappling dominante, una presión constante y un control posicional que limita de manera \nextrema las opciones del rival. Compitió en el peso ligero y se caracterizó por imponer un \nestilo de combate basado en desgaste físico, transiciones encadenadas y control absoluto \nen el suelo. Su eficiencia táctica y su habilidad para neutralizar por completo el juego del \noponente lo posicionan como uno de los refe"
+        }
+      },
+      {
+        "id": "1d18f2f2-f969-3d6f-a249-f85eb88f2fc5",
+        "version": 13,
+        "score": 3.785491,
+        "payload": {
+          "doc_id": "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+          "source_name": "Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+          "page": 2,
+          "chunk_index": 3,
+          "char_start": 1100,
+          "char_end": 1700,
+          "text": "e que establezca contacto. Además, si un oponente logra cortar \nsus entradas repetidamente o mantener distancia amplia, su estilo pierde parte de su inercia \ninicial. Su juego depende de cerrar distancia; si el rival logra evitar ese primer paso, puede \nneutralizar temporalmente su plan. Aun así, estas ventanas suelen ser pequeñas, ya que su \npresión tiende a imponerse con el tiempo. \n7. Análisis técnico general \nEn striking utiliza jabs y rectos simples, sumados a fintas cortas que lo ayudan a entrar. No \nbusca intercambiar golpes: busca crear una reacción. En grappling es uno de los ejemplos"
+        }
+      },
+      {
+        "id": "98937139-4403-3ebd-b838-ed99216f8a59",
+        "version": 16,
+        "score": 3.5277143,
+        "payload": {
+          "doc_id": "alexander-volkanovski-perfil-tecnico-y-competitivo",
+          "source_name": "Alexander Volkanovski – Perfil técnico y competitivo.pdf",
+          "page": 1,
+          "chunk_index": 2,
+          "char_start": 550,
+          "char_end": 1150,
+          "text": "splazamientos calculados, presión selectiva y una defensa versátil que le permite \nadaptarse a diferentes perfiles de oponentes. \n2. Trayectoria y evolución \nVolkanovski desarrolló inicialmente una base física sólida a partir de deportes de contacto y \nactividades de alta exigencia atlética. Esa etapa temprana moldeó su enfoque competitivo \ncentrado en la disciplina, el análisis y la mejora constante. Con el tiempo fue integrando \nelementos de wrestling, boxeo y grappling que le dieron un estilo equilibrado y estratégico. \nA lo largo de su carrera en UFC, su evolución se ha caracterizado por l"
+        }
+      },
+      {
+        "id": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+        "version": 2,
+        "score": 3.0519326,
+        "payload": {
+          "doc_id": "topuria-prueba",
+          "source_name": "topuria.pdf",
+          "page": 2,
+          "chunk_index": 3,
+          "char_start": 1100,
+          "char_end": 1700,
+          "text": "rol ni precisión \ndesde temprano, puede verse obligado a perseguir intercambios donde sus ventajas \ndisminuyen. \n7. Análisis técnico general \nEn striking, Topuria se mueve en líneas cortas, combinando desplazamientos eficientes con \ngolpes tensos que salen de la guardia sin preparación visible. Su mano derecha es su \nherramienta principal, pero su gancho izquierdo y sus uppercuts cortos cumplen la función \nde castigar entradas desordenadas. En grappling, su transición de pie a suelo es fluida y \nagresiva: conecta golpes duros que obligan al rival a defenderse alto, y desde allí toma \nángulos p"
+        }
+      },
+      {
+        "id": "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "version": 5,
+        "score": 2.6423166,
+        "payload": {
+          "doc_id": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+          "source_name": "Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+          "page": 1,
+          "chunk_index": 1,
+          "char_start": 0,
+          "char_end": 600,
+          "text": "Sergei Pavlovich – Perfil técnico y \ncompetitivo \nFecha de nacimiento: 1992-05-12 \n1. Introducción general \nSergei Pavlovich es un peleador cuya identidad competitiva se sostiene en un striking \nexplosivo, potencia extrema y una agresividad ofensiva que puede definir peleas en \nsegundos. Compite en el peso pesado, donde su alcance, velocidad para su tamaño y \ncapacidad de conectar golpes contundentes hacen que cada intercambio sea \npotencialmente decisivo. Su estilo se basa en presionar temprano, tomar el centro y obligar \nal rival a retroceder, generando situaciones donde sus manos pesadas se"
+        }
+      },
+      {
+        "id": "c24064e4-4451-3a6d-a4df-a4d4ab6f7043",
+        "version": 16,
+        "score": 2.3994696,
+        "payload": {
+          "doc_id": "alexander-volkanovski-perfil-tecnico-y-competitivo",
+          "source_name": "Alexander Volkanovski – Perfil técnico y competitivo.pdf",
+          "page": 2,
+          "chunk_index": 3,
+          "char_start": 1100,
+          "char_end": 1700,
+          "text": "retroceder en secuencias largas, su ofensiva tiende a volverse más \nconservadora, lo que le quita parte de su capacidad para dictar el ritmo. \n7. Análisis técnico general \nEn striking, Volkanovski construye su juego mediante precisión y movimiento. Usa fintas \nconstantes para generar reacciones y abrir caminos. Sus golpes rectos son fundamentales, \nacompañados de desplazamientos laterales que le permiten reposicionarse sin quedar \natrapado. En grappling, combina defensa sólida con la capacidad de romper el ritmo del \noponente cuando es necesario, utilizando clinch, presiones cortas y control p"
+        }
+      }
+    ]
+  },
+  "status": "ok",
+  "time": 0.002628893
+}

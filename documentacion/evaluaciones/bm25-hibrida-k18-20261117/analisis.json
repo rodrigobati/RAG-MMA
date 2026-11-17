@@ -1,0 +1,271 @@
+{
+  "nota": "Recuentos de capturas reales más revisión humana de las cinco líneas de estilos y sus fuentes. Los contadores de personas no equivalen a una certificación semántica completa.",
+  "casos": [
+    {
+      "modalidad": "bm25",
+      "pregunta": "estilos",
+      "http": 200,
+      "segundos_http": 7.092,
+      "k": 18,
+      "perfiles_contexto": {
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 4,
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 4,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 4,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 4,
+        "topuria-prueba": 2
+      },
+      "perfiles_citas_api": {
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 1,
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 1,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 1,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+        "topuria-prueba": 1
+      },
+      "fragmentos_contexto": 18,
+      "citas_api": 5,
+      "lineas_originales": 5,
+      "lineas_aceptadas_por_formato": 5,
+      "abstencion_literal": false,
+      "devolucion_de_pasajes": false,
+      "revision_humana": {
+        "criterio": "Personas descritas por nombre en la respuesta final y atribución de sus citas al perfil correspondiente; no mide exhaustividad de disciplinas ni exactitud global.",
+        "luchadores_descritos": [
+          {
+            "nombre": "Ilia Topuria",
+            "id_documento": "topuria-prueba",
+            "referencias": [
+              "C11"
+            ]
+          },
+          {
+            "nombre": "Sergei Pavlovich",
+            "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+            "referencias": [
+              "C6"
+            ]
+          },
+          {
+            "nombre": "Khabib Nurmagomedov",
+            "id_documento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+            "referencias": [
+              "C7"
+            ]
+          },
+          {
+            "nombre": "Arman Tsarukyan",
+            "id_documento": "arman-tsarukyan-perfil-tecnico-y-competitivo",
+            "referencias": [
+              "C4"
+            ]
+          },
+          {
+            "nombre": "Alexander Volkanovski",
+            "id_documento": "alexander-volkanovski-perfil-tecnico-y-competitivo",
+            "referencias": [
+              "C1"
+            ]
+          }
+        ],
+        "cantidad_luchadores_descritos": 5,
+        "esperados": 5,
+        "observaciones": [
+          "BM25: la cita C4 de Tsarukyan termina en \"ángulos poco pr\"; la respuesta completa \"poco previsibles\". El detalle completo no es verificable literalmente en esa cita.",
+          "Las descripciones son breves y no enumeran exhaustivamente todas las disciplinas."
+        ]
+      }
+    },
+    {
+      "modalidad": "bm25",
+      "pregunta": "suelo",
+      "http": 200,
+      "segundos_http": 4.806,
+      "k": 18,
+      "perfiles_contexto": {
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+        "topuria-prueba": 2,
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 2
+      },
+      "perfiles_citas_api": {
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+        "topuria-prueba": 2,
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 2
+      },
+      "fragmentos_contexto": 18,
+      "citas_api": 18,
+      "lineas_originales": 1,
+      "lineas_aceptadas_por_formato": 0,
+      "abstencion_literal": true,
+      "devolucion_de_pasajes": true,
+      "revision_humana": {
+        "comparacion_redactada": false,
+        "perfiles_solicitados": [
+          "topuria-prueba",
+          "sergei-pavlovich-perfil-tecnico-y-competitivo"
+        ],
+        "fragmentos_de_otros_perfiles": 9,
+        "pasajes_relevantes_identificados": [
+          {
+            "referencia": "C4",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 3
+          },
+          {
+            "referencia": "C11",
+            "id_documento": "topuria-prueba",
+            "pagina": 1,
+            "indice_fragmento": 1
+          },
+          {
+            "referencia": "C14",
+            "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+            "pagina": 2,
+            "indice_fragmento": 1
+          }
+        ],
+        "causa_abstencion_modelo": "No determinada por estas pruebas.",
+        "causa_devolucion_pasajes": "El validador original rechaza la abstención literal sin referencias y el servicio usa la respuesta alternativa."
+      }
+    },
+    {
+      "modalidad": "hibrida",
+      "pregunta": "estilos",
+      "http": 200,
+      "segundos_http": 20.969,
+      "k": 18,
+      "perfiles_contexto": {
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 3,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 5,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 4,
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 4,
+        "topuria-prueba": 2
+      },
+      "perfiles_citas_api": {
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 2,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 2,
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 3,
+        "topuria-prueba": 2
+      },
+      "fragmentos_contexto": 18,
+      "citas_api": 11,
+      "lineas_originales": 5,
+      "lineas_aceptadas_por_formato": 5,
+      "abstencion_literal": false,
+      "devolucion_de_pasajes": false,
+      "revision_humana": {
+        "criterio": "Personas descritas por nombre en la respuesta final y atribución de sus citas al perfil correspondiente; no mide exhaustividad de disciplinas ni exactitud global.",
+        "luchadores_descritos": [
+          {
+            "nombre": "Ilia Topuria",
+            "id_documento": "topuria-prueba",
+            "referencias": [
+              "C10",
+              "C12"
+            ]
+          },
+          {
+            "nombre": "Sergei Pavlovich",
+            "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+            "referencias": [
+              "C8",
+              "C14",
+              "C17"
+            ]
+          },
+          {
+            "nombre": "Khabib Nurmagomedov",
+            "id_documento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+            "referencias": [
+              "C4",
+              "C5"
+            ]
+          },
+          {
+            "nombre": "Arman Tsarukyan",
+            "id_documento": "arman-tsarukyan-perfil-tecnico-y-competitivo",
+            "referencias": [
+              "C2",
+              "C15"
+            ]
+          },
+          {
+            "nombre": "Alexander Volkanovski",
+            "id_documento": "alexander-volkanovski-perfil-tecnico-y-competitivo",
+            "referencias": [
+              "C1",
+              "C6"
+            ]
+          }
+        ],
+        "cantidad_luchadores_descritos": 5,
+        "esperados": 5,
+        "observaciones": [
+          "La descripción de Topuria incluye rango corto/medio-corto, jiu-jitsu y striking.",
+          "Las cinco descripciones se conservaron; no se evaluó exhaustividad de todas las disciplinas."
+        ]
+      }
+    },
+    {
+      "modalidad": "hibrida",
+      "pregunta": "suelo",
+      "http": 200,
+      "segundos_http": 6.138,
+      "k": 18,
+      "perfiles_contexto": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 6,
+        "topuria-prueba": 3,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+      },
+      "perfiles_citas_api": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 6,
+        "topuria-prueba": 3,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+      },
+      "fragmentos_contexto": 18,
+      "citas_api": 18,
+      "lineas_originales": 1,
+      "lineas_aceptadas_por_formato": 0,
+      "abstencion_literal": true,
+      "devolucion_de_pasajes": true,
+      "revision_humana": {
+        "comparacion_redactada": false,
+        "perfiles_solicitados": [
+          "topuria-prueba",
+          "sergei-pavlovich-perfil-tecnico-y-competitivo"
+        ],
+        "fragmentos_de_otros_perfiles": 8,
+        "pasajes_relevantes_identificados": [
+          {
+            "referencia": "C5",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 3
+          },
+          {
+            "referencia": "C12",
+            "id_documento": "topuria-prueba",
+            "pagina": 1,
+            "indice_fragmento": 1
+          },
+          {
+            "referencia": "C17",
+            "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+            "pagina": 2,
+            "indice_fragmento": 4
+          }
+        ],
+        "causa_abstencion_modelo": "No determinada por estas pruebas.",
+        "causa_devolucion_pasajes": "El validador original rechaza la abstención literal sin referencias y el servicio usa la respuesta alternativa."
+      }
+    }
+  ]
+}

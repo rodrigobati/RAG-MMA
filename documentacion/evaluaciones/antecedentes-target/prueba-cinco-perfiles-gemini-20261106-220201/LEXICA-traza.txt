@@ -1,0 +1,15 @@
+Pregunta: ¿Que estilos tiene cada luchador?
+Pregunta: ¿Que estilos tiene cada luchador?
+Pregunta: ¿Que estilos tiene cada luchador?
+Tipo de consulta: SEMANTICA
+Error en búsqueda semántica: Gemini respondió con estado HTTP 503
+com.rag.error.ExcepcionServicioExterno: Gemini respondió con estado HTTP 503
+Pregunta: ¿Que estilos tiene cada luchador?
+Pregunta: ¿Que estilos tiene cada luchador?
+Pregunta: ¿Que estilos tiene cada luchador?
+Tipo de consulta: SEMANTICA
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+La respuesta generada no contiene afirmaciones verificables; se devuelven los pasajes recuperados
+Tipo de consulta: SEMANTICA

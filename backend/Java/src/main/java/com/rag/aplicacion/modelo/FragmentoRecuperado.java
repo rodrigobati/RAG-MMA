@@ -10,4 +10,9 @@ public record FragmentoRecuperado(
         Integer caracterFin,
         double puntuacion,
         String texto) {
+
+    public FragmentoRecuperado conPuntuacion(double nuevaPuntuacion) {
+        return new FragmentoRecuperado(idPunto, idDocumento, nombreFuente, pagina,
+                indiceFragmento, caracterInicio, caracterFin, nuevaPuntuacion, texto);
+    }
 }

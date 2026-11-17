@@ -1,0 +1,23 @@
+{
+  "tipo": "Comprobacion con dos textos sinteticos, sin corpus del usuario",
+  "modelo": "gemini-embedding-001",
+  "dimensiones": [
+    768,
+    768
+  ],
+  "textos_enviados": [
+    "Esta es una frase sintetica de prueba.",
+    "Cual es la frase de prueba?"
+  ],
+  "tokens": [
+    9,
+    7
+  ],
+  "tareas": [
+    "RETRIEVAL_DOCUMENT",
+    "RETRIEVAL_QUERY"
+  ],
+  "normalizacion_validada": true,
+  "segundos": 0.4290727000006882,
+  "ajuste_contrato": "El batch real rechaza autoTruncate; se verifica la longitud con countTokens antes de vectorizar."
+}

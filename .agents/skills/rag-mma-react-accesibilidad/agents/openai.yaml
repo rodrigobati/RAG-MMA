@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA React: accesibilidad"
+  short_description: "Revisar formularios, mensajes y citas accesibles"
+  default_prompt: "Usá $rag-mma-react-accesibilidad para resolver el cambio de interfaz accesible solicitado en RAG-MMA."

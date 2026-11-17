@@ -1,0 +1,13 @@
+services:
+  java-api:
+    environment:
+      RAG_MODO_RECUPERACION: VECTORIAL
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+    volumes:
+      - type: bind
+        source: C:/Users/pelud/Documents/UNRN/Trabajo Final de Carrera/RAG-MMA/backend/Java/target/java-api-0.0.1-SNAPSHOT.jar
+        target: /app/app.jar
+        read_only: true
+  servicio-vectores:
+    environment:
+      HF_HUB_OFFLINE: '1'

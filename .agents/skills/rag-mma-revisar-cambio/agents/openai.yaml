@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: revisar"
+  short_description: "Revisar contratos, datos y regresiones de RAG-MMA"
+  default_prompt: "Usá $rag-mma-revisar-cambio para revisar el cambio solicitado en RAG-MMA."

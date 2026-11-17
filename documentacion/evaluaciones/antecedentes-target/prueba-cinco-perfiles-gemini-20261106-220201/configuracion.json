@@ -1,0 +1,70 @@
+{
+  "proveedor": "gemini",
+  "modelo": "gemini-3.5-flash-lite",
+  "k": 6,
+  "vectorizador": "sentence-transformers/all-MiniLM-L6-v2",
+  "fecha": "2026-11-06T22:02:02.2324162-03:00",
+  "jarSha256": "9FEA53C141E459D62287A5379AF92358CD530EB1F4E07732409C748DEC1E5E13",
+  "fragmentos": 55,
+  "origen": "Colección activa docs_chunks y perfiles de PostgreSQL copiados a contenedores temporales. Se conservaron los vectores y el payload.",
+  "qdrant": "1.20.0",
+  "modos": [
+    "VECTORIAL",
+    "LEXICA",
+    "HIBRIDA"
+  ],
+  "puntosPorPerfil": [
+    {
+      "Name": "alexander-volkanovski-perfil-tecnico-y-competitivo",
+      "Count": 11
+    },
+    {
+      "Name": "arman-tsarukyan-perfil-tecnico-y-competitivo",
+      "Count": 11
+    },
+    {
+      "Name": "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+      "Count": 11
+    },
+    {
+      "Name": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+      "Count": 11
+    },
+    {
+      "Name": "topuria-prueba",
+      "Count": 11
+    }
+  ],
+  "perfiles": [
+    {
+      "nombre": "Ilia Topuria",
+      "idDocumento": "topuria-prueba"
+    },
+    {
+      "nombre": "Sergei Pavlovich",
+      "idDocumento": "sergei-pavlovich-perfil-tecnico-y-competitivo"
+    },
+    {
+      "nombre": "Arman Tsarukyan",
+      "idDocumento": "arman-tsarukyan-perfil-tecnico-y-competitivo"
+    },
+    {
+      "nombre": "Khabib Nurmagomedov",
+      "idDocumento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo"
+    },
+    {
+      "nombre": "Alexander Volkanovski",
+      "idDocumento": "alexander-volkanovski-perfil-tecnico-y-competitivo"
+    }
+  ],
+  "parametros": [
+    "RAG_BM25_SATURACION=1.2",
+    "RAG_BM25_NORMALIZACION=0.75",
+    "RAG_LIMITE_VECTORIAL=30",
+    "QDRANT_COLECCION=docs_chunks",
+    "RAG_CONSTANTE_RRF=60",
+    "RAG_LIMITE_LEXICO=30",
+    "QDRANT_UMBRAL_PUNTUACION=0.2"
+  ],
+  "base": "backend/Java/target/prueba-cinco-perfiles-20261105-171826"
+}

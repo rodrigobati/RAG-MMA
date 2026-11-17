@@ -12,6 +12,6 @@ public record SolicitudConsulta(
                 message = "la pregunta no puede superar los 1000 caracteres")
         String pregunta,
         @Min(value = 1, message = "k debe ser mayor o igual a 1")
-        @Max(value = 15, message = "k no puede ser mayor a 15")
+        @Max(value = 18, message = "k no puede ser mayor a 18")
         Integer k) {
 }

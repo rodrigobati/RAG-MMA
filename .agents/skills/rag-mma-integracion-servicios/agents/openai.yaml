@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: integración de servicios"
+  short_description: "Comprobar contratos reales entre componentes del RAG"
+  default_prompt: "Usá $rag-mma-integracion-servicios para diseñar o implementar la comprobación de integración solicitada en RAG-MMA."

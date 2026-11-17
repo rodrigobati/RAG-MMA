@@ -1,0 +1,37 @@
+--- a/backend/Java/src/main/java/com/rag/infraestructura/gemini/ClienteGemini.java
++++ b/backend/Java/src/main/java/com/rag/infraestructura/gemini/ClienteGemini.java
+@@ -43,7 +43,8 @@
+ 
+     @Override
+     public RespuestaGenerada generarRespuesta(String instruccion) {
+-        SolicitudGemini solicitud = new SolicitudGemini(modelo, instruccion, false);
++        SolicitudGemini solicitud = new SolicitudGemini(
++                modelo, instruccion, false, new ConfiguracionGeneracionGemini("low"));
+         return interpretarRespuesta(cliente.enviarPostJson(SERVICIO, URL_INTERACTIONS, cabeceras, solicitud));
+     }
+ 
+@@ -69,6 +70,13 @@
+         return new RespuestaGenerada(String.join("", partes));
+     }
+ 
+-    private record SolicitudGemini(String model, String input, boolean store) {
++    private record SolicitudGemini(
++            String model,
++            String input,
++            boolean store,
++            ConfiguracionGeneracionGemini generation_config) {
++    }
++
++    private record ConfiguracionGeneracionGemini(String thinking_level) {
+     }
+ }
+--- a/backend/Java/src/test/java/com/rag/infraestructura/gemini/PruebaClienteGemini.java
++++ b/backend/Java/src/test/java/com/rag/infraestructura/gemini/PruebaClienteGemini.java
+@@ -40,6 +40,7 @@
+             assertEquals("¿Qué dice el documento?", cuerpo.path("input").asText());
+             assertTrue(cuerpo.path("store").isBoolean());
+             assertFalse(cuerpo.path("store").asBoolean());
++            assertEquals("low", cuerpo.path("generation_config").path("thinking_level").asText());
+             assertFalse(cuerpo.toString().contains(CLAVE));
+ 
+             return responder(cadena, 200, """

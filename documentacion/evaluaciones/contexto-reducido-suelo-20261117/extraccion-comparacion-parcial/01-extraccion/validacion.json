@@ -1,0 +1,7 @@
+{
+  "tipo_comprobacion" : "Formato y referencias del validador original; no evalúa respaldo semántico",
+  "verificable_segun_codigo" : false,
+  "texto_aceptado" : "",
+  "referencias_aceptadas" : [ ],
+  "abstencion_literal" : true
+}

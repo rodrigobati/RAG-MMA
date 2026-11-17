@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA datos: recuperación"
+  short_description: "Diagnosticar estados parciales y recuperar datos"
+  default_prompt: "Usá $rag-mma-datos-recuperacion para resolver el problema de recuperación de datos solicitado en RAG-MMA."

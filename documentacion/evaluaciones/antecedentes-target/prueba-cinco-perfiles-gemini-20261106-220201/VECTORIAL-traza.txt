@@ -1,0 +1,9 @@
+Pregunta: ¿Que estilos tiene cada luchador?
+Pregunta: ¿Que estilos tiene cada luchador?
+Pregunta: ¿Que estilos tiene cada luchador?
+Tipo de consulta: SEMANTICA
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+Tipo de consulta: SEMANTICA
+La respuesta generada no contiene afirmaciones verificables; se devuelven los pasajes recuperados

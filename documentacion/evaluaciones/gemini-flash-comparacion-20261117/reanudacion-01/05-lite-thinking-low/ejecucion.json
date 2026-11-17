@@ -1,0 +1,8 @@
+{
+  "fecha" : "2026-11-17T17:33:56.670207196-03:00",
+  "modelo" : "gemini-3.5-flash-lite",
+  "llamadas_generacion" : 1,
+  "completada" : true,
+  "intercambios_http_observados" : 1,
+  "segundos_tramo_medido" : 4.775447089
+}

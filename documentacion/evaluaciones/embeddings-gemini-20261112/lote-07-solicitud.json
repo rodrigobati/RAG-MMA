@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "nsolidó un \nestilo altamente efectivo dentro de los parámetros del peso pesado: potencia, agresividad y \ncapacidad de terminar peleas en poco tiempo. \n3. Estilo de combate \nEl estilo de Pavlovich se sostiene en golpes explosivos, combinaciones cortas y presión \ninmediata. No busca intercambios largos ni peleas tácticas extendidas: avanza, presiona y \ndescarga manos pesadas desde guardias cerradas. Su jab es rápido y contundente, algo \ninusual en la división, y lo utiliza tanto para medir como para interrumpir ritmo. Sus manos, \nespecialmente la derecha, son herramientas principales en su ofens"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "s de nivel para interrumpir el ritmo del oponente. \n5. Fortalezas tácticas \nSu mayor fortaleza táctica es la adaptabilidad. Tsarukyan puede alternar entre fases de alta \npresión y momentos de control moderado sin comprometer su estructura defensiva. Esto lo \nvuelve especialmente difícil de leer. También se desempeña bien en peleas largas, donde \nsu consistencia le permite acumular ventajas tácticas desde el primer asalto. Su capacidad \npara mezclar wrestling y striking con fluidez evita que el rival pueda enfocarse en defender \nuna sola dimensión de la pelea. \n6. Debilidades y limitaciones \nAu"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "s como Tsarukyan o Makhachev, su defensa inicial sería clave \npara evitar quedar bajo secuencias prolongadas de presión. Frente a strikers de poder \nsostenido, su control del espacio corto podría ser ventaja, siempre y cuando mantenga la \niniciativa. \n9. Identidad competitiva"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "o, utilizando clinch, presiones cortas y control posicional. Su \nIQ de pelea es alto; identifica ajustes necesarios durante la pelea y los aplica de manera \nefectiva sin perder estructura. \n8. Rivalidades significativas y matchups relevantes \nAnte peleadores de volumen como Max Holloway, el desafío está en controlar el ritmo y \nevitar intercambios prolongados donde la acumulación del rival pueda crecer. Contra \noponentes explosivos como Ilia Topuria, el punto crítico es gestionar la distancia para evitar \ngolpes potentes en corta línea. Frente a grapplers de presión como Merab Dvalishvili o \nA"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "ión inmediata del control parcial a la \namenaza real, sin detenerse en posiciones neutras. \n6. Debilidades y limitaciones \nAunque su defensa es sólida, Topuria mantiene una postura compacta y adelantada que \npuede complicarlo ante peleadores con alcance largo y buen jab, especialmente si logran \nsostener distancia. Su estilo, basado en potencia y precisión, requiere controlar el espacio; \nsi se ve obligado a retroceder o a pelear desde afuera, pierde parte de su capacidad \nofensiva. Además, su volumen reducido significa que si no establece control ni precisión \ndesde temprano, puede verse obli"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "parciales. Además, su capacidad \npara mantener presión sin perder equilibrio es notable, lo que le permite descargar fuerza"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "librio incluso en situaciones de \ncolisión y sabe girar sobre su base para generar potencia desde ángulos estrechos. En \ngrappling, destaca su capacidad de tomar la espalda, encerrar el body triangle y trabajar \nestrangulaciones con presión constante. También ha demostrado una defensa de derribos"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "¿Que estilos tiene cada luchador?"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_QUERY",
+      "outputDimensionality": 768
+    }
+  ]
+}

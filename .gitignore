@@ -38,7 +38,8 @@ pnpm-debug.log*
 .vscode/
 .bolt/
 .copilot/
-.codex/
+.codex/*
+!.codex/hooks.json
 .claude/
 .cursor/
 *.code-workspace
@@ -58,3 +59,8 @@ htmlcov/
 
 # Copias y archivos empaquetados
 *.zip
+
+# Evidencias experimentales conservadas explícitamente; no son cachés de ejecución.
+!documentacion/evaluaciones/antecedentes-target/**/*.log
+!documentacion/evaluaciones/embeddings-20261112/ejecucion.log
+!documentacion/evaluaciones/embeddings-20261112/corrida-inicial.zip

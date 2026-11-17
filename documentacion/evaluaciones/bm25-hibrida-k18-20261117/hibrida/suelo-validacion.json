@@ -1,0 +1,15 @@
+{
+  "tipo_comprobacion": "Referencias disponibles y formato; sin evaluación semántica",
+  "abstencion_literal": true,
+  "cantidad_referencias_disponibles": 18,
+  "verificable_segun_codigo": false,
+  "texto_aceptado": "",
+  "referencias_aceptadas": [],
+  "salida_validacion_coincide_con_api": false,
+  "lineas": [
+    {
+      "texto": "No hay información suficiente en los documentos proporcionados.",
+      "aceptada_por_validacion": false
+    }
+  ]
+}

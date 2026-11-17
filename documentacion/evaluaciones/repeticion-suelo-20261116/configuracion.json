@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-11-16T22:03:30.727177-03:00",
+  "proveedor": "gemini",
+  "modelo": "gemini-3.5-flash-lite",
+  "k": 18,
+  "modo": "VECTORIAL",
+  "coleccion": "docs_chunks",
+  "fragmentos": 55,
+  "vectorizador": "sentence-transformers/all-MiniLM-L6-v2",
+  "dimensiones": 384,
+  "distancia": "Cosine",
+  "umbral": 0.2,
+  "corpus_sha256": "e35a80a33cd350d65fccf1713407ea7eb4ebfbdb574db412be1521ccaea32316",
+  "api": "http://localhost:8081/consultar",
+  "instancia": "temporal con registro del puerto ModeloLenguaje",
+  "sha256_archivos": {
+    "backend/Java/target/java-api-0.0.1-SNAPSHOT.jar": "fd4196c0075562b65caf75459c28174c734255960fcc9e7399da2a93481b4056",
+    "backend/Java/src/main/java/com/rag/aplicacion/ServicioConsultaDocumental.java": "2d9030378b90a8a3f480c18c9775e141ac9e6df360f64ed0f5d3e5cc05306885",
+    "backend/Java/src/main/java/com/rag/aplicacion/ServicioRecuperacionDocumental.java": "4b123d89ddd0565db25d5bae5e185a08b26b3599e380e48e2192db7a9a4603e9",
+    "backend/Java/src/main/java/com/rag/aplicacion/ValidadorRespuestaDocumental.java": "3cd0d661f293dc64281662afa984174085ff7a90b54d631e88d117682317fc81",
+    "backend/Java/src/main/java/com/rag/infraestructura/gemini/ClienteGemini.java": "20c729a3d0280781eb0e62acdbb5ebcbc706ffacdf95bdc3879b91cbeb3cea2c"
+  }
+}

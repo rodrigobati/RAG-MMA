@@ -1,0 +1,252 @@
+{
+  "configuracion": {
+    "fecha": "2026-11-10T22:24:04.8377057-03:00",
+    "pregunta": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+    "k": 6,
+    "umbral": 0.2,
+    "limiteVectorial": 30,
+    "limiteLexico": 30,
+    "constanteRrf": 60,
+    "bm25": {
+      "b": 0.75,
+      "k": 1.2
+    },
+    "filtro": null,
+    "modeloVectorial": "sentence-transformers/all-MiniLM-L6-v2",
+    "qdrant": "1.20.0",
+    "coleccion": "docs_chunks",
+    "puntos": 55,
+    "git": "ae59f5acf02974d673742028ef9a1c729600f6c0",
+    "alcance": "Consultas directas a Qdrant y servicio vectorial; RRF reproducido conforme al codigo Java. Sin clasificacion ni generacion.",
+    "contenidoIndiceIdenticoAntesYDespues": true,
+    "archivosFuente": [
+      {
+        "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\Alexander Volkanovski – Perfil técnico y competitivo.pdf",
+        "Hash": "305149C4616DF7409E8E0BC8519C20F6562B9E42DCF4BDE574EAC111110A1098"
+      },
+      {
+        "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\Arman Tsarukyan – Perfil técnico y competitivo.pdf",
+        "Hash": "1512F0A7D6A7E9F0839A29BC6BCE84B75A761881150D9DF1CCD5CFD340CA1C35"
+      },
+      {
+        "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+        "Hash": "AB2650EC28A7A91710F39F17597D51CE4C1D4C8C1D0076DCE6C7B6D183810FD2"
+      },
+      {
+        "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+        "Hash": "69FD60AF32ACB47231119492D542C4C8CD6C806E7A1AAB901241D0497A69411C"
+      },
+      {
+        "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\topuria.pdf",
+        "Hash": "423B8CFB2ED9FCD85C9601DA020FAEFF19323940E8819453F5228E938507E3F7"
+      }
+    ]
+  },
+  "relevantes": [
+    {
+      "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f1",
+      "vectorial": 37,
+      "coseno": 0.3244468,
+      "bm25": 14,
+      "scoreBm25": 1.9133226,
+      "hibrida": 24,
+      "scoreRrf": 0.013513513513513514
+    },
+    {
+      "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f3",
+      "vectorial": 36,
+      "coseno": 0.32880652,
+      "bm25": 22,
+      "scoreBm25": 1.5685886,
+      "hibrida": 29,
+      "scoreRrf": 0.012195121951219513
+    },
+    {
+      "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f4",
+      "vectorial": 18,
+      "coseno": 0.39583337,
+      "bm25": 20,
+      "scoreBm25": 1.5931054,
+      "hibrida": 17,
+      "scoreRrf": 0.02532051282051282
+    }
+  ],
+  "comparaciones": [
+    {
+      "modo": "VECTORIAL",
+      "mismosSeisEnMismoOrden": true,
+      "anteriores": [
+        "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "7fbdb8e9-d021-3b63-b469-fb0902c39d71",
+        "83a421f0-9ab5-3fa2-931b-48ac014fcce6",
+        "03b0e985-e19b-3a28-8468-f3646e1906d3",
+        "8c80f482-2f11-39cb-ba13-8738e8051d4d",
+        "ea1d44a4-ec61-3ca6-bf01-e96b977dd326"
+      ],
+      "actuales": [
+        "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "7fbdb8e9-d021-3b63-b469-fb0902c39d71",
+        "83a421f0-9ab5-3fa2-931b-48ac014fcce6",
+        "03b0e985-e19b-3a28-8468-f3646e1906d3",
+        "8c80f482-2f11-39cb-ba13-8738e8051d4d",
+        "ea1d44a4-ec61-3ca6-bf01-e96b977dd326"
+      ]
+    },
+    {
+      "modo": "LEXICA",
+      "mismosSeisEnMismoOrden": true,
+      "anteriores": [
+        "753452c3-6476-3005-b29b-e07ac3ff4b60",
+        "1d18f2f2-f969-3d6f-a249-f85eb88f2fc5",
+        "98937139-4403-3ebd-b838-ed99216f8a59",
+        "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+        "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "c24064e4-4451-3a6d-a4df-a4d4ab6f7043"
+      ],
+      "actuales": [
+        "753452c3-6476-3005-b29b-e07ac3ff4b60",
+        "1d18f2f2-f969-3d6f-a249-f85eb88f2fc5",
+        "98937139-4403-3ebd-b838-ed99216f8a59",
+        "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+        "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "c24064e4-4451-3a6d-a4df-a4d4ab6f7043"
+      ]
+    },
+    {
+      "modo": "HIBRIDA",
+      "mismosSeisEnMismoOrden": true,
+      "anteriores": [
+        "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "753452c3-6476-3005-b29b-e07ac3ff4b60",
+        "83a421f0-9ab5-3fa2-931b-48ac014fcce6",
+        "03b0e985-e19b-3a28-8468-f3646e1906d3",
+        "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+        "6c4c57ac-4bcf-3145-b01e-74c19791a5ee"
+      ],
+      "actuales": [
+        "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "753452c3-6476-3005-b29b-e07ac3ff4b60",
+        "83a421f0-9ab5-3fa2-931b-48ac014fcce6",
+        "03b0e985-e19b-3a28-8468-f3646e1906d3",
+        "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+        "6c4c57ac-4bcf-3145-b01e-74c19791a5ee"
+      ]
+    }
+  ],
+  "top6": {
+    "lexica": [
+      {
+        "posicion": 1,
+        "id": "753452c3-6476-3005-b29b-e07ac3ff4b60",
+        "fragmento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo:p1:f1",
+        "puntuacion": 4.024022
+      },
+      {
+        "posicion": 2,
+        "id": "1d18f2f2-f969-3d6f-a249-f85eb88f2fc5",
+        "fragmento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo:p2:f3",
+        "puntuacion": 3.785491
+      },
+      {
+        "posicion": 3,
+        "id": "98937139-4403-3ebd-b838-ed99216f8a59",
+        "fragmento": "alexander-volkanovski-perfil-tecnico-y-competitivo:p1:f2",
+        "puntuacion": 3.5277143
+      },
+      {
+        "posicion": 4,
+        "id": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+        "fragmento": "topuria-prueba:p2:f3",
+        "puntuacion": 3.0519326
+      },
+      {
+        "posicion": 5,
+        "id": "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p1:f1",
+        "puntuacion": 2.6423166
+      },
+      {
+        "posicion": 6,
+        "id": "c24064e4-4451-3a6d-a4df-a4d4ab6f7043",
+        "fragmento": "alexander-volkanovski-perfil-tecnico-y-competitivo:p2:f3",
+        "puntuacion": 2.3994696
+      }
+    ],
+    "hibrida": [
+      {
+        "posicion": 1,
+        "id": "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p1:f1",
+        "puntuacion": 0.03177805800756621
+      },
+      {
+        "posicion": 2,
+        "id": "753452c3-6476-3005-b29b-e07ac3ff4b60",
+        "fragmento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo:p1:f1",
+        "puntuacion": 0.030886196246139225
+      },
+      {
+        "posicion": 3,
+        "id": "83a421f0-9ab5-3fa2-931b-48ac014fcce6",
+        "fragmento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo:p1:f4",
+        "puntuacion": 0.03036576949620428
+      },
+      {
+        "posicion": 4,
+        "id": "03b0e985-e19b-3a28-8468-f3646e1906d3",
+        "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p3:f1",
+        "puntuacion": 0.029910714285714284
+      },
+      {
+        "posicion": 5,
+        "id": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+        "fragmento": "topuria-prueba:p2:f3",
+        "puntuacion": 0.029910714285714284
+      },
+      {
+        "posicion": 6,
+        "id": "6c4c57ac-4bcf-3145-b01e-74c19791a5ee",
+        "fragmento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo:p1:f5",
+        "puntuacion": 0.029631255487269532
+      }
+    ],
+    "vectorial": [
+      {
+        "posicion": 1,
+        "id": "ba963d83-d4f9-343f-86ff-9b8cdce816c4",
+        "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p1:f1",
+        "puntuacion": 0.584043
+      },
+      {
+        "posicion": 2,
+        "id": "7fbdb8e9-d021-3b63-b469-fb0902c39d71",
+        "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f2",
+        "puntuacion": 0.52928686
+      },
+      {
+        "posicion": 3,
+        "id": "83a421f0-9ab5-3fa2-931b-48ac014fcce6",
+        "fragmento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo:p1:f4",
+        "puntuacion": 0.5147631
+      },
+      {
+        "posicion": 4,
+        "id": "03b0e985-e19b-3a28-8468-f3646e1906d3",
+        "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p3:f1",
+        "puntuacion": 0.49872553
+      },
+      {
+        "posicion": 5,
+        "id": "8c80f482-2f11-39cb-ba13-8738e8051d4d",
+        "fragmento": "arman-tsarukyan-perfil-tecnico-y-competitivo:p2:f5",
+        "puntuacion": 0.49521756
+      },
+      {
+        "posicion": 6,
+        "id": "ea1d44a4-ec61-3ca6-bf01-e96b977dd326",
+        "fragmento": "sergei-pavlovich-perfil-tecnico-y-competitivo:p1:f3",
+        "puntuacion": 0.4921769
+      }
+    ]
+  }
+}

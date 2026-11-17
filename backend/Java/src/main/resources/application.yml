@@ -17,12 +17,23 @@ spring:
         format_sql: true
 
 rag:
+  proveedor-llm: ${RAG_PROVEEDOR_LLM:ollama}
+  modelo-openai: ${OPENAI_MODEL:}
+  modelo-gemini: ${GEMINI_MODEL:}
   qdrant:
     url: ${QDRANT_HOST:http://localhost:6333}
     coleccion: ${QDRANT_COLECCION:docs_chunks}
     dimensiones: ${QDRANT_DIMENSIONES:384}
     distancia: ${QDRANT_DISTANCIA:Cosine}
     umbral-puntuacion: ${QDRANT_UMBRAL_PUNTUACION:0.2}
+  recuperacion:
+    modo: ${RAG_MODO_RECUPERACION:VECTORIAL}
+    limite-vectorial: ${RAG_LIMITE_VECTORIAL:30}
+    limite-lexico: ${RAG_LIMITE_LEXICO:30}
+    constante-rrf: ${RAG_CONSTANTE_RRF:60}
+    saturacion-bm25: ${RAG_BM25_SATURACION:1.2}
+    normalizacion-bm25: ${RAG_BM25_NORMALIZACION:0.75}
+    tiempo-qdrant-segundos: ${RAG_TIEMPO_QDRANT_SEGUNDOS:10}
   vectores:
     url: ${URL_VECTORES:http://localhost:9000/generar-vectores}
   ollama:

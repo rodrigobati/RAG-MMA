@@ -1,0 +1,105 @@
+[
+  {
+    "modo": "VECTORIAL",
+    "caso": "estilos",
+    "intento": 1,
+    "http": 200,
+    "duracionMs": 10762,
+    "archivo": "estilos-VECTORIAL-intento1.json",
+    "citas": 5,
+    "documentosCita": [
+      "alexander-volkanovski-perfil-tecnico-y-competitivo",
+      "arman-tsarukyan-perfil-tecnico-y-competitivo",
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo"
+    ],
+    "alternativaPasajes": false
+  },
+  {
+    "modo": "VECTORIAL",
+    "caso": "suelo",
+    "intento": 1,
+    "http": 200,
+    "duracionMs": 2977,
+    "archivo": "suelo-VECTORIAL-intento1.json",
+    "citas": 6,
+    "documentosCita": [
+      "arman-tsarukyan-perfil-tecnico-y-competitivo",
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+      "sergei-pavlovich-perfil-tecnico-y-competitivo"
+    ],
+    "alternativaPasajes": true
+  },
+  {
+    "modo": "LEXICA",
+    "caso": "estilos",
+    "intento": 1,
+    "http": 503,
+    "duracionMs": 5366,
+    "archivo": "estilos-LEXICA-intento1.json",
+    "citas": 0,
+    "documentosCita": [],
+    "alternativaPasajes": false
+  },
+  {
+    "modo": "LEXICA",
+    "caso": "estilos",
+    "intento": 2,
+    "http": 200,
+    "duracionMs": 3996,
+    "archivo": "estilos-LEXICA-intento2.json",
+    "citas": 6,
+    "documentosCita": [
+      "alexander-volkanovski-perfil-tecnico-y-competitivo",
+      "arman-tsarukyan-perfil-tecnico-y-competitivo",
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+      "sergei-pavlovich-perfil-tecnico-y-competitivo"
+    ],
+    "alternativaPasajes": false
+  },
+  {
+    "modo": "LEXICA",
+    "caso": "suelo",
+    "intento": 1,
+    "http": 200,
+    "duracionMs": 6329,
+    "archivo": "suelo-LEXICA-intento1.json",
+    "citas": 6,
+    "documentosCita": [
+      "alexander-volkanovski-perfil-tecnico-y-competitivo",
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+      "sergei-pavlovich-perfil-tecnico-y-competitivo",
+      "topuria-prueba"
+    ],
+    "alternativaPasajes": true
+  },
+  {
+    "modo": "HIBRIDA",
+    "caso": "estilos",
+    "intento": 1,
+    "http": 200,
+    "duracionMs": 9522,
+    "archivo": "estilos-HIBRIDA-intento1.json",
+    "citas": 6,
+    "documentosCita": [
+      "alexander-volkanovski-perfil-tecnico-y-competitivo",
+      "arman-tsarukyan-perfil-tecnico-y-competitivo",
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo"
+    ],
+    "alternativaPasajes": false
+  },
+  {
+    "modo": "HIBRIDA",
+    "caso": "suelo",
+    "intento": 1,
+    "http": 200,
+    "duracionMs": 2939,
+    "archivo": "suelo-HIBRIDA-intento1.json",
+    "citas": 6,
+    "documentosCita": [
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+      "sergei-pavlovich-perfil-tecnico-y-competitivo",
+      "topuria-prueba"
+    ],
+    "alternativaPasajes": true
+  }
+]

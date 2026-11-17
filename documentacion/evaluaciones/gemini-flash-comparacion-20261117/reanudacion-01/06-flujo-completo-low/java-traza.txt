@@ -1,0 +1,273 @@
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.2)
+
+2026-11-17T20:38:04.435Z  INFO 1 --- [           main] RegistroRespuestaConAnalisis             : Starting RegistroRespuestaConAnalisis using Java 17.0.21 with PID 1 (/app/registro started by root in /app)
+2026-11-17T20:38:04.440Z  INFO 1 --- [           main] RegistroRespuestaConAnalisis             : No active profile set, falling back to 1 default profile: "default"
+2026-11-17T20:38:05.705Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-17T20:38:05.764Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 51 ms. Found 1 JPA repository interface.
+2026-11-17T20:38:06.602Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-17T20:38:06.618Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-17T20:38:06.618Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-11-17T20:38:06.660Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-17T20:38:06.662Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2081 ms
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-17T20:38:07.048Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-17T20:38:07.144Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-11-17T20:38:07.190Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-17T20:38:07.570Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-17T20:38:07.605Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-17T20:38:07.774Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@401b67a9
+2026-11-17T20:38:07.776Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-17T20:38:07.820Z  WARN 1 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-17T20:38:08.886Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-17T20:38:08.940Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-17T20:38:09.775Z  INFO 1 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-17T20:38:10.426Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-17T20:38:10.977Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-17T20:38:11.048Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-17T20:38:11.057Z  INFO 1 --- [           main] RegistroRespuestaConAnalisis             : Started RegistroRespuestaConAnalisis in 7.195 seconds (process running for 8.128)
+2026-11-17T20:39:46.195Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-17T20:39:46.196Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-17T20:39:46.198Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+
+======================================
+=== INICIALIZANDO ALMACÉN DOCUMENTAL ===
+======================================
+[HTTP] GET http://qdrant:6333/
+[HTTP] Tamaño del cuerpo: 4 caracteres
+[HTTP] 200 correcto (respuesta: 112 caracteres)
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: docs_chunks
+URL base: http://qdrant:6333
+[HTTP] PUT http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 44 caracteres
+[HTTP] ERROR 409 Conflict
+[HTTP] Respuesta: {"status":{"error":"Wrong input: Collection `docs_chunks` already exists!"},"time":0.000565284}
+Error al crear la colección: Qdrant respondió con estado HTTP 409
+La colección ya existía; se verifica su configuración
+[HTTP] GET http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 4 caracteres
+[HTTP] 200 correcto (respuesta: 1071 caracteres)
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/count?timeout=10
+[HTTP] Tamaño del cuerpo: 62 caracteres
+[HTTP] 200 correcto (respuesta: 55 caracteres)
+=== FIN DE INICIALIZACIÓN ===
+
+======================================
+
+
+======================================
+=== INICIALIZANDO ALMACÉN DOCUMENTAL ===
+======================================
+[HTTP] GET http://qdrant:6333/
+[HTTP] Tamaño del cuerpo: 4 caracteres
+[HTTP] 200 correcto (respuesta: 112 caracteres)
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: docs_chunks
+URL base: http://qdrant:6333
+[HTTP] PUT http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 44 caracteres
+[HTTP] ERROR 409 Conflict
+[HTTP] Respuesta: {"status":{"error":"Wrong input: Collection `docs_chunks` already exists!"},"time":0.000164038}
+Error al crear la colección: Qdrant respondió con estado HTTP 409
+La colección ya existía; se verifica su configuración
+[HTTP] GET http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 4 caracteres
+[HTTP] 200 correcto (respuesta: 1072 caracteres)
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/count?timeout=10
+[HTTP] Tamaño del cuerpo: 62 caracteres
+[HTTP] 200 correcto (respuesta: 55 caracteres)
+=== FIN DE INICIALIZACIÓN ===
+
+======================================
+
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+K: 18
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+K solicitado: 18
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+Respuesta del LLM para clasificación:
+{"tipo": "SEMANTICA",
+ "razonamiento": "Es una pregunta conceptual y de comparación cualitativa sobre estilos de lucha (juego de suelo) sin incluir filtros estructurados como fechas, récords o nacionalidades.",
+ "confianza": 0.98}
+Tipo determinado: SEMANTICA
+Confianza: 0.98
+======================================
+
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: Es una pregunta conceptual y de comparación cualitativa sobre estilos de lucha (juego de suelo) sin incluir filtros estructurados como fechas, récords o nacionalidades.
+Confianza: 0.98
+-------------------------------
+
+Ejecutando consulta documental...
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 189 caracteres
+[HTTP] 200 correcto (respuesta: 25441 caracteres)
+--- Vector semántico único (texto: 74 caracteres) ---
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 1
+[HTTP] POST http://servicio-vectores:9000/generar-vectores
+[HTTP] Tamaño del cuerpo: 89 caracteres
+[HTTP] 200 correcto (respuesta: 8073 caracteres)
+Vectores generados: 1
+Dimensiones: 384
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 4752 caracteres
+[HTTP] 200 correcto (respuesta: 24065 caracteres)
+2026-11-17T20:40:33.909Z  INFO 1 --- [nio-8080-exec-5] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=HIBRIDA alcance=SIN_RESTRICCION k=18 vectoriales=30 léxicos=30 duplicados=19 seleccionados=18 tiempos=Tiempos[vectorizacionMs=85, vectorialMs=11, lexicoMs=15, totalMs=118]
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: ¿Qué estudios universitarios completó Ilia Topuria y qué universidad expidió su título?
+K: 18
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: ¿Qué estudios universitarios completó Ilia Topuria y qué universidad expidió su título?
+K solicitado: 18
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Qué estudios universitarios completó Ilia Topuria y qué universidad expidió su título?
+Respuesta del LLM para clasificación:
+{
+ "tipo": "ESTRUCTURADA",
+ "razonamiento": "La pregunta busca un dato específico y factual (estudios universitarios y universidad que expidió el título), el cual funciona como una consulta de información exacta.",
+ "confianza": 0.90
+}
+Tipo determinado: ESTRUCTURADA
+Confianza: 0.9
+======================================
+
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: ESTRUCTURADA
+Razonamiento: La pregunta busca un dato específico y factual (estudios universitarios y universidad que expidió el título), el cual funciona como una consulta de información exacta.
+Confianza: 0.90
+-------------------------------
+
+Ejecutando consulta ESTRUCTURADA (SQL)...
+
+======================================
+=== EJECUTANDO CONSULTA ESTRUCTURADA ===
+======================================
+Pregunta: ¿Qué estudios universitarios completó Ilia Topuria y qué universidad expidió su título?
+Consulta ejecutada: Datos estructurados de Ilia Topuria
+Resultados encontrados: 1
+======================================
+
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: ¿Cómo describe el corpus la técnica de natación de Pavlovich?
+K: 18
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: ¿Cómo describe el corpus la técnica de natación de Pavlovich?
+K solicitado: 18
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Cómo describe el corpus la técnica de natación de Pavlovich?
+Respuesta del LLM para clasificación:
+{"tipo": "SEMANTICA",
+ "razonamiento": "La pregunta es de carácter conceptual y busca comprender una descripción técnica específica dentro del texto, sin involucrar filtros numéricos, listas completas ni restricciones estructuradas.",
+ "confianza": 0.95}
+Tipo determinado: SEMANTICA
+Confianza: 0.95
+======================================
+
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: La pregunta es de carácter conceptual y busca comprender una descripción técnica específica dentro del texto, sin involucrar filtros numéricos, listas completas ni restricciones estructuradas.
+Confianza: 0.95
+-------------------------------
+
+Ejecutando consulta documental...
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 176 caracteres
+[HTTP] 200 correcto (respuesta: 23277 caracteres)
+--- Vector semántico único (texto: 61 caracteres) ---
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 1
+[HTTP] POST http://servicio-vectores:9000/generar-vectores
+[HTTP] Tamaño del cuerpo: 76 caracteres
+[HTTP] 200 correcto (respuesta: 8096 caracteres)
+Vectores generados: 1
+Dimensiones: 384
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 4764 caracteres
+[HTTP] 200 correcto (respuesta: 24027 caracteres)
+2026-11-17T20:44:58.405Z  INFO 1 --- [nio-8080-exec-9] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=HIBRIDA alcance=SIN_RESTRICCION k=18 vectoriales=30 léxicos=27 duplicados=17 seleccionados=18 tiempos=Tiempos[vectorizacionMs=44, vectorialMs=3, lexicoMs=8, totalMs=57]
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+
+
+La respuesta generada no contiene afirmaciones verificables; se devuelven los pasajes recuperados

@@ -1,0 +1,79 @@
+{
+  "respuesta": "- El estilo de Alexander Volkanovski se basa en tomar decisiones precisas mientras controla el espacio, avanzando y retrocediendo con intención mediante golpes rectos, fintas constantes y entradas que rompen el timing. [C1]\n- El estilo de Sergei Pavlovich se sostiene en golpes explosivos, combinaciones cortas, presión inmediata, un jab rápido y contundente, y la descarga de manos pesadas. [C6]\n- El estilo de Khabib Nurmagomedov se articula alrededor de derribos insistentes, clinch agresivo y un control aplastante desde arriba. [C7]\n- El estilo de Arman Tsarukyan se basa en la variación constante, combinando golpes en movimiento con intentos de derribo que nacen desde ángulos poco previsibles. [C4]\n- El estilo de Ilia Topuria se articula en la gestión del espacio reducido y en un striking basado en golpes tensos y directos sin movimientos telegráficos. [C11]",
+  "citas": [
+    {
+      "id": "C1",
+      "localizador": "alexander-volkanovski-perfil-tecnico-y-competitivo:p1:f3",
+      "pagina": 1,
+      "puntuacion": 3.3458295,
+      "texto": "era en UFC, su evolución se ha caracterizado por la capacidad de \najustar su plan de pelea a mitad del combate y por perfeccionar un sistema de control del \nritmo que minimiza riesgos y maximiza la eficacia de cada acción. \n3. Estilo de combate \nEl estilo de Volkanovski se basa en tomar decisiones precisas mientras controla el espacio. \nNo presiona de forma caótica: avanza y retrocede con intención, buscando posiciones \ndonde pueda castigar sin exponerse. Su striking está compuesto por golpes rectos, fintas \nconstantes y entradas que rompen el timing del rival. Utiliza bien las transiciones en",
+      "id_punto": "242ec3b1-11a3-3ba5-9970-60afd9270732",
+      "id_documento": "alexander-volkanovski-perfil-tecnico-y-competitivo",
+      "nombre_fuente": "Alexander Volkanovski – Perfil técnico y competitivo.pdf",
+      "indice_fragmento": 3,
+      "caracter_inicio": 1100,
+      "caracter_fin": 1700,
+      "tipo_puntuacion": "BM25"
+    },
+    {
+      "id": "C6",
+      "localizador": "sergei-pavlovich-perfil-tecnico-y-competitivo:p1:f3",
+      "pagina": 1,
+      "puntuacion": 0.7931432,
+      "texto": "nsolidó un \nestilo altamente efectivo dentro de los parámetros del peso pesado: potencia, agresividad y \ncapacidad de terminar peleas en poco tiempo. \n3. Estilo de combate \nEl estilo de Pavlovich se sostiene en golpes explosivos, combinaciones cortas y presión \ninmediata. No busca intercambios largos ni peleas tácticas extendidas: avanza, presiona y \ndescarga manos pesadas desde guardias cerradas. Su jab es rápido y contundente, algo \ninusual en la división, y lo utiliza tanto para medir como para interrumpir ritmo. Sus manos, \nespecialmente la derecha, son herramientas principales en su ofens",
+      "id_punto": "ea1d44a4-ec61-3ca6-bf01-e96b977dd326",
+      "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+      "nombre_fuente": "Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "indice_fragmento": 3,
+      "caracter_inicio": 1100,
+      "caracter_fin": 1700,
+      "tipo_puntuacion": "BM25"
+    },
+    {
+      "id": "C7",
+      "localizador": "khabib-nurmagomedov-perfil-tecnico-y-competitivo:p1:f3",
+      "pagina": 1,
+      "puntuacion": 0.78321517,
+      "texto": "incipio: llevar la pelea a su terreno y forzar al \noponente a defenderse sin descanso. A medida que avanzó en su carrera, su estilo se \nvolvió aún más eficiente, reduciendo errores y perfeccionando detalles en las transiciones y \nel control en el suelo. \n3. Estilo de combate \nEl estilo de Khabib se articula alrededor de derribos insistentes, clinch agresivo y control \naplastante desde arriba. No se conforma con un solo derribo; si el rival se levanta, vuelve a \nderribarlo. Si defiende, cambia ángulos. Si intenta escapar, transforma esa reacción en una \noportunidad de transición. Su striking es",
+      "id_punto": "17e320bc-22ff-36c9-9310-04f4ab162b12",
+      "id_documento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+      "nombre_fuente": "Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+      "indice_fragmento": 3,
+      "caracter_inicio": 1100,
+      "caracter_fin": 1700,
+      "tipo_puntuacion": "BM25"
+    },
+    {
+      "id": "C4",
+      "localizador": "arman-tsarukyan-perfil-tecnico-y-competitivo:p1:f3",
+      "pagina": 1,
+      "puntuacion": 0.84835124,
+      "texto": "disciplinas de striking y desarrolló un estilo más \nversátil, integrando su base grappler con desplazamientos fluidos y golpes en movimiento. \nAunque en competencia internacional representa a Armenia, su formación técnica y \ncompetitiva proviene en gran medida de su desarrollo en Rusia. Su llegada a UFC consolidó \neste estilo mixto, permitiéndole afinar ritmo, movilidad y capacidad de adaptación frente a \nrivales de alto nivel. \n \n3. Estilo de combate \nEl estilo de Tsarukyan se basa en la variación constante: combina golpes en movimiento \ncon intentos de derribo que nacen desde ángulos poco pr",
+      "id_punto": "2011b2a3-6dc0-35af-9cae-755a5f7b7322",
+      "id_documento": "arman-tsarukyan-perfil-tecnico-y-competitivo",
+      "nombre_fuente": "Arman Tsarukyan – Perfil técnico y competitivo.pdf",
+      "indice_fragmento": 3,
+      "caracter_inicio": 1100,
+      "caracter_fin": 1700,
+      "tipo_puntuacion": "BM25"
+    },
+    {
+      "id": "C11",
+      "localizador": "topuria-prueba:p1:f3",
+      "pagina": 1,
+      "puntuacion": 0.68640345,
+      "texto": "tener la pelea \nen su rango preferido: corto y medio-corto, donde maximiza potencia y control. Su \ntrayectoria reciente lo consolidó como un competidor que combina madurez técnica, \ncompostura y una comprensión precisa del ritmo competitivo. \n3. Estilo de combate \nEl estilo de Topuria se articula en la gestión del espacio reducido. No necesita intercambios \nlargos ni secuencias complejas para generar peligro. Su striking se basa en golpes tensos y \ndirectos que nacen sin telegráficos, especialmente su mano derecha, que utiliza como \nherramienta de entrada, presión o cierre. No busca volumen al",
+      "id_punto": "5f63f915-d6d9-3052-8af2-d90549100fd6",
+      "id_documento": "topuria-prueba",
+      "nombre_fuente": "topuria.pdf",
+      "indice_fragmento": 3,
+      "caracter_inicio": 1100,
+      "caracter_fin": 1700,
+      "tipo_puntuacion": "BM25"
+    }
+  ],
+  "recuperacion": {
+    "modo": "LEXICA",
+    "degradada": false
+  }
+}

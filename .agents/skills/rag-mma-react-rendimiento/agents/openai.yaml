@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA React: rendimiento"
+  short_description: "Diagnosticar rendimiento y verificar mejoras con Vite"
+  default_prompt: "Usá $rag-mma-react-rendimiento para investigar el problema de rendimiento solicitado en RAG-MMA."

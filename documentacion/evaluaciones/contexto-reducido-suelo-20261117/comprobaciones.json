@@ -1,0 +1,26 @@
+{
+  "prompt_original_copia_exacta": true,
+  "respuesta_control_copia_exacta": true,
+  "pasajes_originales": 18,
+  "pasajes_reducidos": 3,
+  "referencias_reducidas": [
+    "C5",
+    "C12",
+    "C17"
+  ],
+  "instrucciones_y_pregunta_identicas": true,
+  "sufijo_identico": true,
+  "bloques_seleccionados_identicos": true,
+  "prompt_reducido_es_exclusivamente_retiro_de_15_bloques": true,
+  "modelo_igual_al_control": true,
+  "fuentes_java_y_jar_sin_cambios": {
+    "backend/Java/target/java-api-0.0.1-SNAPSHOT.jar": true,
+    "backend/Java/src/main/java/com/rag/aplicacion/ServicioConsultaDocumental.java": true,
+    "backend/Java/src/main/java/com/rag/aplicacion/ServicioRecuperacionDocumental.java": true,
+    "backend/Java/src/main/java/com/rag/aplicacion/ValidadorRespuestaDocumental.java": true,
+    "backend/Java/src/main/java/com/rag/infraestructura/gemini/ClienteGemini.java": true
+  },
+  "http": 503,
+  "hay_respuesta_modelo": false,
+  "hay_validacion_de_respuesta": false
+}

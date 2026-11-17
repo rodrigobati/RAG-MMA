@@ -1,6 +1,7 @@
 package com.rag.infraestructura;
 
 import com.rag.aplicacion.puerto.GeneradorVectores;
+import com.rag.error.ExcepcionServicioExterno;
 import com.rag.infraestructura.vectores.dto.RespuestaVectores;
 import com.rag.infraestructura.vectores.dto.SolicitudVectores;
 
@@ -22,15 +23,6 @@ public class ClienteVectoresSemanticos implements GeneradorVectores {
     public List<float[]> generarVectores(List<String> textos) throws Exception {
         System.out.println("\n--- GENERANDO VECTORES SEMÁNTICOS ---");
         System.out.println("Textos por procesar: " + textos.size());
-        if (!textos.isEmpty()) {
-            String primerTexto = textos.get(0);
-            System.out.println(
-                    "Primer texto (primeros 100 caracteres): "
-                            + (primerTexto.length() > 100
-                                    ? primerTexto.substring(0, 100) + "..."
-                                    : primerTexto));
-        }
-
         RespuestaVectores respuesta = clienteHttp.enviarPostJson(
                 url,
                 new SolicitudVectores(textos),
@@ -47,13 +39,7 @@ public class ClienteVectoresSemanticos implements GeneradorVectores {
 
         System.out.println("Vectores generados: " + resultado.size());
         if (!resultado.isEmpty()) {
-            float[] primero = resultado.get(0);
-            System.out.println(
-                    "Dimensiones: " + primero.length
-                            + ", primeros 3 valores: ["
-                            + primero[0] + ", "
-                            + primero[1] + ", "
-                            + primero[2] + "]");
+            System.out.println("Dimensiones: " + resultado.get(0).length);
         }
         System.out.println("--- FIN DE GENERACIÓN DE VECTORES ---\n");
         return resultado;
@@ -65,6 +51,11 @@ public class ClienteVectoresSemanticos implements GeneradorVectores {
                 "--- Vector semántico único (texto: "
                         + texto.length()
                         + " caracteres) ---");
-        return generarVectores(List.of(texto)).get(0);
+        List<float[]> resultado = generarVectores(List.of(texto));
+        if (resultado.size() != 1) {
+            throw new ExcepcionServicioExterno(
+                    "Servicio de vectores", "El servicio de vectores no devolvió un único vector");
+        }
+        return resultado.get(0);
     }
 }

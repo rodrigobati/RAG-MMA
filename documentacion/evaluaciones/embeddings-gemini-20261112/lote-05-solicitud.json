@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "nte y manos explosivas lo hace particularmente \nefectivo contra rivales lentos o que requieren tiempo para encontrar ritmo. Su capacidad \npara ocupar el centro lo ayuda a limitar espacios defensivos y cortar ángulos. \n6. Debilidades y limitaciones \nSu estilo explosivo puede complicarse en peleas largas o contra rivales que soportan su \npresión inicial. Pavlovich depende mucho de definir temprano: si no logra conectar con \nclaridad, su ofensiva pierde eficiencia. Sus movimientos defensivos pueden volverse \npredecibles, especialmente cuando se orientan demasiado en retrocesos lineales o guardia"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "en una \noportunidad de transición. Su striking es funcional y directo, diseñado para forzar al rival a \ncerrar guardia o retroceder, momento que utiliza para entrar con fuerza a piernas o caderas. \nUna vez en el suelo, su prioridad es avanzar posición mientras desgasta, golpea y busca \naislar extremidades o cuellos. \n4. Habilidades específicas \nSu habilidad más distintiva es la capacidad de enlazar control posicional con golpes cortos \ndesde el suelo, creando un sistema de “castigo y avance” que obliga al rival a tomar \ndecisiones desesperadas. Su presión contra la jaula es excepcional: manti"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "Alexander Volkanovski representa el arquetipo del peleador táctico por excelencia: \ndisciplinado, adaptable y extremadamente consciente del control de la distancia. Su \nidentidad se sostiene en la precisión y en la toma de decisiones informada, combinada con \nla capacidad de ajustar el curso del combate a medida que avanza. Dentro del corpus, \nfunciona como un referente de estilo técnico–estratégico para evaluar contrastes con \npeleadores de presión, de potencia o de grappling puro."
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "combate. \n8. Rivalidades significativas y matchups relevantes \nContra peleadores basados en presión constante como Merab Dvalishvili, la pelea se \ndefiniría por la capacidad de Tsarukyan de mantener el control de las transiciones y evitar \nquedar encerrado en un ritmo unilateral. Frente a grapplers pesados como Islam \nMakhachev, la lucha estaría en la gestión de espacios y la defensa de posiciones \nprolongadas. Ante strikers potentes como Ilia Topuria en un escenario hipotético de peso \nequivalente, la clave sería mantener la pelea en movimiento, evitando intercambios fijos. Su \nestilo, al se"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "ostiene en una ecuación de anticipación, disciplina táctica y lectura inmediata de errores \ndel rival. \n2. Trayectoria y evolución \nNacido en Georgia y formado deportivamente en España, Topuria desarrolló una base \nsólida de jiu-jitsu desde muy joven, perfeccionando un estilo que mezcla agarres \ntradicionales con adaptaciones de MMA. Su llegada a UFC marcó una transición donde \nintegró striking explosivo, ajustó su defensa a la movilidad del peso pluma y trabajó en la \neficiencia de sus desplazamientos. Con el tiempo, refinó su capacidad de mantener la pelea \nen su rango preferido: corto y med"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "ers \nofensivos y peleadores híbridos sin necesidad de cambiar radicalmente su estilo; \nsimplemente ajusta variables como distancia, presión o volumen. \n6. Debilidades y limitaciones \nAunque su estilo es muy sólido, Volkanovski puede tener dificultades cuando enfrenta \nrivales que combinan explosividad con golpes potentes en corta distancia. Su enfoque \ndepende mucho de controlar el espacio; si un oponente logra acortar la distancia de forma \nimprevista, puede obligarlo a intercambios donde su ventaja disminuye. Además, cuando se \nve obligado a retroceder en secuencias largas, su ofensiva tiend"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "splazamientos calculados, presión selectiva y una defensa versátil que le permite \nadaptarse a diferentes perfiles de oponentes. \n2. Trayectoria y evolución \nVolkanovski desarrolló inicialmente una base física sólida a partir de deportes de contacto y \nactividades de alta exigencia atlética. Esa etapa temprana moldeó su enfoque competitivo \ncentrado en la disciplina, el análisis y la mejora constante. Con el tiempo fue integrando \nelementos de wrestling, boxeo y grappling que le dieron un estilo equilibrado y estratégico. \nA lo largo de su carrera en UFC, su evolución se ha caracterizado por l"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "Ilia Topuria – Perfil técnico y competitivo \nFecha de nacimiento: 1997-07-21 \n1. Introducción general \nIlia Topuria es un peleador cuya identidad competitiva se define por una combinación poco \ncomún de potencia en corta distancia, control técnico preciso y un grappling ofensivo \naltamente especializado. Compite en la división de peso pluma, donde destaca por su \ncapacidad para desactivar sistemas defensivos mediante presión calculada, golpes limpios \ny transiciones rápidas hacia posiciones de control o intentos de finalización. Su estilo se \nsostiene en una ecuación de anticipación, disciplin"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    }
+  ]
+}

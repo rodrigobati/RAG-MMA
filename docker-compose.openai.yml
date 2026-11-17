@@ -1,0 +1,19 @@
+services:
+  ollama:
+    profiles: [local]
+
+  ollama-init:
+    profiles: [local]
+
+  java-api:
+    environment:
+      RAG_PROVEEDOR_LLM: openai
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    depends_on: !override
+      qdrant:
+        condition: service_started
+      servicio-vectores:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy

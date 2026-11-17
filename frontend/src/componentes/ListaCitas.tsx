@@ -5,6 +5,20 @@ interface PropiedadesListaCitas {
   citas: Cita[];
 }
 
+const formatearPuntuacion = ({ puntuacion, tipo_puntuacion }: Cita) => {
+  switch (tipo_puntuacion) {
+    case 'BM25':
+      return `BM25 ${puntuacion.toFixed(3)}`;
+    case 'RRF':
+      return `RRF ${puntuacion.toFixed(6)}`;
+    case 'VECTORIAL':
+      return `Puntaje vectorial ${puntuacion.toFixed(3)}`;
+    case 'SIMILITUD_COSENO':
+    case undefined:
+      return `Similitud ${(Math.max(0, Math.min(1, puntuacion)) * 100).toFixed(1)}%`;
+  }
+};
+
 export const ListaCitas = ({ citas }: PropiedadesListaCitas) => {
   if (citas.length === 0) {
     return (
@@ -62,11 +76,7 @@ export const ListaCitas = ({ citas }: PropiedadesListaCitas) => {
                 <div className="flex items-center gap-1 flex-shrink-0">
                   <TrendingUp className="w-3 h-3 text-green-600" />
                   <span className="text-xs font-medium text-green-700">
-                    {Math.max(
-                      0,
-                      Math.min(100, cita.puntuacion * 100)
-                    ).toFixed(1)}
-                    %
+                    {formatearPuntuacion(cita)}
                   </span>
                 </div>
               )}

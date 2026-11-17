@@ -1,0 +1,22 @@
+{
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/comprobaciones.json": "640242febda615d265a8367c5cd203ce427d21462455277d72b9bdb6d60e845c",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/contexto-seleccionado.json": "0a47ee677d644b879173ca6f1fe5c95396e1426a03ff71fb9b81a9ccae760c23",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/ejecucion.json": "71f8af7410c66e6dc0755f71300141d0cea7ad658165626972144ca0b7ae6c42",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/GenerarConContexto.java": "6b883effa04bcb41424b5e7e5c08f7b6afa8ea55135070ba0e698bb024a4ae2c",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/http.json": "a1d5a99a64e4f87bfc395376544d5bc343885ac58030ff9e7bee2bfb95de39ad",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/preparacion.json": "e9365ae5f2486e791aa5ab9c6673e2a56e96e8e70bbec61fe35640a927b87e79",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/prompt-original-18.txt": "e033a028c248707292d2211944392c02624be0a197e4620d459eb9f7c19fcfe8",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/prompt-reducido-3.txt": "240a34962133b9e22c39fbc1777ef82d7d92c108cd6adec00b65c258ba3354d5",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/comprobaciones.json": "49fd20d85a97529decd0f5d32896033bfc88531bc03a9253b0a0f1a1f0258281",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/contexto-seleccionado.json": "0a47ee677d644b879173ca6f1fe5c95396e1426a03ff71fb9b81a9ccae760c23",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/ejecucion.json": "1ffa25e62d0cf0dc3065d1c7ba592ef3a821f0208ca7572bf3ffd568e66a1c0d",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/estado-previo.json": "67743ae1d9051cc50b77f5d0fec6bc6b31f05b5c3f227812d25684e100ae443b",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/http.json": "b39356aa94aa1a01da296df7a9a4cb5e87d1dd6877aca0bd85444e178e12f7a6",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/preparacion.json": "07bb8d42a1880b8d7f6f36556adf0179466fd7304581fea2917ced8d27d86f4b",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/prompt-reducido-3.txt": "240a34962133b9e22c39fbc1777ef82d7d92c108cd6adec00b65c258ba3354d5",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/respuesta-reducido-3.txt": "fe814f5b4d238365b075529d8c415bc4bab1f5fb3e0d4659956ea8bca8932fbf",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/RESULTADOS.md": "a0a34d723b924ac50496bc7dd4f9c6c6d8d0cbc11b0404dc13d2da1cb44b951a",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/reintento-01/validacion.json": "0d3a33080333134f9a20425ad6788cac1c94a9b127e8fc9bd2a274782f147c1f",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/respuesta-original-18.txt": "fe814f5b4d238365b075529d8c415bc4bab1f5fb3e0d4659956ea8bca8932fbf",
+  "documentacion/evaluaciones/contexto-reducido-suelo-20261117/RESULTADOS.md": "9cdd06ac7c4db1cce584f4cb4106070e5c0c17c952ed0e632134f173d1b773fb"
+}

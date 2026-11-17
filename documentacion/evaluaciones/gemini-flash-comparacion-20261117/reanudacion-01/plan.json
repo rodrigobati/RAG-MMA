@@ -1,0 +1,23 @@
+{
+  "modelo": "gemini-3.6-flash",
+  "control": "../../contexto-reducido-suelo-20261117/captura-http-comparacion-parcial/RESULTADOS.md",
+  "condicion_cambio_configuracion": "Comparacion respaldada con tres pasajes; luego consulta completa y pregunta sin respuesta satisfactorias",
+  "reintentos_por_servicio": "Solo ante errores transitorios, respetando Retry-After; conservar cada intento en carpeta distinta",
+  "sin_repeticion_tras_respuesta_evaluable": true,
+  "sin_cambio_configuracion_hasta_aprobar": true,
+  "version_inicial_indisponible": {
+    "modelo": "gemini-3.5-flash",
+    "http": 503,
+    "registro": "01-mismo-contexto/ejecucion.json"
+  },
+  "comprobacion_modelos": "modelos-disponibles.json",
+  "motivo_alternativa": "Gemini 3.6 Flash ofrecido por API autenticada y documentado como disponible para produccion; 3.5 falla por alta demanda, 2.5 se descarta por redireccion proxima a Lite",
+  "alternativa_thinking_low": {
+    "modelo": "gemini-3.5-flash-lite",
+    "parametro": "generation_config.thinking_level=low",
+    "prueba_aislada": "05-lite-thinking-low/ejecucion.json",
+    "resultado_aislado": "Comparacion de dos perfiles con referencias C5, C12, C17 aceptadas; revisar respaldo manual documentado",
+    "siguiente": "Verificar consulta original completa y pregunta sin respuesta con JAR original, solo inyectando parametro en proceso temporal; sin modificar fuentes o configuracion persistida",
+    "fuente_auxiliar_sha256": "e8afc64cf54c2783d4e6d4ce669668b07d5d8a2ed6a52aa1343a742cfbcd8b56"
+  }
+}

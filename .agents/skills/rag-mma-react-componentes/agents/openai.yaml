@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA React: componentes"
+  short_description: "Diseñar componentes y props para el frontend React 18"
+  default_prompt: "Usá $rag-mma-react-componentes para resolver el cambio de componentes solicitado en RAG-MMA."

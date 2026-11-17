@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Java: diseño"
+  short_description: "Diseñar y refactorizar clases con criterios del proyecto"
+  default_prompt: "Usá $rag-mma-java-diseno para resolver el cambio de diseño solicitado en RAG-MMA."

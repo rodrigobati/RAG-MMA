@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA datos: recargas"
+  short_description: "Coordinar recargas, idempotencia y concurrencia"
+  default_prompt: "Usá $rag-mma-datos-recargas para resolver el cambio de recargas o concurrencia solicitado en RAG-MMA."

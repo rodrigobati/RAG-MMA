@@ -1,0 +1,36 @@
+{
+  "inicio_utc": "2026-11-13T01:19:37.101674+00:00",
+  "imagen": "sha256:84d291cb10958d05b5fb27b002752a015a31a578ac1225414bc543162d13f3c1",
+  "python": "3.11.18",
+  "bibliotecas": {
+    "torch": "2.5.1+cpu",
+    "sentence-transformers": "3.3.1",
+    "transformers": "4.48.1",
+    "numpy": "2.4.6"
+  },
+  "hilos_torch": 4,
+  "entrada_sha256": "b961ccd93cde6960fc73b294a2db75a071f04262fb066178a15bfbd8c5001523",
+  "script_sha256": "962c9ddcf61e484e71906967ec139670229dcc8c151ff3d25e36a60745f609a0",
+  "k": 6,
+  "umbral": 0.2,
+  "filtro": null,
+  "metodo": "Coseno exacto con vectores normalizados; sin Qdrant ni LLM.",
+  "criterio": "Comparación exploratoria de dos preguntas conocidas. Registrar rankings, pasajes pertinentes del diagnóstico previo, presencia documental y truncamiento. No hay etiquetado exhaustivo ni métrica global de calidad. El umbral se mantiene como control; su calibración puede variar por modelo.",
+  "pasajes_diagnostico_pavlovich": [
+    "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f1",
+    "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f3",
+    "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f4"
+  ],
+  "modelos": [
+    {
+      "alias": "actual",
+      "nombre": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    {
+      "alias": "multilingue",
+      "nombre": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "marcaTiempo": "2026-11-17T00:51:56.260111665Z",
+  "estado": 400,
+  "error": "Bad Request",
+  "codigo": "ERROR_VALIDACION",
+  "mensaje": "k: k no puede ser mayor a 18",
+  "ruta": "/consultar"
+}

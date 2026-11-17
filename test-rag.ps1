@@ -1,9 +1,27 @@
 # Script de comprobación del sistema RAG
 
+param(
+    [ValidateSet("ollama", "openai", "gemini")]
+    [string]$Proveedor = "ollama",
+    [string]$ArchivoEntorno
+)
+
+$argumentosCompose = @()
+if ($Proveedor -ne "ollama") {
+    if (-not $ArchivoEntorno) {
+        $ArchivoEntorno = ".env.$Proveedor"
+    }
+    $argumentosCompose = @(
+        "--env-file", $ArchivoEntorno,
+        "-f", "docker-compose.yml",
+        "-f", "docker-compose.$Proveedor.yml"
+    )
+}
+
 Write-Host "=== Comprobación del sistema RAG ===" -ForegroundColor Cyan
 
 Write-Host "1. Estado de los contenedores" -ForegroundColor Yellow
-docker compose ps
+docker compose @argumentosCompose ps
 
 Write-Host "2. Estado de la API" -ForegroundColor Yellow
 try {
@@ -34,8 +52,18 @@ try {
     Write-Host "No se pudo generar el vector: $_" -ForegroundColor Red
 }
 
-Write-Host "5. Modelos disponibles en Ollama" -ForegroundColor Yellow
-docker compose exec -T ollama ollama list
+Write-Host "5. Configuración del proveedor $Proveedor" -ForegroundColor Yellow
+if ($Proveedor -eq "ollama") {
+    docker compose exec -T ollama ollama list
+} else {
+    $proveedorActivo = docker compose @argumentosCompose exec -T java-api printenv RAG_PROVEEDOR_LLM
+    if ($LASTEXITCODE -eq 0 -and $proveedorActivo -eq $Proveedor) {
+        Write-Host "Proveedor $Proveedor configurado en Java" -ForegroundColor Green
+    } else {
+        Write-Host "No se pudo verificar el proveedor $Proveedor en Java" -ForegroundColor Red
+        exit 1
+    }
+}
 
 Write-Host "6. Consulta sin exigir documentos cargados" -ForegroundColor Yellow
 try {

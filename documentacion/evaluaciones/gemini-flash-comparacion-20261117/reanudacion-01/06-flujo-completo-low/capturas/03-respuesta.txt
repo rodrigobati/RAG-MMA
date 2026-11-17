@@ -1,0 +1,5 @@
+{
+ "tipo": "ESTRUCTURADA",
+ "razonamiento": "La pregunta busca un dato específico y factual (estudios universitarios y universidad que expidió el título), el cual funciona como una consulta de información exacta.",
+ "confianza": 0.90
+}

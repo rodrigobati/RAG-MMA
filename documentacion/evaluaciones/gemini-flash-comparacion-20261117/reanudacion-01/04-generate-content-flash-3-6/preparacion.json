@@ -1,0 +1,10 @@
+{
+  "modelo": "gemini-3.6-flash",
+  "protocolo": "generateContent",
+  "control": "../03-flash-3-6-mismo-contexto/ejecucion.json",
+  "variacion": "Protocolo Gemini: endpoint y formato de solicitud/respuesta; se conservan modelo, pregunta, instrucciones y pasajes. No usa el adaptador de producción.",
+  "documentacion": "https://aistudio.google.com/api-reference/generate-content",
+  "sha256_mensaje": "d4576bd8536e899ba36400d9c16e9baf17f2513d02e67094447e341bf859e1db",
+  "limite_espera_segundos": 120,
+  "llamadas_planeadas": 1
+}

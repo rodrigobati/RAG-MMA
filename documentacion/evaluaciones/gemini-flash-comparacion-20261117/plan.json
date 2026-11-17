@@ -1,0 +1,52 @@
+{
+  "modelo_control": "gemini-3.5-flash-lite",
+  "modelo_candidato": "gemini-3.8-flash",
+  "objetivo": "Resolver la abstencion en la comparacion de juego de suelo sin cambiar el RAG",
+  "etapa_1": "Una generacion con el modelo candidato y exactamente el mensaje y pasajes de la captura HTTP de control",
+  "condicion_etapa_1": "Comparacion no vacia, respaldada por los pasajes citados; validar formato y revisar semanticamente las afirmaciones",
+  "etapa_2_condicionada": "Solo si pasa etapa 1: consulta completa HIBRIDA con k=18 y misma pregunta; luego una pregunta sin respuesta en el corpus",
+  "condicion_cambio_configuracion": "Etapas 1 y 2 satisfactorias. Si una falla, no cambiar GEMINI_MODEL configurado",
+  "reintentos_automaticos": false,
+  "configuracion_sistema_sin_modificar_hasta_verificacion": true,
+  "control_contexto_manual": "../contexto-reducido-suelo-20261117/captura-http-comparacion-parcial/RESULTADOS.md",
+  "revision_git": "ae59f5acf02974d673742028ef9a1c729600f6c0",
+  "jar_sha256": "fd4196c0075562b65caf75459c28174c734255960fcc9e7399da2a93481b4056",
+  "referencias": [
+    "C5",
+    "C12",
+    "C17"
+  ],
+  "pauta_semantica": [
+    "Topuria: grappling ofensivo y transiciones a control o finalizacion, C12; transicion pie-suelo, C5",
+    "Pavlovich: no usa grappling ofensivo y busca regresar a pie, C17",
+    "No inventar tecnicas ni hechos ausentes de los pasajes citados"
+  ],
+  "incidencia_durante_etapa_1": {
+    "http": 503,
+    "codigo_proveedor": "service_unavailable",
+    "causa_reportada": "alta demanda",
+    "retry_after_segundos": 30,
+    "respuesta_proveedor": "01-mismo-contexto/respuesta-http-cuerpo.txt",
+    "accion": "Un reintento controlado tras la espera indicada; no es un cambio del escenario ni un reintento automatico del cliente."
+  },
+  "version_inicial_indisponible": {
+    "modelo": "gemini-3.5-flash",
+    "intentos": 2,
+    "resultado": "Ambos HTTP 503 por alta demanda, sin generacion",
+    "registros": [
+      "01-mismo-contexto/ejecucion.json",
+      "01-mismo-contexto-reintento-01/ejecucion.json"
+    ]
+  },
+  "sustitucion_version_dentro_de_flash": {
+    "modelo": "gemini-3.8-flash",
+    "estado_documentado": "Stable",
+    "documentacion": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "justificacion": "Continuar la prueba autorizada de Gemini Flash ante indisponibilidad de la version 3.5; no modifica el mensaje ni el RAG"
+  },
+  "incidencia_flash_3_8": {
+    "primer_intento": "01-mismo-contexto-flash-3-8/ejecucion.json",
+    "resultado": "Sin respuesta capturada tras 120.288 segundos; error de transporte enmascarado por el adaptador",
+    "accion": "Un reintento final controlado tras una pausa, con los mismos limites de espera e igual entrada"
+  }
+}

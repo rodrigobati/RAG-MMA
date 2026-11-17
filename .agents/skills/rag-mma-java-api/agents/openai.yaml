@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Java: API HTTP"
+  short_description: "Modificar endpoints, validaciones y contratos HTTP"
+  default_prompt: "Usá $rag-mma-java-api para implementar o revisar el contrato HTTP solicitado en RAG-MMA."

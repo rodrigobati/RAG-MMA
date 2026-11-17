@@ -1,0 +1,57 @@
+{
+  "comando": "mvn -o verify",
+  "totales": {
+    "tests": 204,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2
+  },
+  "ejecutadas": 202,
+  "omitidas": [
+    {
+      "clase": "com.rag.evaluacion.PruebaEvaluacionRecuperacion",
+      "prueba": "comparaLasTresModalidadesSobreUnaColeccionCongelada",
+      "motivo": "Environment variable [RAG_EVALUACION_ARCHIVO] does not exist"
+    },
+    {
+      "clase": "com.rag.infraestructura.PruebaIntegracionBm25Qdrant",
+      "prueba": "indexaPuntosPreviosFiltraFusionaYReflejaUnaRecargaEnAmbasRamas",
+      "motivo": "Environment variable [QDRANT_URL_PRUEBA] does not exist"
+    }
+  ],
+  "cobertura": {
+    "INSTRUCTION": {
+      "cubiertas": 10185,
+      "perdidas": 145,
+      "ratio": 0.9859632139399807
+    },
+    "BRANCH": {
+      "cubiertas": 850,
+      "perdidas": 71,
+      "ratio": 0.9229098805646037
+    },
+    "LINE": {
+      "cubiertas": 2204,
+      "perdidas": 35,
+      "ratio": 0.9843680214381421
+    },
+    "COMPLEXITY": {
+      "cubiertas": 765,
+      "perdidas": 82,
+      "ratio": 0.9031877213695395
+    },
+    "METHOD": {
+      "cubiertas": 369,
+      "perdidas": 11,
+      "ratio": 0.9710526315789474
+    },
+    "CLASS": {
+      "cubiertas": 81,
+      "perdidas": 1,
+      "ratio": 0.9878048780487805
+    }
+  },
+  "jar_sha256": "7880c62fefbad9a90ce932b792221165228a81aea3661a5797b9cfd32ced775c",
+  "imagen_candidata": "rag-mma-java-api:thinking-low-20261117",
+  "empaquetado": "Runtime Java ya existente y JAR producido por mvn verify; sin recompilar dentro de Docker ni descargar dependencias"
+}

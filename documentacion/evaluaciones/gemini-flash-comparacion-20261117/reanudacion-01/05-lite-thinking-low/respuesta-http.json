@@ -1,0 +1,23 @@
+{
+  "estado" : 200,
+  "protocolo" : "h2",
+  "cabeceras" : {
+    "alt-svc" : [ "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000" ],
+    "content-encoding" : [ "gzip" ],
+    "content-type" : [ "application/json" ],
+    "date" : [ "Tue, 17 Nov 2026 20:33:59 GMT" ],
+    "server" : [ "scaffolding on HTTPServer2" ],
+    "server-timing" : [ "gfet4t7; dur=4453" ],
+    "vary" : [ "Origin", "X-Origin", "Referer" ],
+    "x-content-type-options" : [ "nosniff" ],
+    "x-frame-options" : [ "SAMEORIGIN" ],
+    "x-xss-protection" : [ "0" ]
+  },
+  "codificacion_transporte" : "gzip",
+  "bytes_cuerpo_transporte" : 680,
+  "bytes_cuerpo_descomprimido" : 1053,
+  "sha256_cuerpo_transporte" : "59505c18dac134e58cf1a3596ac300e8d9d98b302993ef190f208de726c5a4ba",
+  "sha256_cuerpo_descomprimido" : "d122de48875dc5ab894e9071ff5b881534df3390366ea36066ee77384c16f600",
+  "credencial_ocultada_en_cuerpo" : false,
+  "cuerpo_original_devuelto_al_adaptador_sin_cambios" : true
+}

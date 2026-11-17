@@ -1,0 +1,15 @@
+{
+  "entrada_conservada": true,
+  "dimension_y_normalizacion_verificadas": true,
+  "base_reproduce_diagnostico_previo": true,
+  "base_reproduce_vectores_previos_tolerancia_1e-4": true,
+  "fin_utc": "2026-11-13T01:19:41.454301+00:00",
+  "origen_conservado": true,
+  "codigo_configuracion_conservados": true,
+  "script_coincide_con_corrida": true,
+  "entrada_coincide_con_corrida": true,
+  "rankings_truncamiento_repetidos": true,
+  "exportacion_json_vectores_verificada": true,
+  "enlaces_locales_informe_validos": true,
+  "sintaxis_python_valida": true
+}

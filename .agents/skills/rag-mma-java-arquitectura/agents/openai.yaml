@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Java: arquitectura"
+  short_description: "Ubicar responsabilidades, puertos y adaptadores Java"
+  default_prompt: "Usá $rag-mma-java-arquitectura para resolver el cambio de arquitectura solicitado en RAG-MMA."

@@ -148,7 +148,7 @@ export const InterfazConsulta = ({
               id="valor-k"
               type="range"
               min="1"
-              max="15"
+              max="18"
               value={k}
               onChange={(evento) => establecerK(Number(evento.target.value))}
               disabled={cargando || deshabilitada}
@@ -156,7 +156,7 @@ export const InterfazConsulta = ({
             />
             <div className="flex justify-between text-xs text-gray-500 mt-1">
               <span>Menos contexto (1)</span>
-              <span>Más contexto (15)</span>
+              <span>Más contexto (18)</span>
             </div>
             <p className="mt-1 text-xs text-gray-500">
               Las consultas puramente estructuradas no utilizan este valor.

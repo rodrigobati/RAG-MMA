@@ -1,0 +1,29 @@
+{
+  "pregunta": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+  "modelo": "gemini-3.5-flash-lite",
+  "proveedor": "gemini",
+  "control": "../../bm25-hibrida-k18-20261117/hibrida/capturas/04-respuesta.txt",
+  "pasajes_originales": 18,
+  "pasajes_seleccionados": 3,
+  "referencias": [
+    "C5",
+    "C12",
+    "C17"
+  ],
+  "prefijo_instruccion_y_pregunta_identico": true,
+  "sufijo_identico": true,
+  "pasajes_sin_modificar_ni_renumerar": true,
+  "seleccion_manual_no_equivale_a_busqueda_k3": true,
+  "clasificacion_y_recuperacion_nuevas": false,
+  "sha256_prompt_original": "e033a028c248707292d2211944392c02624be0a197e4620d459eb9f7c19fcfe8",
+  "sha256_prompt_reducido": "240a34962133b9e22c39fbc1777ef82d7d92c108cd6adec00b65c258ba3354d5",
+  "caracteres_prompt_original": 13557,
+  "caracteres_prompt_reducido": 2845,
+  "caracteres_textos_originales": 10102,
+  "caracteres_textos_seleccionados": 1800,
+  "jar_sha256": "fd4196c0075562b65caf75459c28174c734255960fcc9e7399da2a93481b4056",
+  "intento_previo": "../ejecucion.json",
+  "numero_intento_contexto_reducido": 2,
+  "motivo": "Reintento unico autorizado tras HTTP 503; mensaje y modelo sin cambios",
+  "clase_auxiliar_sha256": "a05bb8e08ce4c05c761b15d453951099295d054fc3452eee0ec9e64ebab4fce9"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Python: pruebas"
+  short_description: "Probar el contrato vectorial con inferencia aislada"
+  default_prompt: "Usá $rag-mma-python-pruebas para comprobar el comportamiento solicitado del servicio vectorial de RAG-MMA."

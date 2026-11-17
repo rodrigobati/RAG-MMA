@@ -1,0 +1,44 @@
+{
+  "description": "Contexto y controles locales de RAG-MMA. Requieren revisión de confianza en Codex.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('node:fs'),p=require('node:path'),u=require('node:url');let d=process.cwd();for(;;){const f=p.join(d,'scripts','ia','codex-hook.mjs');if(fs.existsSync(f)){import(u.pathToFileURL(f).href).catch(e=>{console.error(e.message);process.exitCode=1});break;}const n=p.dirname(d);if(n===d)throw Error('RAG-MMA hook not found');d=n;}\"",
+            "timeout": 15,
+            "statusMessage": "Cargando contexto de RAG-MMA",
+            "additionalContextLimit": 2000
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch|Edit|Write)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('node:fs'),p=require('node:path'),u=require('node:url');let d=process.cwd();for(;;){const f=p.join(d,'scripts','ia','codex-hook.mjs');if(fs.existsSync(f)){import(u.pathToFileURL(f).href).catch(e=>{console.error(e.message);process.exitCode=1});break;}const n=p.dirname(d);if(n===d)throw Error('RAG-MMA hook not found');d=n;}\"",
+            "timeout": 15,
+            "statusMessage": "Comprobando alcance y comandos de RAG-MMA"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('node:fs'),p=require('node:path'),u=require('node:url');let d=process.cwd();for(;;){const f=p.join(d,'scripts','ia','codex-hook.mjs');if(fs.existsSync(f)){import(u.pathToFileURL(f).href).catch(e=>{console.error(e.message);process.exitCode=1});break;}const n=p.dirname(d);if(n===d)throw Error('RAG-MMA hook not found');d=n;}\"",
+            "timeout": 60,
+            "statusMessage": "Revisando cambios de RAG-MMA"
+          }
+        ]
+      }
+    ]
+  }
+}

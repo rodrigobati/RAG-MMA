@@ -1,0 +1,43 @@
+{
+  "fecha": "2026-11-10T22:24:04.8377057-03:00",
+  "pregunta": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+  "k": 6,
+  "umbral": 0.2,
+  "limiteVectorial": 30,
+  "limiteLexico": 30,
+  "constanteRrf": 60,
+  "bm25": {
+    "b": 0.75,
+    "k": 1.2
+  },
+  "filtro": null,
+  "modeloVectorial": "sentence-transformers/all-MiniLM-L6-v2",
+  "qdrant": "1.20.0",
+  "coleccion": "docs_chunks",
+  "puntos": 55,
+  "git": "ae59f5acf02974d673742028ef9a1c729600f6c0",
+  "alcance": "Consultas directas a Qdrant y servicio vectorial; RRF reproducido conforme al codigo Java. Sin clasificacion ni generacion.",
+  "contenidoIndiceIdenticoAntesYDespues": true,
+  "archivosFuente": [
+    {
+      "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\Alexander Volkanovski – Perfil técnico y competitivo.pdf",
+      "Hash": "305149C4616DF7409E8E0BC8519C20F6562B9E42DCF4BDE574EAC111110A1098"
+    },
+    {
+      "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\Arman Tsarukyan – Perfil técnico y competitivo.pdf",
+      "Hash": "1512F0A7D6A7E9F0839A29BC6BCE84B75A761881150D9DF1CCD5CFD340CA1C35"
+    },
+    {
+      "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+      "Hash": "AB2650EC28A7A91710F39F17597D51CE4C1D4C8C1D0076DCE6C7B6D183810FD2"
+    },
+    {
+      "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "Hash": "69FD60AF32ACB47231119492D542C4C8CD6C806E7A1AAB901241D0497A69411C"
+    },
+    {
+      "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\documentos-rag\\topuria.pdf",
+      "Hash": "423B8CFB2ED9FCD85C9601DA020FAEFF19323940E8819453F5228E938507E3F7"
+    }
+  ]
+}

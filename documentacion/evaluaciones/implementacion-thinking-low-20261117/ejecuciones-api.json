@@ -1,0 +1,41 @@
+[
+  {
+    "caso": "suelo",
+    "http": 200,
+    "segundos": 6.301,
+    "k": 18,
+    "imagen": "rag-mma-java-api:thinking-low-20261117",
+    "auxiliar_inyeccion": false,
+    "recuperacion": {
+      "modo": "HIBRIDA",
+      "degradada": false
+    },
+    "citas_devueltas": 2,
+    "documentos_citados": [
+      "sergei-pavlovich-perfil-tecnico-y-competitivo",
+      "topuria-prueba"
+    ],
+    "devolucion_alternativa_pasajes": false
+  },
+  {
+    "caso": "sin-respaldo",
+    "http": 200,
+    "segundos": 7.897,
+    "k": 18,
+    "imagen": "rag-mma-java-api:thinking-low-20261117",
+    "auxiliar_inyeccion": false,
+    "recuperacion": {
+      "modo": "HIBRIDA",
+      "degradada": false
+    },
+    "citas_devueltas": 18,
+    "documentos_citados": [
+      "alexander-volkanovski-perfil-tecnico-y-competitivo",
+      "arman-tsarukyan-perfil-tecnico-y-competitivo",
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo",
+      "sergei-pavlovich-perfil-tecnico-y-competitivo",
+      "topuria-prueba"
+    ],
+    "devolucion_alternativa_pasajes": true
+  }
+]

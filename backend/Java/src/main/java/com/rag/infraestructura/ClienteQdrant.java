@@ -1,6 +1,8 @@
 package com.rag.infraestructura;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.rag.aplicacion.modelo.FragmentoDocumental;
 import com.rag.aplicacion.modelo.FragmentoRecuperado;
 import com.rag.aplicacion.modelo.FragmentoVectorizado;
@@ -13,14 +15,24 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 public class ClienteQdrant implements AlmacenDocumental {
+    private static final String CAMPO_TEXTO = "text";
+    private static final Pattern VERSION_ESTABLE = Pattern.compile(
+            "(\\d{1,3})\\.(\\d{1,3})\\.\\d+(?:\\+[\\w.-]+)?");
+
     private final String urlBase;
     private final String coleccion;
     private final int dimensiones;
     private final String distancia;
     private final double umbralPuntuacion;
+    private final boolean habilitarBm25;
+    private final double saturacionBm25;
+    private final double normalizacionBm25;
+    private final int tiempoConsultaSegundos;
     private final ClienteHttp clienteHttp;
+    private volatile boolean indiceLexicoPreparado;
 
     public ClienteQdrant(
             String urlBase,
@@ -28,17 +40,50 @@ public class ClienteQdrant implements AlmacenDocumental {
             int dimensiones,
             String distancia,
             double umbralPuntuacion,
+            boolean habilitarBm25,
+            double saturacionBm25,
+            double normalizacionBm25,
+            int tiempoConsultaSegundos,
             ClienteHttp clienteHttp) {
-        this.urlBase = urlBase;
+        this.urlBase = urlBase.replaceFirst("/+$", "");
         this.coleccion = coleccion;
         this.dimensiones = dimensiones;
         this.distancia = distancia;
         this.umbralPuntuacion = umbralPuntuacion;
+        this.habilitarBm25 = habilitarBm25;
+        this.saturacionBm25 = saturacionBm25;
+        this.normalizacionBm25 = normalizacionBm25;
+        this.tiempoConsultaSegundos = tiempoConsultaSegundos;
         this.clienteHttp = clienteHttp;
     }
 
     @Override
-    public void inicializar() throws Exception {
+    public synchronized void inicializar() throws Exception {
+        try {
+            if (habilitarBm25) {
+                validarVersionBm25();
+            }
+            inicializarColeccion();
+        } catch (Exception excepcion) {
+            indiceLexicoPreparado = false;
+            throw excepcion;
+        }
+    }
+
+    private void validarVersionBm25() throws Exception {
+        String version = clienteHttp.obtenerJson(urlBase + "/", JsonNode.class).path("version").asText();
+        var partes = VERSION_ESTABLE.matcher(version);
+        if (partes.matches()) {
+            int mayor = Integer.parseInt(partes.group(1));
+            int menor = Integer.parseInt(partes.group(2));
+            if (mayor > 1 || (mayor == 1 && menor >= 20)) {
+                return;
+            }
+        }
+        throw new ExcepcionServicioExterno("Qdrant", "BM25 requiere Qdrant 1.20.0 o posterior");
+    }
+
+    private void inicializarColeccion() throws Exception {
         System.out.println("\n=== INICIALIZANDO COLECCIÓN ===");
         System.out.println("Nombre: " + coleccion);
         System.out.println("URL base: " + urlBase);
@@ -48,9 +93,10 @@ public class ClienteQdrant implements AlmacenDocumental {
                 Map.of(
                         "size", dimensiones,
                         "distance", distancia));
+        JsonNode informacion = null;
         try {
             clienteHttp.enviarPutJson(
-                    urlBase + "/collections/" + coleccion,
+                    urlColeccion(),
                     cuerpo,
                     JsonNode.class);
             System.out.println(
@@ -65,18 +111,26 @@ public class ClienteQdrant implements AlmacenDocumental {
             }
             System.out.println(
                     "La colección ya existía; se verifica su configuración");
-            validarConfiguracionColeccionExistente();
+            informacion = obtenerInformacionColeccion();
+            validarConfiguracionColeccionExistente(informacion);
+        }
+        if (habilitarBm25) {
+            prepararIndiceLexico(informacion == null ? obtenerInformacionColeccion() : informacion);
+            indiceLexicoPreparado = true;
         }
         System.out.println("=== FIN DE INICIALIZACIÓN ===\n");
     }
 
-    private void validarConfiguracionColeccionExistente()
-            throws Exception {
-        JsonNode respuesta = clienteHttp.obtenerJson(
-                urlBase + "/collections/" + coleccion,
-                JsonNode.class);
-        JsonNode configuracionVectores = respuesta
-                .path("result")
+    private String urlColeccion() {
+        return urlBase + "/collections/" + coleccion;
+    }
+
+    private JsonNode obtenerInformacionColeccion() throws Exception {
+        return clienteHttp.obtenerJson(urlColeccion(), JsonNode.class).path("result");
+    }
+
+    private void validarConfiguracionColeccionExistente(JsonNode informacion) {
+        JsonNode configuracionVectores = informacion
                 .path("config")
                 .path("params")
                 .path("vectors");
@@ -108,6 +162,62 @@ public class ClienteQdrant implements AlmacenDocumental {
                         + dimensionesExistentes
                         + " dimensiones, distancia "
                         + distanciaExistente);
+    }
+
+    private void prepararIndiceLexico(JsonNode informacion) throws Exception {
+        JsonNode esquema = informacion.path("payload_schema");
+        if (!esquema.isObject()) {
+            throw configuracionColeccionIncompatible("Qdrant no informó el esquema del payload");
+        }
+
+        JsonNode indice = esquema.path(CAMPO_TEXTO);
+        ObjectNode parametros = parametrosIndiceLexico();
+        if (!indice.isMissingNode()) {
+            validarIndiceLexico(indice, parametros);
+        }
+
+        JsonNode faltantes = clienteHttp.enviarPostJson(
+                urlColeccion() + "/points/count?timeout=" + tiempoConsultaSegundos,
+                Map.of("exact", true, "filter",
+                        Map.of("must", List.of(Map.of("is_empty", Map.of("key", CAMPO_TEXTO))))),
+                JsonNode.class).path("result").path("count");
+        if (!faltantes.isIntegralNumber() || faltantes.asLong() != 0) {
+            throw configuracionColeccionIncompatible(
+                    "no se pudo verificar que todos sus puntos tengan el campo text");
+        }
+
+        if (indice.isMissingNode()) {
+            ObjectNode solicitud = parametros.deepCopy().put("scoring", true);
+            JsonNode operacion = clienteHttp.enviarPutJson(
+                    urlColeccion() + "/index?wait=true",
+                    Map.of("field_name", CAMPO_TEXTO, "field_schema", solicitud),
+                    JsonNode.class);
+            if (!"completed".equals(operacion.path("result").path("status").asText())) {
+                throw configuracionColeccionIncompatible("la creación del índice BM25 no se completó");
+            }
+            validarIndiceLexico(
+                    obtenerInformacionColeccion().path("payload_schema").path(CAMPO_TEXTO), parametros);
+        }
+    }
+
+    private static ObjectNode parametrosIndiceLexico() {
+        ObjectNode parametros = JsonNodeFactory.instance.objectNode()
+                .put("type", "text")
+                .put("tokenizer", "word")
+                .put("lowercase", true)
+                .put("ascii_folding", true)
+                .put("min_token_len", 1)
+                .put("stopwords", "spanish");
+        parametros.putObject("stemmer").put("type", "snowball").put("language", "spanish");
+        parametros.putObject("scoring").put("type", "bm25");
+        return parametros;
+    }
+
+    private void validarIndiceLexico(JsonNode indice, ObjectNode parametros) {
+        if (!"text".equals(indice.path("data_type").asText())
+                || !parametros.equals(indice.path("params"))) {
+            throw configuracionColeccionIncompatible("su índice text no tiene la configuración BM25 esperada");
+        }
     }
 
     private ExcepcionServicioExterno configuracionColeccionIncompatible(
@@ -239,21 +349,35 @@ public class ClienteQdrant implements AlmacenDocumental {
             float[] vectorConsulta,
             int k,
             List<String> idsDocumentosPermitidos) throws Exception {
-        System.out.println("\n--- BÚSQUEDA EN QDRANT ---");
-        System.out.println(
-                "K: " + k
-                        + ", umbral de puntuación: "
-                        + umbralPuntuacion);
-        System.out.println(
-                "Vector de consulta: "
-                        + vectorConsulta.length
-                        + " dimensiones");
+        Map<String, Object> cuerpo = prepararConsulta(vectorConsulta, k, idsDocumentosPermitidos);
+        cuerpo.put("score_threshold", umbralPuntuacion);
+        return ejecutarConsulta(cuerpo, idsDocumentosPermitidos);
+    }
 
+    @Override
+    public List<FragmentoRecuperado> buscarLexico(
+            String pregunta,
+            int k,
+            List<String> idsDocumentosPermitidos) throws Exception {
+        if (!indiceLexicoPreparado) {
+            throw new ExcepcionServicioExterno(
+                    "Qdrant", "El índice BM25 no está preparado. Ejecute POST /inicializar");
+        }
+        Map<String, Object> consulta = Map.of("text", Map.of(
+                "query", pregunta,
+                "scoring", Map.of("bm25", Map.of(
+                        "k", saturacionBm25, "b", normalizacionBm25))));
+        Map<String, Object> cuerpo = prepararConsulta(consulta, k, idsDocumentosPermitidos);
+        cuerpo.put("using", CAMPO_TEXTO);
+        return ejecutarConsulta(cuerpo, idsDocumentosPermitidos);
+    }
+
+    private Map<String, Object> prepararConsulta(
+            Object consulta, int k, List<String> idsDocumentosPermitidos) {
         Map<String, Object> cuerpo = new LinkedHashMap<>();
-        cuerpo.put("vector", vectorConsulta);
+        cuerpo.put("query", consulta);
         cuerpo.put("limit", k);
         cuerpo.put("with_payload", true);
-        cuerpo.put("score_threshold", umbralPuntuacion);
 
         if (idsDocumentosPermitidos != null
                 && !idsDocumentosPermitidos.isEmpty()) {
@@ -265,35 +389,16 @@ public class ClienteQdrant implements AlmacenDocumental {
             cuerpo.put(
                     "filter",
                     Map.of("must", List.of(condicion)));
-            System.out.println(
-                    "Filtro de documentos aplicado: "
-                            + idsDocumentosPermitidos);
-        } else {
-            System.out.println("Búsqueda sin filtro de documentos");
         }
+        return cuerpo;
+    }
 
-        try {
-            JsonNode resultado = clienteHttp.enviarPostJson(
-                    urlBase
-                            + "/collections/"
-                            + coleccion
-                            + "/points/search",
-                    cuerpo,
-                    JsonNode.class);
-            List<FragmentoRecuperado> fragmentos =
-                    convertirResultados(resultado);
-            System.out.println(
-                    "Resultados encontrados: " + fragmentos.size());
-            System.out.println("--- FIN DE BÚSQUEDA ---\n");
-            return fragmentos;
-        } catch (Exception excepcion) {
-            System.err.println(
-                    "Falló la búsqueda en Qdrant: "
-                            + excepcion.getMessage());
-            System.out.println(
-                    "--- FIN DE BÚSQUEDA CON ERROR ---\n");
-            throw excepcion;
-        }
+    private List<FragmentoRecuperado> ejecutarConsulta(
+            Map<String, Object> cuerpo, List<String> idsDocumentosPermitidos) throws Exception {
+        JsonNode respuesta = clienteHttp.enviarPostJson(
+                urlColeccion() + "/points/query?timeout=" + tiempoConsultaSegundos,
+                cuerpo, JsonNode.class);
+        return convertirResultados(respuesta.path("result").path("points"), idsDocumentosPermitidos);
     }
 
     private Map<String, Object> cargaUtil(
@@ -305,13 +410,12 @@ public class ClienteQdrant implements AlmacenDocumental {
         cargaUtil.put("chunk_index", fragmento.indiceFragmento());
         cargaUtil.put("char_start", fragmento.caracterInicio());
         cargaUtil.put("char_end", fragmento.caracterFin());
-        cargaUtil.put("text", fragmento.texto());
+        cargaUtil.put(CAMPO_TEXTO, fragmento.texto());
         return cargaUtil;
     }
 
     private List<FragmentoRecuperado> convertirResultados(
-            JsonNode respuesta) {
-        JsonNode resultados = respuesta.path("result");
+            JsonNode resultados, List<String> idsDocumentosPermitidos) {
         if (!resultados.isArray()) {
             throw new ExcepcionServicioExterno(
                     "Qdrant",
@@ -321,33 +425,50 @@ public class ClienteQdrant implements AlmacenDocumental {
         List<FragmentoRecuperado> fragmentos = new ArrayList<>();
         for (JsonNode punto : resultados) {
             JsonNode cargaUtil = punto.path("payload");
-            String idDocumento =
-                    cargaUtil.path("doc_id").asText("");
+            JsonNode id = punto.path("id");
+            JsonNode puntuacion = punto.path("score");
+            JsonNode pagina = cargaUtil.path("page");
+            JsonNode indice = cargaUtil.path("chunk_index");
+            JsonNode texto = cargaUtil.path(CAMPO_TEXTO);
+            String idDocumento = cargaUtil.path("doc_id").textValue();
+            if (!(id.isTextual() || id.isIntegralNumber()) || id.asText().isBlank()
+                    || idDocumento == null || idDocumento.isBlank()
+                    || !puntuacion.isNumber() || !Double.isFinite(puntuacion.asDouble())
+                    || !esEnteroDesde(pagina, 1)
+                    || !esEnteroDesde(indice, 0)
+                    || !texto.isTextual()) {
+                throw new ExcepcionServicioExterno("Qdrant",
+                        "Qdrant devolvió un punto con identidad, puntuación o procedencia inválida");
+            }
+            if (idsDocumentosPermitidos != null && !idsDocumentosPermitidos.isEmpty()
+                    && !idsDocumentosPermitidos.contains(idDocumento)) {
+                throw new ExcepcionServicioExterno("Qdrant", "Qdrant devolvió un punto fuera del filtro documental");
+            }
             String nombreFuente =
-                    cargaUtil.path("source_name").asText("");
-            if (nombreFuente.isBlank()) {
+                    cargaUtil.path("source_name").textValue();
+            if (nombreFuente == null || nombreFuente.isBlank()) {
                 nombreFuente = idDocumento;
             }
             fragmentos.add(new FragmentoRecuperado(
-                    punto.path("id").asText(""),
+                    id.asText(),
                     idDocumento,
                     nombreFuente,
-                    cargaUtil.path("page").asInt(0),
-                    cargaUtil.path("chunk_index").asInt(0),
+                    pagina.asInt(),
+                    indice.asInt(),
                     enteroONulo(cargaUtil, "char_start"),
                     enteroONulo(cargaUtil, "char_end"),
-                    punto.path("score").asDouble(0.0),
-                    cargaUtil.path("text").asText("")));
+                    puntuacion.asDouble(),
+                    texto.textValue()));
         }
         return List.copyOf(fragmentos);
     }
 
     private Integer enteroONulo(JsonNode nodo, String campo) {
-        JsonNode valor = nodo.get(campo);
-        return valor == null
-                        || valor.isNull()
-                        || !valor.canConvertToInt()
-                ? null
-                : valor.asInt();
+        JsonNode valor = nodo.path(campo);
+        return esEnteroDesde(valor, 0) ? valor.asInt() : null;
+    }
+
+    private static boolean esEnteroDesde(JsonNode nodo, int minimo) {
+        return nodo.isIntegralNumber() && nodo.canConvertToInt() && nodo.asInt() >= minimo;
     }
 }

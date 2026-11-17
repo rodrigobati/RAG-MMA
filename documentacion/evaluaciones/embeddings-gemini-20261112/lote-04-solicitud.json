@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "robusta, basada en equilibrio, frames cortos y un entendimiento claro de los ángulos \ndefensivos. \n5. Fortalezas tácticas \nSu mayor fortaleza táctica es la capacidad de castigar errores mínimos. Topuria no necesita \nque el rival falle de manera evidente; le basta una mala lectura de distancia, un cambio de \npostura o un paso mal ubicado para generar un golpe con alto impacto. Controla el ritmo sin \ncorrer riesgos innecesarios y establece intercambios donde él toma decisiones y el rival \nreacciona. En grappling, su fortaleza reside en la transición inmediata del control parcial a la \namenaza re"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "tener la pelea \nen su rango preferido: corto y medio-corto, donde maximiza potencia y control. Su \ntrayectoria reciente lo consolidó como un competidor que combina madurez técnica, \ncompostura y una comprensión precisa del ritmo competitivo. \n3. Estilo de combate \nEl estilo de Topuria se articula en la gestión del espacio reducido. No necesita intercambios \nlargos ni secuencias complejas para generar peligro. Su striking se basa en golpes tensos y \ndirectos que nacen sin telegráficos, especialmente su mano derecha, que utiliza como \nherramienta de entrada, presión o cierre. No busca volumen al"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "Una de sus habilidades más notables es su capacidad para entrar y salir del rango con \nfluidez sin perder equilibrio. Su manejo del tiempo es preciso: sabe cuándo acelerar para \npresionar y cuándo frenar para provocar errores. En wrestling tiene entradas sólidas, con \nproyecciones típicas del sambo que le permiten llevar la pelea al piso incluso contra rivales \ncon buena defensa. En el suelo combina control con movilidad, manteniendo presión sin \nquedarse estático. En striking destaca su jab rápido, su derecha en contragolpe y el uso de \ncambios de nivel para interrumpir el ritmo del oponente."
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "una reacción. En grappling es uno de los ejemplos \nmás claros de control progresivo en MMA: derriba, controla, golpea y avanza. Su grappling \nes ofensivo, estructurado y basado en rutas establecidas que repite con precisión. Su IQ de \npelea es alto, especialmente en detectar cuándo un rival está intentando levantarse o \ncambiar postura, momentos en los que Khabib ajusta agarres y presiona aún más. \n8. Rivalidades significativas y matchups relevantes \nAnte peleadores móviles como Alexander Volkanovski en un escenario hipotético de peso \nequivalente, la clave sería cortar trayectorias y no perm"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "al a defenderse alto, y desde allí toma \nángulos para derribos con control inmediato. Su IQ de pelea es elevado; identifica patrones \ndel oponente con rapidez y ajusta la pelea de manera incremental. \n8. Rivalidades significativas y matchups relevantes \nFrente a peleadores de alto volumen como Max Holloway, el reto estaría en gestionar el \nritmo y la distancia sin ceder espacio táctico. Contra especialistas en anti-wrestling como \nVolkanovski, su capacidad de cerrar distancia sería decisiva. En escenarios hipotéticos \ncontra grapplers explosivos como Tsarukyan o Makhachev, su defensa inicial s"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": ". Su presión contra la jaula es excepcional: mantiene agarres \nfirmes, controla caderas y piernas, y transiciona sin perder equilibrio. En el suelo utiliza"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "Khabib Nurmagomedov – Perfil técnico y \ncompetitivo \nFecha de nacimiento: 1988-09-20 \n1. Introducción general \nKhabib Nurmagomedov es un peleador cuya identidad competitiva se sostiene en un \ngrappling dominante, una presión constante y un control posicional que limita de manera \nextrema las opciones del rival. Compitió en el peso ligero y se caracterizó por imponer un \nestilo de combate basado en desgaste físico, transiciones encadenadas y control absoluto \nen el suelo. Su eficiencia táctica y su habilidad para neutralizar por completo el juego del \noponente lo posicionan como uno de los refe"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "a grapplers de presión como Merab Dvalishvili o \nArman Tsarukyan en escenarios hipotéticos, su éxito dependería de mantener la pelea en \nespacios donde pueda usar desplazamientos y evitar quedar atrapado contra la jaula. Su \nestilo adaptable le permite competir de manera eficiente contra perfiles variados siempre \nque pueda gestionar el espacio y el ritmo. \n9. Identidad competitiva"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    }
+  ]
+}

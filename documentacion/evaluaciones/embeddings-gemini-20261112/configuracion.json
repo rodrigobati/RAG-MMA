@@ -1,0 +1,18 @@
+{
+  "inicio_utc": "2026-11-13T01:32:03.444039+00:00",
+  "modelo": "gemini-embedding-001",
+  "dimension": 768,
+  "normalizacion": "L2 posterior a la respuesta, según la documentación de Google",
+  "tarea_documentos": "RETRIEVAL_DOCUMENT",
+  "tarea_preguntas": "RETRIEVAL_QUERY",
+  "control_longitud": "countTokens por texto antes de generar embeddings",
+  "k": 6,
+  "umbral": 0.2,
+  "filtro": null,
+  "lote": 8,
+  "python": "3.14.8",
+  "entrada_sha256": "b961ccd93cde6960fc73b294a2db75a071f04262fb066178a15bfbd8c5001523",
+  "script_sha256": "411e6bf4ef6c2d322dd1cf217b3e9f6f4e954b2f97d3e5629f8c638fdf443c19",
+  "alcance": "Embeddings remotos y ranking exacto en memoria. Sin inferencia local, bases ni generación.",
+  "criterio": "Seguir los tres pasajes de Pavlovich del diagnóstico previo y leer los seis resultados. La presencia documental no implica pertinencia. Dos preguntas conocidas no constituyen una evaluación general. El umbral se conserva para comparación; su calibración depende del modelo."
+}

@@ -1,0 +1,18 @@
+{
+  "imagen": "rag-mma-java-api:thinking-low-20261117",
+  "id_imagen": "sha256:1cacd48fe634ceac3e563222a2cf1083666a4498e8ad496dd1d10ed0e722dca1",
+  "entrypoint": [
+    "java",
+    "-Xmx2048m",
+    "-Xms1024m",
+    "-jar",
+    "app.jar"
+  ],
+  "cmd": null,
+  "montajes": [],
+  "jar_sha256_en_contenedor": "7880c62fefbad9a90ce932b792221165228a81aea3661a5797b9cfd32ced775c",
+  "jar_coincide_con_mvn_verify": true,
+  "sin_main_auxiliar": true,
+  "etiqueta_latest_actualizada": true,
+  "latest_id": "sha256:1cacd48fe634ceac3e563222a2cf1083666a4498e8ad496dd1d10ed0e722dca1"
+}

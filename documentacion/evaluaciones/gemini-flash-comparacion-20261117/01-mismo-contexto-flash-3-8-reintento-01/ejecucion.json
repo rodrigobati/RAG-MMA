@@ -1,0 +1,10 @@
+{
+  "fecha" : "2026-11-17T17:15:28.047206351-03:00",
+  "modelo" : "gemini-3.8-flash",
+  "llamadas_generacion" : 1,
+  "completada" : false,
+  "tipo_error" : "ExcepcionServicioExterno",
+  "mensaje" : "No se pudo completar la solicitud a Gemini",
+  "intercambios_http_observados" : 1,
+  "segundos_tramo_medido" : 120.314508973
+}

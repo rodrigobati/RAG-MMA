@@ -1,0 +1,16 @@
+{
+  "solicitudes_57_textos_originales": true,
+  "respuestas_57_vectores_768": true,
+  "normalizacion_l2_verificada": true,
+  "tareas_documento_consulta_correctas": true,
+  "rankings_y_corte_recalculados_sin_api": true,
+  "entrada_e_indice_origen_conservados": true,
+  "codigo_configuracion_aplicacion_conservados": true,
+  "script_coincide_con_corrida": true,
+  "clave_ausente_de_artefactos": true,
+  "inferencia_local_ejecutada": false,
+  "generacion_ejecutada": false,
+  "vectores_guardados_corresponden_a_respuestas_api": true,
+  "pdfs_conservados": true,
+  "enlaces_locales_verificados": true
+}

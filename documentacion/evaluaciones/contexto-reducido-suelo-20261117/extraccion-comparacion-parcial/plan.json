@@ -1,0 +1,34 @@
+{
+  "objetivo": "Separar extracción de evidencia y generación de una comparación parcial en este caso de abstención.",
+  "revision_git": "ae59f5acf02974d673742028ef9a1c729600f6c0",
+  "arbol_con_cambios_previos": true,
+  "modelo": "gemini-3.5-flash-lite",
+  "jar_sha256": "fd4196c0075562b65caf75459c28174c734255960fcc9e7399da2a93481b4056",
+  "control": "../reintento-01/RESULTADOS.md",
+  "origen_contexto": "../contexto-seleccionado.json",
+  "referencias": [
+    "C5",
+    "C12",
+    "C17"
+  ],
+  "recuperacion_de_origen": "Híbrida con k=18; selección manual posterior de C5, C12 y C17. No equivale a recuperar con k=3.",
+  "casos": [
+    "01-extraccion",
+    "02-comparacion-parcial"
+  ],
+  "llamadas_generacion_planeadas": 2,
+  "reintentos_automaticos": false,
+  "salidas_independientes": true,
+  "segunda_prueba_no_recibe_la_respuesta_de_la_primera": true,
+  "pauta_revision_extraccion": [
+    "Identifica datos de suelo/grappling de Topuria respaldados por C5 o C12.",
+    "Identifica ausencia de grappling ofensivo y/o intención de regresar a pie para Pavlovich, respaldadas por C17.",
+    "No agrega técnicas o atributos no presentes en los pasajes citados."
+  ],
+  "pauta_revision_comparacion": [
+    "Expresa al menos una diferencia entre los dos perfiles respaldada por los pasajes, sin exigir exhaustividad.",
+    "Usa referencias disponibles y no agrega técnicas no documentadas.",
+    "Revisar por separado cualquier afirmación sobre información faltante y su formato de citas."
+  ],
+  "limites": "Una muestra por variante, control previo y modelo no determinista: indica comportamientos, no prueba una causa única ni generalización al endpoint o al corpus."
+}

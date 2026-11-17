@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: clasificación de consultas"
+  short_description: "Coordinar las vías semántica, estructurada y combinada"
+  default_prompt: "Usá $rag-mma-clasificacion-consultas para resolver el cambio de clasificación o coordinación solicitado en RAG-MMA."

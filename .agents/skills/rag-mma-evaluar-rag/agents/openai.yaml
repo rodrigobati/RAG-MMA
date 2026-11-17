@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: evaluar RAG"
+  short_description: "Preparar evaluaciones del RAG con evidencia reproducible"
+  default_prompt: "Usá $rag-mma-evaluar-rag para evaluar el comportamiento solicitado de RAG-MMA."

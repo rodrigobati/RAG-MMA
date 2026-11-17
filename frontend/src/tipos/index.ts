@@ -1,3 +1,7 @@
+export type TipoPuntuacion = 'SIMILITUD_COSENO' | 'VECTORIAL' | 'BM25' | 'RRF';
+
+export type ModoRecuperacion = 'VECTORIAL' | 'LEXICA' | 'HIBRIDA';
+
 export interface Cita {
   id: string;
   localizador: string;
@@ -10,11 +14,16 @@ export interface Cita {
   caracter_fin?: number | null;
   texto: string;
   puntuacion: number;
+  tipo_puntuacion?: TipoPuntuacion;
 }
 
 export interface RespuestaConsulta {
   respuesta: string;
   citas: Cita[];
+  recuperacion?: {
+    modo: ModoRecuperacion;
+    degradada: boolean;
+  };
 }
 
 export interface SolicitudConsulta {

@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-11-17T20:31:13.275266+00:00",
+  "modelo": "gemini-3.6-flash",
+  "llamadas_generacion": 1,
+  "http": 503,
+  "generacion_recibida": false,
+  "finishReason": null,
+  "segundos": 0.9311688000452705
+}

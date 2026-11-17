@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA datos: identidad"
+  short_description: "Definir identidad y representación entre almacenes"
+  default_prompt: "Usá $rag-mma-datos-identidad para resolver el cambio de identidad o modelo de datos solicitado en RAG-MMA."

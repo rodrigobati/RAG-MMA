@@ -1,7 +1,12 @@
 package com.rag.aplicacion;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.rag.aplicacion.modelo.AlcanceDocumental;
 import com.rag.aplicacion.modelo.FragmentoRecuperado;
+import com.rag.aplicacion.modelo.ModoRecuperacion;
 import com.rag.aplicacion.modelo.RespuestaGenerada;
+import com.rag.aplicacion.modelo.TipoPuntuacion;
 import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.aplicacion.puerto.GeneradorVectores;
 import com.rag.aplicacion.puerto.ModeloLenguaje;
@@ -48,8 +53,8 @@ class PruebaServicioConsultaDocumental {
     @BeforeEach
     void preparar() {
         servicio = new ServicioConsultaDocumental(
-                generadorVectores,
-                almacenDocumental,
+                new ServicioRecuperacionDocumental(generadorVectores, almacenDocumental,
+                        ModoRecuperacion.VECTORIAL, TipoPuntuacion.SIMILITUD_COSENO, 30, 30, 60),
                 modeloLenguaje,
                 new ValidadorRespuestaDocumental());
     }
@@ -140,7 +145,7 @@ class PruebaServicioConsultaDocumental {
         servicio.consultar(
                 "¿Cuál es la principal fortaleza de Topuria?",
                 3,
-                idsPermitidos);
+                AlcanceDocumental.soloDocumentos(idsPermitidos));
 
         verify(almacenDocumental).buscar(
                 any(float[].class),
@@ -256,6 +261,27 @@ class PruebaServicioConsultaDocumental {
                 List.of("C1", "C2"),
                 respuesta.citas().stream().map(cita -> cita.id()).toList());
         verify(modeloLenguaje, times(1)).generarRespuesta(anyString());
+    }
+
+    @Test
+    void unaCitaLexicaSerializaSuPuntajeYProcedenciaJuntoConElModo() throws Exception {
+        var recuperacion = new ServicioRecuperacionDocumental(generadorVectores, almacenDocumental,
+                ModoRecuperacion.LEXICA, TipoPuntuacion.SIMILITUD_COSENO, 30, 30, 60);
+        var servicioLexico = new ServicioConsultaDocumental(
+                recuperacion, modeloLenguaje, new ValidadorRespuestaDocumental());
+        var pasaje = fragmentosRecuperados().get(0).conPuntuacion(3.8);
+        when(almacenDocumental.buscarLexico("fortaleza", 1, List.of())).thenReturn(List.of(pasaje));
+        when(modeloLenguaje.generarRespuesta(anyString())).thenReturn(new RespuestaGenerada("Pasaje [C1]."));
+
+        JsonNode respuesta = new ObjectMapper().valueToTree(servicioLexico.consultar("fortaleza", 1));
+
+        assertEquals("LEXICA", respuesta.at("/recuperacion/modo").asText());
+        assertTrue(respuesta.at("/recuperacion/degradada").isBoolean());
+        assertFalse(respuesta.at("/recuperacion/degradada").asBoolean());
+        assertEquals("C1", respuesta.at("/citas/0/id").asText());
+        assertEquals("BM25", respuesta.at("/citas/0/tipo_puntuacion").asText());
+        assertEquals(3.8, respuesta.at("/citas/0/puntuacion").asDouble());
+        assertEquals(pasaje.idPunto(), respuesta.at("/citas/0/id_punto").asText());
     }
 
     private void prepararRecuperacion(

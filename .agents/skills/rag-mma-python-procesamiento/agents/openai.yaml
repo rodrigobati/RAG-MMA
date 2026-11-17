@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Python: procesamiento"
+  short_description: "Controlar lotes, límites y recursos de vectorización"
+  default_prompt: "Usá $rag-mma-python-procesamiento para resolver el cambio de procesamiento solicitado en RAG-MMA."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: trazabilidad"
+  short_description: "Conservar procedencia y seguimiento de las operaciones"
+  default_prompt: "Usá $rag-mma-trazabilidad-rag para resolver el cambio de procedencia o seguimiento solicitado en RAG-MMA."

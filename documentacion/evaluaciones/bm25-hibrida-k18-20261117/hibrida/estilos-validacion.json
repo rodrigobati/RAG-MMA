@@ -1,0 +1,43 @@
+{
+  "tipo_comprobacion": "Referencias disponibles y formato; sin evaluación semántica",
+  "abstencion_literal": false,
+  "cantidad_referencias_disponibles": 18,
+  "verificable_segun_codigo": true,
+  "texto_aceptado": "- El estilo de Alexander Volkanovski se basa en tomar decisiones precisas mientras controla el espacio, con desplazamientos calculados, presión selectiva y una defensa versátil. [C1][C6]\n- El estilo de Arman Tsarukyan combina agarres dinámicos, transiciones rápidas y un enfoque físico disciplinado, integrando de manera equilibrada elementos del sambo, el wrestling y el striking en avance. [C2][C15]\n- El estilo de Khabib Nurmagomedov se articula alrededor de derribos insistentes, clinch agresivo y un control aplastante desde arriba, posicionándose como un referente del estilo grappler-posicional. [C4][C5]\n- El estilo de Sergei Pavlovich se sostiene en golpes explosivos, combinaciones cortas, presión inmediata, potencia extrema y una agresividad ofensiva orientada a definir peleas en segundos. [C8][C14][C17]\n- El estilo de Topuria se articula en la gestión del espacio reducido en el rango corto y medio-corto, combinando una base sólida de jiu-jitsu con striking explosivo. [C10][C12]",
+  "referencias_aceptadas": [
+    "C1",
+    "C6",
+    "C2",
+    "C15",
+    "C4",
+    "C5",
+    "C8",
+    "C14",
+    "C17",
+    "C10",
+    "C12"
+  ],
+  "salida_validacion_coincide_con_api": true,
+  "lineas": [
+    {
+      "texto": "El estilo de Alexander Volkanovski se basa en tomar decisiones precisas mientras controla el espacio, con desplazamientos calculados, presión selectiva y una defensa versátil [C1][C6].",
+      "aceptada_por_validacion": true
+    },
+    {
+      "texto": "El estilo de Arman Tsarukyan combina agarres dinámicos, transiciones rápidas y un enfoque físico disciplinado, integrando de manera equilibrada elementos del sambo, el wrestling y el striking en avance [C2][C15].",
+      "aceptada_por_validacion": true
+    },
+    {
+      "texto": "El estilo de Khabib Nurmagomedov se articula alrededor de derribos insistentes, clinch agresivo y un control aplastante desde arriba, posicionándose como un referente del estilo grappler-posicional [C4][C5].",
+      "aceptada_por_validacion": true
+    },
+    {
+      "texto": "El estilo de Sergei Pavlovich se sostiene en golpes explosivos, combinaciones cortas, presión inmediata, potencia extrema y una agresividad ofensiva orientada a definir peleas en segundos [C8][C14][C17].",
+      "aceptada_por_validacion": true
+    },
+    {
+      "texto": "El estilo de Topuria se articula en la gestión del espacio reducido en el rango corto y medio-corto, combinando una base sólida de jiu-jitsu con striking explosivo [C10][C12].",
+      "aceptada_por_validacion": true
+    }
+  ]
+}

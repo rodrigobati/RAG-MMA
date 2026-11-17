@@ -1,0 +1,3 @@
+{"tipo": "SEMANTICA",
+ "razonamiento": "La pregunta pide comparar de forma cualitativa el juego de suelo de dos luchadores específicos, sin aplicar filtros numéricos, geográficos o de otro tipo a un conjunto de datos.",
+ "confianza": 0.98}

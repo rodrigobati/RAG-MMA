@@ -1,8 +1,11 @@
 package com.rag.configuracion;
 
+import com.rag.aplicacion.modelo.ModoRecuperacion;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -19,11 +22,21 @@ import java.util.List;
 @ConfigurationProperties(prefix = "rag")
 public record PropiedadesRag(
         @Valid @DefaultValue Qdrant qdrant,
+        @Valid @DefaultValue Recuperacion recuperacion,
         @Valid @DefaultValue Vectores vectores,
         @Valid @DefaultValue Ollama ollama,
+        @NotNull @DefaultValue("OLLAMA") ProveedorLlm proveedorLlm,
+        @DefaultValue("") String modeloOpenai,
+        @DefaultValue("") String modeloGemini,
         @Valid @DefaultValue Http http,
         @Valid @DefaultValue Web web,
         @Valid @DefaultValue Ingesta ingesta) {
+
+    public enum ProveedorLlm {
+        OLLAMA,
+        OPENAI,
+        GEMINI
+    }
 
     public record Qdrant(
             @NotBlank
@@ -48,6 +61,18 @@ public record PropiedadesRag(
             @NotBlank
             @DefaultValue("http://localhost:9000/generar-vectores")
             String url) {
+    }
+
+    public record Recuperacion(
+            @NotNull @DefaultValue("VECTORIAL") ModoRecuperacion modo,
+            @Min(15) @Max(200) @DefaultValue("30") int limiteVectorial,
+            @Min(15) @Max(200) @DefaultValue("30") int limiteLexico,
+            @Positive @DefaultValue("60") int constanteRrf,
+            @DecimalMin("0.0") @DecimalMax("3.4028234663852886E38")
+            @DefaultValue("1.2") double saturacionBm25,
+            @DecimalMin("0.0") @DecimalMax("1.0")
+            @DefaultValue("0.75") double normalizacionBm25,
+            @Min(1) @Max(120) @DefaultValue("10") int tiempoQdrantSegundos) {
     }
 
     public record Ollama(

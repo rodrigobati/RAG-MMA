@@ -1,0 +1,33 @@
+{
+  "http": 200,
+  "segundos": 4.498452799976803,
+  "modelo": "gemini-3.5-flash-lite",
+  "thinking_level": "low",
+  "modo": "HIBRIDA",
+  "k": 18,
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "04-instruccion.txt",
+      "respuesta": "04-respuesta.txt"
+    },
+    {
+      "tipo": "generacion",
+      "instruccion": "05-instruccion.txt",
+      "respuesta": "05-respuesta.txt"
+    }
+  ],
+  "cantidad_llamadas_modelo": 2,
+  "pasajes_contexto": 18,
+  "perfiles_contexto": {
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 8,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 3,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 2,
+    "topuria-prueba": 3
+  },
+  "citas_api": 18,
+  "devolucion_alternativa_pasajes": true,
+  "corpus_sin_cambios": true,
+  "corpus_sha256": "e35a80a33cd350d65fccf1713407ea7eb4ebfbdb574db412be1521ccaea32316"
+}

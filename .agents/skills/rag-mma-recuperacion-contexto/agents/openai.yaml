@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: recuperación y contexto"
+  short_description: "Modificar recuperación, filtros y contexto documental"
+  default_prompt: "Usá $rag-mma-recuperacion-contexto para resolver el cambio de recuperación o contexto solicitado en RAG-MMA."

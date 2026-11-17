@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA datos: consultas"
+  short_description: "Verificar consultas PostgreSQL y filtros Qdrant"
+  default_prompt: "Usá $rag-mma-datos-consultas para resolver el cambio de consultas o filtros solicitado en RAG-MMA."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA: desarrollar"
+  short_description: "Implementar cambios acotados y verificables en RAG-MMA"
+  default_prompt: "Usá $rag-mma-desarrollar-cambio para implementar el cambio solicitado en RAG-MMA."

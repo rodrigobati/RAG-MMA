@@ -1,5 +1,8 @@
 package com.rag.aplicacion;
 
+import com.rag.aplicacion.modelo.AlcanceDocumental;
+import com.rag.aplicacion.modelo.ModoRecuperacion;
+import com.rag.dto.RecuperacionConsulta;
 import com.rag.dto.RespuestaConsulta;
 import com.rag.dto.Cita;
 import com.rag.aplicacion.modelo.ClasificacionConsulta;
@@ -67,12 +70,14 @@ class PruebaOrquestadorConsultas {
     @Test
     void consultaEstructuradaSemanticaFiltraBusquedaPorIds() throws Exception {
         List<String> idDocumentos = List.of("ilia", "merab");
+        AlcanceDocumental alcance = AlcanceDocumental.soloDocumentos(idDocumentos);
         Cita cita = cita("C1", "ilia");
+        var recuperacion = new RecuperacionConsulta(ModoRecuperacion.HIBRIDA, false);
         when(clasificador.clasificar("compara georgianos")).thenReturn(clasificacion(TipoConsulta.ESTRUCTURADA_SEMANTICA));
         when(servicioEstructurado.ejecutarConsultaEstructuradaConCoincidencias("compara georgianos"))
                 .thenReturn(new ResultadoConsultaEstructurada("Datos de dos luchadores", idDocumentos, true));
-        when(servicioSemantico.consultar("compara georgianos", 4, idDocumentos))
-                .thenReturn(new RespuestaConsulta("Analisis contextual [C1]", List.of(cita)));
+        when(servicioSemantico.consultar("compara georgianos", 4, alcance))
+                .thenReturn(new RespuestaConsulta("Analisis contextual [C1]", List.of(cita), recuperacion));
 
         RespuestaConsulta respuesta = servicio.procesarConsulta("compara georgianos", 4);
 
@@ -80,7 +85,8 @@ class PruebaOrquestadorConsultas {
         assertTrue(respuesta.respuesta().contains("Datos de dos luchadores"));
         assertTrue(respuesta.respuesta().contains("Analisis contextual [C1]"));
         assertEquals(List.of(cita), respuesta.citas());
-        verify(servicioSemantico).consultar("compara georgianos", 4, idDocumentos);
+        assertEquals(recuperacion, respuesta.recuperacion());
+        verify(servicioSemantico).consultar("compara georgianos", 4, alcance);
     }
 
     @Test
@@ -96,7 +102,7 @@ class PruebaOrquestadorConsultas {
         verify(servicioSemantico, never()).consultar(
                 org.mockito.ArgumentMatchers.anyString(),
                 org.mockito.ArgumentMatchers.anyInt(),
-                org.mockito.ArgumentMatchers.anyList());
+                org.mockito.ArgumentMatchers.any(AlcanceDocumental.class));
     }
 
     @Test

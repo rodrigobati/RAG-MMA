@@ -19,11 +19,11 @@ Una ingesta completa representa cada documento de dos maneras complementarias:
 - Generación de vectores normalizados mediante un servicio Python con `sentence-transformers`.
 - Persistencia y recuperación de fragmentos documentales en Qdrant.
 - Conservación de la procedencia de cada fragmento: documento, archivo, página, índice y posiciones de caracteres.
-- Extracción de metadatos estructurados mediante Ollama.
+- Extracción de metadatos estructurados mediante Ollama, OpenAI o Gemini.
 - Normalización y validación de perfiles antes de guardarlos en PostgreSQL.
 - Actualización de documentos existentes mediante `idDocumento`.
 - Clasificación de preguntas para seleccionar una estrategia de consulta.
-- Consultas documentales basadas en recuperación vectorial.
+- Consultas documentales con modo vectorial, léxico BM25 o híbrido.
 - Consultas estructuradas sobre los perfiles almacenados.
 - Consultas estructuradas con análisis documental limitado a los luchadores coincidentes.
 - Respuestas documentales con referencias como `[C1]`, `[C2]` y sus pasajes de origen.
@@ -32,7 +32,7 @@ Una ingesta completa representa cada documento de dos maneras complementarias:
 
 ### Funcionalidades no implementadas
 
-- La búsqueda BM25 no forma parte del flujo de recuperación.
+- La evaluación de calidad sobre el corpus de MMA sigue pendiente. La recuperación vectorial es el modo predeterminado.
 - No existe una segunda etapa de reordenamiento de resultados mediante otro modelo.
 - No se calcula automáticamente si una cita demuestra semánticamente cada afirmación de la respuesta.
 - No se implementa el protocolo MCP. Las rutas que contienen `/mcp/` son endpoints REST convencionales.
@@ -64,6 +64,8 @@ docker compose up -d --build
 ```
 
 El primer arranque puede demorar. `ollama-init` descarga `llama3.1:8b-instruct-q4_K_M` antes de habilitar la API Java. Durante la construcción del servicio de vectores también se descarga el modelo configurado de `sentence-transformers`.
+
+Los archivos `docker-compose.openai.yml` y `docker-compose.gemini.yml` seleccionan su proveedor en Java y excluyen Ollama y la descarga de su modelo del arranque. Los tres modos comparten los servicios de vectores y persistencia. Las guías de inicio rápido explican cómo cargar la clave localmente y cambiar de modo. [OpenAI](../README.md#usar-openai) · [Gemini](../README.md#usar-gemini)
 
 Comprobar el estado de los contenedores:
 
@@ -164,13 +166,15 @@ Una respuesta documental contiene el texto generado y las citas efectivamente ac
       "caracter_inicio": 0,
       "caracter_fin": 600,
       "puntuacion": 0.59,
+      "tipo_puntuacion": "SIMILITUD_COSENO",
       "texto": "Pasaje recuperado del documento"
     }
-  ]
+  ],
+  "recuperacion": {"modo": "VECTORIAL", "degradada": false}
 }
 ```
 
-La puntuación expresa la similitud informada por Qdrant. No constituye por sí sola una comprobación de la afirmación. La página, el índice y las posiciones permiten rastrear de dónde proviene el pasaje.
+La puntuación expresa el orden de recuperación. Puede ser similitud coseno, otro puntaje vectorial, BM25 o RRF según el campo `tipo_puntuacion`. La página, el índice y las posiciones permiten rastrear el pasaje. Las respuestas puramente estructuradas omiten `recuperacion`.
 
 ## Arquitectura general
 
@@ -188,7 +192,7 @@ React + Nginx
     | /api
     v
 API Java / Spring Boot
-    |-- HTTP JSON --> Ollama
+    |-- HTTP JSON --> Ollama local, OpenAI o Gemini
     |-- HTTP JSON --> Servicio Python de vectores
     |-- HTTP JSON --> Qdrant
     `-- JPA/JDBC ---> PostgreSQL
@@ -202,6 +206,8 @@ API Java / Spring Boot
 | API Java con Spring Boot | Coordina ingesta, consultas, dominio, persistencia y dependencias externas | HTTP y JDBC | 8080 |
 | Servicio Python con FastAPI | Convierte textos en vectores normalizados | HTTP JSON | 9000 |
 | Ollama | Clasifica preguntas, extrae metadatos y genera respuestas documentales | HTTP JSON | 11434 |
+| OpenAI | Proveedor alternativo para las mismas tres operaciones del LLM | Responses API | HTTPS externo |
+| Gemini | Proveedor alternativo para las mismas tres operaciones del LLM | Interactions API | HTTPS externo |
 | Qdrant | Guarda y recupera fragmentos vectorizados con su procedencia | HTTP JSON | 6333 y 6334 |
 | PostgreSQL | Guarda y consulta perfiles estructurados | JPA sobre JDBC | 5432 |
 
@@ -261,7 +267,7 @@ La ingesta no es atómica entre las dos bases. La eliminación en Qdrant ocurre 
 `POST /consultar` recibe un `SolicitudConsulta` con `pregunta` y un `k` opcional.
 
 - `pregunta` no puede estar vacía ni superar 1000 caracteres.
-- `k` debe encontrarse entre 1 y 15.
+- `k` debe encontrarse entre 1 y 18.
 - Si se omite, `ControladorRag` utiliza 6.
 
 `OrquestadorConsultas.procesarConsulta` solicita primero una clasificación a `ServicioClasificacionConsultas`. El clasificador pide a `ModeloLenguaje` uno de los valores internos `SEMANTICA`, `ESTRUCTURADA` o `ESTRUCTURADA_SEMANTICA`, interpreta el JSON y aplica reglas deterministas cuando detecta filtros o intenciones claras. Si la clasificación falla, continúa con una consulta semántica.
@@ -270,8 +276,8 @@ La ingesta no es atómica entre las dos bases. La eliminación en Qdrant ocurre 
 
 Se utiliza cuando la respuesta necesita información contenida en el texto libre, como fortalezas, debilidades, estrategia o descripción técnica.
 
-1. `ServicioConsultaDocumental` solicita a `GeneradorVectores` el vector de la pregunta.
-2. `AlmacenDocumental.buscar` recupera en Qdrant hasta `k` fragmentos cuya puntuación alcance el umbral configurado.
+1. `ServicioConsultaDocumental` delega la selección en `ServicioRecuperacionDocumental`.
+2. La recuperación vectorial genera el vector de la pregunta y aplica su umbral en Qdrant. El modo léxico consulta el índice BM25 del campo `text`. El modo híbrido recupera candidatos de ambas ramas y los combina en Java con RRF. En todos los modos se seleccionan hasta `k` pasajes útiles.
 3. Cada fragmento útil recibe un identificador consecutivo como `[C1]`.
 4. El contexto incluye el identificador, nombre de archivo, `idDocumento`, página, índice y texto.
 5. `ServicioConsultaDocumental` construye una instrucción que limita la respuesta al contexto, pide una afirmación factual por línea y exige referencias al final de cada línea.
@@ -279,6 +285,8 @@ Se utiliza cuando la respuesta necesita información contenida en el texto libre
 7. `ValidadorRespuestaDocumental` procesa la respuesta localmente, línea por línea.
 
 El validador acepta una línea solamente si contiene al menos una referencia y todos sus identificadores existen entre las citas disponibles. Elimina marcas de listas o encabezados, normaliza el texto y devuelve únicamente las citas utilizadas por las líneas aceptadas.
+
+Las dos ramas de la recuperación híbrida reciben el mismo filtro antes de limitar candidatos. RRF suma las contribuciones según las posiciones desde uno y resuelve empates por ID de punto. El resultado interno conserva los dos rankings originales. Una rama vacía permite usar la evidencia de la otra. Si falla una llamada requerida, la API devuelve el error del proveedor.
 
 La validación no compara el significado de la afirmación con el contenido citado. Una referencia válida demuestra procedencia, no garantiza por sí sola respaldo semántico.
 
@@ -375,7 +383,7 @@ Contiene datos internos utilizados por los casos de uso:
 | `FragmentoDocumental` | Texto con identidad y ubicación antes de persistirlo |
 | `FragmentoVectorizado` | Fragmento asociado a su vector |
 | `FragmentoRecuperado` | Resultado de recuperación independiente del JSON de Qdrant |
-| `RespuestaGenerada` | Contenido generado sin exponer el DTO de Ollama |
+| `RespuestaGenerada` | Contenido generado en el formato interno de aplicación |
 | `ResultadoConsultaEstructurada` | Respuesta, documentos coincidentes y estado de interpretación |
 | `ResultadoValidacionDocumental` | Respuesta aceptada, citas utilizadas y estado de verificación |
 
@@ -427,6 +435,9 @@ Implementa la comunicación con sistemas externos:
 | `ClienteQdrant` | Implementar `AlmacenDocumental` y traducir fragmentos al protocolo de Qdrant |
 | `ClienteVectoresSemanticos` | Implementar `GeneradorVectores` y adaptar el servicio Python |
 | `ClienteOllama` | Implementar `ModeloLenguaje` y adaptar `/api/generate` |
+| `ClienteOpenAI` | Implementar `ModeloLenguaje` y adaptar `/v1/responses` |
+| `ClienteGemini` | Implementar `ModeloLenguaje` y adaptar `/v1beta/interactions` |
+| `ClienteHttpAutenticado` | Ejecutar las solicitudes de OpenAI y Gemini y traducir fallos sin volcar credenciales ni cuerpos |
 | `SolicitudOllama`, `RespuestaOllama` | Representar el protocolo de Ollama |
 | `SolicitudVectores`, `RespuestaVectores` | Representar el protocolo del servicio Python |
 
@@ -439,7 +450,7 @@ Es el punto de composición de la aplicación:
 - `ConfiguracionPropiedades` habilita `PropiedadesRag`.
 - `PropiedadesRag` agrupa y valida la configuración externa.
 - `ConfiguracionHttp` crea `OkHttpClient` y `ClienteHttp`.
-- `ConfiguracionAdaptadores` conecta los puertos con Qdrant, el servicio vectorial y Ollama.
+- `ConfiguracionAdaptadores` conecta los puertos con Qdrant, el servicio vectorial y un proveedor de lenguaje seleccionado al arrancar.
 - `ConfiguracionIngesta` crea `ParametrosIngesta`.
 - `ConfiguracionDominio` publica `CriterioPerfilLuchador`.
 - `ConfiguracionWeb` configura CORS.
@@ -506,13 +517,15 @@ Esta política prioriza estabilidad frente a sustitución automática. Si se nec
 
 | Puerto | Necesidad de la aplicación | Adaptador actual |
 | --- | --- | --- |
-| `ModeloLenguaje` | Generar contenido a partir de una instrucción | `ClienteOllama` |
+| `ModeloLenguaje` | Generar contenido a partir de una instrucción | `ClienteOllama`, `ClienteOpenAI` o `ClienteGemini` |
 | `GeneradorVectores` | Convertir uno o varios textos en vectores | `ClienteVectoresSemanticos` |
 | `AlmacenDocumental` | Administrar y buscar fragmentos documentales | `ClienteQdrant` |
 
 La aplicación define los puertos con modelos propios. Los adaptadores traducen esos modelos al protocolo de cada proveedor.
 
-Para reemplazar Ollama se implementa otro `ModeloLenguaje` y se cambia el ensamblado en `ConfiguracionAdaptadores`. Para reemplazar Qdrant se implementa otro `AlmacenDocumental`. Para cambiar el proveedor vectorial se implementa otro `GeneradorVectores`.
+`RAG_PROVEEDOR_LLM` elige el adaptador para clasificación, generación documental y extracción de metadatos. OpenAI y Gemini usan el transporte OkHttp configurado por Java y envían solicitudes independientes con `store: false`. `ClienteGemini` fija la revisión `2026-05-20` de Interactions y agrega `generation_config.thinking_level=low` en las tres operaciones. Cada adaptador convierte el texto final en `RespuestaGenerada` y traduce los fallos del proveedor a `ExcepcionServicioExterno`.
+
+Para reemplazar Qdrant se implementa otro `AlmacenDocumental`. Para cambiar el proveedor vectorial se implementa otro `GeneradorVectores`.
 
 Este diseño evita que `ServicioIngesta`, `ServicioClasificacionConsultas` y `ServicioConsultaDocumental` dependan de solicitudes o respuestas específicas de un proveedor.
 
@@ -569,13 +582,24 @@ La API obtiene sus valores predeterminados de `backend/Java/src/main/resources/a
 | `SPRING_JPA_HIBERNATE_DDL_AUTO` | `update` | Administración del esquema por Hibernate |
 | `QDRANT_HOST` | `http://localhost:6333` | URL de Qdrant |
 | `QDRANT_COLECCION` | `docs_chunks` | Colección documental |
+| `QDRANT_VERSION` | `v1.20.0` | Etiqueta de imagen para Compose |
+| `RAG_MODO_RECUPERACION` | `VECTORIAL` | `VECTORIAL`, `LEXICA` o `HIBRIDA` |
+| `RAG_LIMITE_VECTORIAL`, `RAG_LIMITE_LEXICO` | `30`, `30` | Candidatos por rama híbrida |
+| `RAG_CONSTANTE_RRF` | `60` | Constante de la fusión |
+| `RAG_BM25_SATURACION`, `RAG_BM25_NORMALIZACION` | `1.2`, `0.75` | Parámetros `k` y `b` de BM25 |
+| `RAG_TIEMPO_QDRANT_SEGUNDOS` | `10` | Límite de consulta del servidor Qdrant |
 | `QDRANT_DIMENSIONES` | `384` | Dimensión esperada de cada vector |
 | `QDRANT_DISTANCIA` | `Cosine` | Función de distancia |
 | `QDRANT_UMBRAL_PUNTUACION` | `0.2` | Puntuación mínima de recuperación |
 | `MODEL_NAME` | `sentence-transformers/all-MiniLM-L6-v2` | Modelo del servicio vectorial |
 | `URL_VECTORES` | `http://localhost:9000/generar-vectores` | Endpoint de vectores |
+| `RAG_PROVEEDOR_LLM` | `ollama` | Selecciona `ollama`, `openai` o `gemini` |
 | `OLLAMA_URL` | `http://localhost:11434/api/generate` | Endpoint de Ollama |
-| `OLLAMA_MODEL` | `llama3.1:8b-instruct-q4_K_M` | Modelo de lenguaje |
+| `OLLAMA_MODEL` | `llama3.1:8b-instruct-q4_K_M` | Modelo de lenguaje local |
+| `OPENAI_MODEL` | — | ID de modelo obligatorio en modo OpenAI |
+| `OPENAI_API_KEY` | — | Credencial del backend obligatoria en modo OpenAI |
+| `GEMINI_MODEL` | — | ID de modelo obligatorio en modo Gemini |
+| `GEMINI_API_KEY` | — | Credencial del backend obligatoria en modo Gemini |
 | `HTTP_TIEMPO_CONEXION` | `30s` | Tiempo máximo para conectar con dependencias HTTP |
 | `HTTP_TIEMPO_LECTURA` | `120s` | Tiempo máximo para leer una respuesta externa |
 | `HTTP_TIEMPO_ESCRITURA` | `30s` | Tiempo máximo para enviar una petición externa |
@@ -591,6 +615,8 @@ Dentro de Docker, `docker-compose.yml` sustituye `localhost` por los nombres de 
 `MODEL_NAME` debe utilizarse tanto durante la construcción de la imagen como durante la ejecución del servicio Python. `QDRANT_DIMENSIONES` debe coincidir con la dimensión real producida por ese modelo.
 
 Al inicializar una colección existente, `ClienteQdrant` comprueba dimensión y función de distancia. Si no coinciden, falla sin borrar los datos.
+
+En los modos léxico e híbrido, la inicialización prepara un índice de texto sobre el payload existente con análisis en español. La aplicación verifica el esquema del índice y comprueba si faltan campos de texto antes de habilitar la búsqueda BM25. El detalle de actualización y evaluación está en la [especificación de recuperación híbrida](especificaciones/HU-IMP-13-BM25-RECUPERACION-HIBRIDA.md).
 
 Para adoptar otra dimensión se debe elegir una de estas alternativas:
 
@@ -637,7 +663,7 @@ Las pruebas de aplicación reemplazan mediante Mockito dependencias externas com
 
 Las validaciones deterministas se prueban localmente. Por ejemplo, `PruebaValidadorRespuestaDocumental` utiliza una instancia real del validador, y `PruebaServicioConsultaDocumental` conserva el validador real mientras sustituye los tres puertos externos.
 
-Las pruebas de infraestructura comprueban la traducción de solicitudes y respuestas de `ClienteHttp`, `ClienteQdrant`, `ClienteVectoresSemanticos` y `ClienteOllama`. También existen pruebas para el controlador, configuración, dominio, normalización, fábricas y modelos internos.
+Las pruebas de infraestructura comprueban la traducción de solicitudes y respuestas de `ClienteHttp`, `ClienteQdrant`, `ClienteVectoresSemanticos`, `ClienteOllama`, `ClienteOpenAI` y `ClienteGemini`. También existen pruebas para el controlador, configuración, dominio, normalización, fábricas y modelos internos.
 
 El Dockerfile de Java construye el artefacto con `-DskipTests`; la validación completa debe ejecutarse explícitamente con `mvn verify`.
 
@@ -652,7 +678,7 @@ El Dockerfile de Java construye el artefacto con `-DskipTests`; la validación c
 | Cambiar las reglas del récord | `RecordCombates` | `Luchador`, normalizador y extracción |
 | Cambiar tamaño, lote o solapamiento | `ServicioIngesta` y `ParametrosIngesta` | `PropiedadesRag`, `application.yml`, pruebas |
 | Cambiar el modelo vectorial | `MODEL_NAME` y `QDRANT_DIMENSIONES` | Dockerfile Python, Docker Compose, Qdrant y migración de datos |
-| Reemplazar Ollama | Nueva implementación de `ModeloLenguaje` | DTO del proveedor y `ConfiguracionAdaptadores` |
+| Elegir un proveedor de lenguaje | `RAG_PROVEEDOR_LLM` | `ConfiguracionAdaptadores` y configuración de Compose |
 | Reemplazar Qdrant | Nueva implementación de `AlmacenDocumental` | `ConfiguracionAdaptadores` y estrategia de migración |
 | Reemplazar el generador vectorial | Nueva implementación de `GeneradorVectores` | DTO de infraestructura y `ConfiguracionAdaptadores` |
 | Cambiar la generación de respuestas | `ServicioConsultaDocumental` | `ModeloLenguaje`, `RespuestaGenerada`, pruebas |

@@ -1,0 +1,37 @@
+{
+  "respuesta": "- Topuria cuenta con una transición de pie a suelo fluida y agresiva, conectando golpes duros y tomando ángulos desde esa posición. [C5]\n- Pavlovich no utiliza el grappling de manera ofensiva y su intención técnica es siempre regresar a pie para mantener la pelea donde su striking domina. [C17]",
+  "citas": [
+    {
+      "id": "C5",
+      "localizador": "topuria-prueba:p2:f3",
+      "pagina": 2,
+      "puntuacion": 0.029910714285714284,
+      "texto": "rol ni precisión \ndesde temprano, puede verse obligado a perseguir intercambios donde sus ventajas \ndisminuyen. \n7. Análisis técnico general \nEn striking, Topuria se mueve en líneas cortas, combinando desplazamientos eficientes con \ngolpes tensos que salen de la guardia sin preparación visible. Su mano derecha es su \nherramienta principal, pero su gancho izquierdo y sus uppercuts cortos cumplen la función \nde castigar entradas desordenadas. En grappling, su transición de pie a suelo es fluida y \nagresiva: conecta golpes duros que obligan al rival a defenderse alto, y desde allí toma \nángulos p",
+      "id_punto": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+      "id_documento": "topuria-prueba",
+      "nombre_fuente": "topuria.pdf",
+      "indice_fragmento": 3,
+      "caracter_inicio": 1100,
+      "caracter_fin": 1700,
+      "tipo_puntuacion": "RRF"
+    },
+    {
+      "id": "C17",
+      "localizador": "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f4",
+      "pagina": 2,
+      "puntuacion": 0.02532051282051282,
+      "texto": "nsa suele \nbasarse en distancia, guardia alta y retrocesos cortos, intentando mantener los intercambios \nen el rango donde su potencia puede surgir. Aunque no utiliza grappling de forma ofensiva, \nsu intención técnica es siempre regresar a pie y mantener la pelea en el espacio donde su \nstriking domina. \n8. Rivalidades significativas y matchups relevantes \nContra grapplers dominantes como Khabib Nurmagomedov en escenarios hipotéticos de \npeso equivalente o ajustado, su vulnerabilidad principal estaría en la defensa del clinch y del \nderribo. Frente a strikers técnicos como Alex Pereira, la pel",
+      "id_punto": "29c514c2-40ce-314f-9ef5-2c3736c22b28",
+      "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+      "nombre_fuente": "Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "indice_fragmento": 4,
+      "caracter_inicio": 1650,
+      "caracter_fin": 2250,
+      "tipo_puntuacion": "RRF"
+    }
+  ],
+  "recuperacion": {
+    "modo": "HIBRIDA",
+    "degradada": false
+  }
+}

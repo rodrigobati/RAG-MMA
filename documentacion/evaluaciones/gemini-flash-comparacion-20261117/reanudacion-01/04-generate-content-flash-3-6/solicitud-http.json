@@ -1,0 +1,8 @@
+{
+  "metodo": "POST",
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+  "cabeceras": {
+    "x-goog-api-key": "[OCULTA]",
+    "Content-Type": "application/json; charset=utf-8"
+  }
+}

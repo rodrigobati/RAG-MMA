@@ -1,0 +1,20 @@
+{
+  "aplicado": true,
+  "revision_git_base": "ae59f5acf02974d673742028ef9a1c729600f6c0",
+  "archivos_cambiados_de_la_muestra": [
+    "backend/Java/src/main/java/com/rag/infraestructura/gemini/ClienteGemini.java",
+    "backend/Java/target/java-api-0.0.1-SNAPSHOT.jar",
+    "backend/Java/src/test/java/com/rag/infraestructura/gemini/PruebaClienteGemini.java",
+    "README.md",
+    "documentacion/ARQUITECTURA_Y_FUNCIONAMIENTO.md"
+  ],
+  "archivos_ajenos_conservados": 89,
+  "jar_anterior_conservado": true,
+  "modelo_persistido": "gemini-3.5-flash-lite",
+  "opcion_incorporada": "generation_config.thinking_level=low",
+  "citas_coinciden_con_corpus_en_ambos_casos": true,
+  "corpus_sin_cambios": true,
+  "validacion_imagen_sin_auxiliares": true,
+  "etiqueta_latest_actualizada": true,
+  "prueba_ingesta_ejecutada": false
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "4B123D89DDD0565DB25D5BAE5E185A08B26B3599E380E48E2192DB7A9A4603E9",
+    "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\backend\\Java\\src\\main\\java\\com\\rag\\aplicacion\\ServicioRecuperacionDocumental.java"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "12C1391D85F8030AD2651C3EF2943A5C0F10F75AC6A43D96FEBF3FED95FBDD08",
+    "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\backend\\Java\\src\\main\\java\\com\\rag\\infraestructura\\ClienteQdrant.java"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "42EF6A28569787693D238079A6DF36C6E8D46C42086EAFD6E622373D131ED97F",
+    "Path": "C:\\Users\\pelud\\Documents\\UNRN\\Trabajo Final de Carrera\\RAG-MMA\\backend\\rag\\servicios\\servicio-vectores\\servicio.py"
+  }
+]

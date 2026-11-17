@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA Python: modelo"
+  short_description: "Configurar el modelo y su ciclo de vida reproducible"
+  default_prompt: "Usá $rag-mma-python-modelo para resolver el cambio de modelo o carga solicitado en RAG-MMA."

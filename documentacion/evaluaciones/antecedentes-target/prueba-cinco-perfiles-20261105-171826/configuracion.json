@@ -1,0 +1,37 @@
+{
+  "fecha": "2026-11-05T17:18:26.7242629-03:00",
+  "imagen": "sha256:d7fb818f8c3b21d5580675eb767c583e866afb79be1981d9131ad00479de4be4",
+  "fragmentos": 55,
+  "perfiles": [
+    {
+      "nombre": "Ilia Topuria",
+      "idDocumento": "topuria-prueba"
+    },
+    {
+      "nombre": "Sergei Pavlovich",
+      "idDocumento": "sergei-pavlovich-perfil-tecnico-y-competitivo"
+    },
+    {
+      "nombre": "Arman Tsarukyan",
+      "idDocumento": "arman-tsarukyan-perfil-tecnico-y-competitivo"
+    },
+    {
+      "nombre": "Khabib Nurmagomedov",
+      "idDocumento": "khabib-nurmagomedov-perfil-tecnico-y-competitivo"
+    },
+    {
+      "nombre": "Alexander Volkanovski",
+      "idDocumento": "alexander-volkanovski-perfil-tecnico-y-competitivo"
+    }
+  ],
+  "parametros": [
+    "RAG_BM25_SATURACION=1.2",
+    "RAG_BM25_NORMALIZACION=0.75",
+    "RAG_LIMITE_VECTORIAL=30",
+    "QDRANT_COLECCION=docs_chunks",
+    "RAG_CONSTANTE_RRF=60",
+    "RAG_LIMITE_LEXICO=30",
+    "QDRANT_UMBRAL_PUNTUACION=0.2",
+    "OLLAMA_MODEL=llama3.1:8b-instruct-q4_K_M"
+  ]
+}

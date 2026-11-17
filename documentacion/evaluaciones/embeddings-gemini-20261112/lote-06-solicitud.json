@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": ", generando situaciones donde sus manos pesadas se vuelven \nespecialmente peligrosas. \n2. Trayectoria y evolución \nPavlovich desarrolló un estilo orientado desde temprano al boxeo y al striking directo, \nintegrando velocidad, explosividad y un enfoque ofensivo basado en aprovechar su alcance. \nA lo largo de su carrera profesional, fue refinando su postura, ajustando trayectorias de \ngolpes y mejorando su capacidad de presionar sin desordenarse. Aunque su evolución \nnunca se centró en convertirse en un peleador completo en todas las áreas, sí consolidó un \nestilo altamente efectivo dentro de lo"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "Sergei Pavlovich – Perfil técnico y \ncompetitivo \nFecha de nacimiento: 1992-05-12 \n1. Introducción general \nSergei Pavlovich es un peleador cuya identidad competitiva se sostiene en un striking \nexplosivo, potencia extrema y una agresividad ofensiva que puede definir peleas en \nsegundos. Compite en el peso pesado, donde su alcance, velocidad para su tamaño y \ncapacidad de conectar golpes contundentes hacen que cada intercambio sea \npotencialmente decisivo. Su estilo se basa en presionar temprano, tomar el centro y obligar \nal rival a retroceder, generando situaciones donde sus manos pesadas se"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "9. Identidad competitiva \nArman Tsarukyan representa al peleador híbrido que combina movilidad, técnica y presión \nmedida. No se define por una sola disciplina, sino por la integración fluida de varias. Su \nidentidad se sostiene en la consistencia, el ritmo controlado y la capacidad de ajustar su \nplan de pelea según las necesidades del enfrentamiento. Dentro del corpus, funciona como \nreferencia para analizar el estilo mixto moderno: un competidor capaz de generar amenaza \nen múltiples fases del combate sin depender únicamente del grappling o del striking."
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "retroceder en secuencias largas, su ofensiva tiende a volverse más \nconservadora, lo que le quita parte de su capacidad para dictar el ritmo. \n7. Análisis técnico general \nEn striking, Volkanovski construye su juego mediante precisión y movimiento. Usa fintas \nconstantes para generar reacciones y abrir caminos. Sus golpes rectos son fundamentales, \nacompañados de desplazamientos laterales que le permiten reposicionarse sin quedar \natrapado. En grappling, combina defensa sólida con la capacidad de romper el ritmo del \noponente cuando es necesario, utilizando clinch, presiones cortas y control p"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "timing del rival. Utiliza bien las transiciones entre \nguardias y tiene una lectura clara de las respuestas del oponente. En grappling es eficiente: \nno depende de derribos frecuentes, pero cuando los usa, lo hace para obtener control \nposicional o para romper el ritmo del rival. \n4. Habilidades específicas \nUna de sus habilidades más notorias es la lectura del rival. Volkanovski detecta patrones \nrápidamente y ajusta su estrategia en función de lo que observa. Su manejo de la distancia \nes excepcional: sabe cuándo entrar, cuándo cortar ángulos y cuándo apoyar la ofensiva en \ngolpes cortos o e"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "ente a strikers técnicos como Alex Pereira, la pelea giraría alrededor del control \ndel centro y de quién logra imponer precisión antes de absorber daño. Contra peleadores \nexplosivos como Khamzat Chimaev en un peso acordado, la clave sería evitar entradas \nrápidas que corten su postura. Ante peleadores de volumen como Max Holloway en un \nescenario ficticio, su reto sería lidiar con ritmo alto sin depender únicamente de potencia \naislada."
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "desplazamientos laterales. \n7. Análisis técnico general \nEn striking combina fluidez con intención: se mueve siempre con propósito, ya sea para \nentrar, salir o preparar un derribo. Sus golpes no buscan necesariamente finalizar, sino abrir \ncaminos. En grappling tiene un estilo mixto que mezcla la estructura del sambo, el control \ndel wrestling tradicional y una movilidad que le permite ajustar rápido cuando el rival intenta \nlevantarse. Su IQ de pelea es elevado: lee patrones, reconoce tendencias y ajusta su \nestrategia con rapidez durante el combate. \n8. Rivalidades significativas y matchup"
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    },
+    {
+      "model": "models/gemini-embedding-001",
+      "content": {
+        "parts": [
+          {
+            "text": "Ilia Topuria representa el arquetipo del peleador eficiente: aquel que no necesita volumen ni \ncaos para imponer autoridad. Su identidad se construye a partir de la precisión, el control \ndel espacio y la capacidad de convertir pequeñas aperturas en acciones decisivas. Dentro \ndel corpus, funciona como un punto de referencia para evaluar estilos basados en potencia \ntécnica, compararlo con peleadores de ritmo alto o de grappling dominante, y analizar cómo \ndistintas filosofías de combate interactúan en divisiones con alta movilidad."
+          }
+        ]
+      },
+      "taskType": "RETRIEVAL_DOCUMENT",
+      "outputDimensionality": 768
+    }
+  ]
+}

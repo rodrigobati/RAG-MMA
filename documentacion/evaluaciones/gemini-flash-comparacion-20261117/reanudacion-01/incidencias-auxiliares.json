@@ -1,0 +1,14 @@
+{
+  "inicializacion": {
+    "error_auxiliar": "JSONDecodeError al interpretar respuesta de texto de /inicializar",
+    "momento": "Antes de /consultar; sin llamadas al modelo en ese primer intento",
+    "correccion": "Aceptar JSON o texto en el auxiliar y continuar; el codigo del sistema no cambio"
+  },
+  "limpieza": {
+    "errores_auxiliares": [
+      "La lectura inicial de logs con cp1252 fallo; se guardaron como UTF-8",
+      "La comprobacion inmediata vio el contenedor durante eliminacion; una lectura posterior confirmo su ausencia"
+    ],
+    "resultado": "Traza guardada y contenedor temporal retirado"
+  }
+}

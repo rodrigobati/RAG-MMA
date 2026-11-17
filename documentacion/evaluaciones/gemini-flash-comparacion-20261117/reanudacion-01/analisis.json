@@ -1,0 +1,168 @@
+{
+  "resultado_principal": "Comparacion basica recibida en generacion aislada y en /consultar completo con thinking_level=low. Parche de produccion preparado y NO aplicado.",
+  "flash_no_lite_reanudacion": [
+    {
+      "carpeta": "01-mismo-contexto",
+      "modelo": "gemini-3.5-flash",
+      "http": 503
+    },
+    {
+      "carpeta": "03-flash-3-6-mismo-contexto",
+      "modelo": "gemini-3.6-flash",
+      "http": 503
+    },
+    {
+      "carpeta": "04-generate-content-flash-3-6",
+      "modelo": "gemini-3.6-flash",
+      "protocolo": "generateContent",
+      "http": 503
+    }
+  ],
+  "consulta_modelos_administrativa_http": 200,
+  "modelo_2_5_llamado": false,
+  "causa_no_llamar_2_5": "Retiro/redireccion a Flash-Lite anunciado para 2026-12-01",
+  "generacion_aislada_low": {
+    "carpeta": "05-lite-thinking-low",
+    "http": 200,
+    "unica_diferencia_json_vs_control": "generation_config.thinking_level=low",
+    "lineas_originales": 3,
+    "lineas_aceptadas_validador": 2,
+    "citas_aceptadas": [
+      "C5",
+      "C12",
+      "C17"
+    ],
+    "limite": "La tercera linea, sobre informacion faltante, no tiene citas y el validador la descarta.",
+    "total_thought_tokens_reportado": 0
+  },
+  "flujo_completo": {
+    "suelo": {
+      "http": 200,
+      "segundos": 9.205346900038421,
+      "modelo": "gemini-3.5-flash-lite",
+      "thinking_level": "low",
+      "modo": "HIBRIDA",
+      "k": 18,
+      "llamadas_modelo": [
+        {
+          "tipo": "clasificacion",
+          "instruccion": "01-instruccion.txt",
+          "respuesta": "01-respuesta.txt"
+        },
+        {
+          "tipo": "generacion",
+          "instruccion": "02-instruccion.txt",
+          "respuesta": "02-respuesta.txt"
+        }
+      ],
+      "cantidad_llamadas_modelo": 2,
+      "pasajes_contexto": 18,
+      "perfiles_contexto": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 6,
+        "topuria-prueba": 3,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+      },
+      "citas_api": 2,
+      "devolucion_alternativa_pasajes": false,
+      "corpus_sin_cambios": true,
+      "corpus_sha256": "e35a80a33cd350d65fccf1713407ea7eb4ebfbdb574db412be1521ccaea32316"
+    },
+    "sin-respaldo": {
+      "http": 200,
+      "segundos": 30.601850700040814,
+      "modelo": "gemini-3.5-flash-lite",
+      "thinking_level": "low",
+      "modo": "HIBRIDA",
+      "k": 18,
+      "llamadas_modelo": [
+        {
+          "tipo": "clasificacion",
+          "instruccion": "03-instruccion.txt",
+          "respuesta": "03-respuesta.txt"
+        }
+      ],
+      "cantidad_llamadas_modelo": 1,
+      "pasajes_contexto": 0,
+      "perfiles_contexto": {},
+      "citas_api": 0,
+      "devolucion_alternativa_pasajes": false,
+      "corpus_sin_cambios": true,
+      "corpus_sha256": "e35a80a33cd350d65fccf1713407ea7eb4ebfbdb574db412be1521ccaea32316"
+    },
+    "sin-respaldo-documental": {
+      "http": 200,
+      "segundos": 4.498452799976803,
+      "modelo": "gemini-3.5-flash-lite",
+      "thinking_level": "low",
+      "modo": "HIBRIDA",
+      "k": 18,
+      "llamadas_modelo": [
+        {
+          "tipo": "clasificacion",
+          "instruccion": "04-instruccion.txt",
+          "respuesta": "04-respuesta.txt"
+        },
+        {
+          "tipo": "generacion",
+          "instruccion": "05-instruccion.txt",
+          "respuesta": "05-respuesta.txt"
+        }
+      ],
+      "cantidad_llamadas_modelo": 2,
+      "pasajes_contexto": 18,
+      "perfiles_contexto": {
+        "sergei-pavlovich-perfil-tecnico-y-competitivo": 8,
+        "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+        "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 3,
+        "arman-tsarukyan-perfil-tecnico-y-competitivo": 2,
+        "topuria-prueba": 3
+      },
+      "citas_api": 18,
+      "devolucion_alternativa_pasajes": true,
+      "corpus_sin_cambios": true,
+      "corpus_sha256": "e35a80a33cd350d65fccf1713407ea7eb4ebfbdb574db412be1521ccaea32316"
+    }
+  },
+  "mensaje_generacion_18_identico_al_control_hibrido_que_se_abstuvo": true,
+  "revision_manual_afirmaciones_suelo": [
+    {
+      "afirmacion": "Topuria transiciona de pie a suelo de forma fluida y agresiva, conecta golpes y toma angulos.",
+      "referencia": "C5",
+      "respaldo": "El pasaje dice esas propiedades. Termina con angulos p: no se completo el adjetivo cortado.",
+      "evaluacion": "Respaldada para una comparacion basica; no describe todas las tecnicas de suelo."
+    },
+    {
+      "afirmacion": "Pavlovich no utiliza grappling ofensivo y busca regresar a pie.",
+      "referencia": "C17",
+      "respaldo": "El pasaje contiene ambas afirmaciones explicitamente.",
+      "evaluacion": "Respaldada por el fragmento citado."
+    }
+  ],
+  "prueba_sin_respaldo_documental": {
+    "generador": "Abstencion literal; no inventa tecnica de natacion.",
+    "api": "Devuelve 18 pasajes por el comportamiento existente que rechaza abstenciones sin citas. No es una abstencion limpia de la API.",
+    "calidad_presentacion": "Limitacion pendiente."
+  },
+  "prueba_universidad": {
+    "evaluacion": "Falla: respuesta de ranking ajena a la pregunta.",
+    "clasificacion_observada": "ESTRUCTURADA",
+    "generacion_documental_ejecutada": false,
+    "lectura_codigo": "ServicioConsultasEstructuradas.java:333 busca top como subcadena, y el helper de linea 537 usa contains: coincide dentro de Topuria.",
+    "control_con_configuracion_previa_ejecutado": false,
+    "correccion_realizada": false
+  },
+  "llamadas_modelo_intentadas_en_reanudacion": 9,
+  "llamadas_modelo_con_texto_recibido": 6,
+  "clasificaciones_recibidas": 3,
+  "generaciones_documentales_recibidas": 3,
+  "cambio_modelo_persistido": false,
+  "thinking_low_persistido": false,
+  "fuentes_produccion_modificadas": false,
+  "propuesta": "PROPUESTA_NO_APLICADA.patch",
+  "parche_comprobado_con_git_apply_check": true,
+  "parche_aplicado": false,
+  "api_temporal_detenida_y_eliminada": true,
+  "limite_inferencia": "Muestra reducida, control previo, una ejecucion completada por caso; no prueba causa interna unica ni calidad general. El proveedor reporto 0 tokens thought incluso con low."
+}

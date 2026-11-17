@@ -1,0 +1,22 @@
+{
+  "modelo": "gemini-3.5-flash-lite",
+  "proveedor": "gemini",
+  "pregunta": "¿Qué dice el CONTEXTO sobre el juego de suelo de Topuria y, por separado, sobre el de Pavlovich? Extraé los datos de cada luchador sin compararlos.",
+  "cambio": "Solo cambia la pregunta: extracción por luchador, sin comparación.",
+  "control": "../../reintento-01/ejecucion.json",
+  "referencias": [
+    "C5",
+    "C12",
+    "C17"
+  ],
+  "pasajes_seleccionados": 3,
+  "contexto_completo_y_cierre_identicos_al_control": true,
+  "sha256_prompt": "c7e9a564360a08b3645e262668e5ab0d6f58e90b33394877fd48216e7307231f",
+  "sha256_contexto": "0a47ee677d644b879173ca6f1fe5c95396e1426a03ff71fb9b81a9ccae760c23",
+  "caracteres_prompt": 2918,
+  "jar_sha256": "fd4196c0075562b65caf75459c28174c734255960fcc9e7399da2a93481b4056",
+  "clase_auxiliar_sha256": "a05bb8e08ce4c05c761b15d453951099295d054fc3452eee0ec9e64ebab4fce9",
+  "llamadas_planeadas": 1,
+  "sin_respuesta_de_la_otra_prueba_como_entrada": true,
+  "sin_nueva_recuperacion": true
+}

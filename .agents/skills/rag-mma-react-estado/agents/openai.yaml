@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG-MMA React: estado y efectos"
+  short_description: "Coordinar estado, efectos y peticiones asíncronas"
+  default_prompt: "Usá $rag-mma-react-estado para resolver el cambio de estado o coordinación asíncrona solicitado en RAG-MMA."

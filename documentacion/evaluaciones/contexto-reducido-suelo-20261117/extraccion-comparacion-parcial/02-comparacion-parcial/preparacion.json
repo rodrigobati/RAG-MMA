@@ -1,0 +1,22 @@
+{
+  "modelo": "gemini-3.5-flash-lite",
+  "proveedor": "gemini",
+  "pregunta": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+  "cambio": "Solo cambia la instrucción sobre respuesta parcial y abstención.",
+  "control": "../../reintento-01/ejecucion.json",
+  "referencias": [
+    "C5",
+    "C12",
+    "C17"
+  ],
+  "pasajes_seleccionados": 3,
+  "contexto_completo_y_cierre_identicos_al_control": true,
+  "sha256_prompt": "d4576bd8536e899ba36400d9c16e9baf17f2513d02e67094447e341bf859e1db",
+  "sha256_contexto": "0a47ee677d644b879173ca6f1fe5c95396e1426a03ff71fb9b81a9ccae760c23",
+  "caracteres_prompt": 3029,
+  "jar_sha256": "fd4196c0075562b65caf75459c28174c734255960fcc9e7399da2a93481b4056",
+  "clase_auxiliar_sha256": "a05bb8e08ce4c05c761b15d453951099295d054fc3452eee0ec9e64ebab4fce9",
+  "llamadas_planeadas": 1,
+  "sin_respuesta_de_la_otra_prueba_como_entrada": true,
+  "sin_nueva_recuperacion": true
+}

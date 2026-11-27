@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-11-25T22:58:24.987449-03:00",
+  "actualizada": true,
+  "contenedor_id": "136503a78dd806336bfed6ed9fd05b9eff1f09c5223cfe90a564db29abdb3f41",
+  "salud_http": {
+    "status": "UP",
+    "groups": [
+      "liveness",
+      "readiness"
+    ]
+  },
+  "jar_sha256": "c483241561cbc1bc9439887504c8c0d66a0aa6524ee1bd7d787eb0ea2b92ac53",
+  "entorno_conservado": true,
+  "imagen_conservada": true,
+  "inicio_contenedor": "2026-11-26T01:58:17.229121591Z"
+}

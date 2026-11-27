@@ -1,0 +1,28 @@
+{
+  "corpus_sin_cambios": true,
+  "perfiles_sin_cambios": true,
+  "esquema_payload_sin_cambios": true,
+  "configuracion_habitual_conservada": true,
+  "api_habitual_saludable": true,
+  "jar_sin_cambios": true,
+  "fuentes_sin_cambios": true,
+  "consultas_registradas": 3,
+  "temporales": [
+    {
+      "id": "88c8f21a4fc70c1032f3ee920f59aab76945469f5499d7f498c7b5b0d416d504",
+      "nombre": "rag-mma-suelo-20261126-vectorial",
+      "retirado": true
+    },
+    {
+      "id": "a18fa0d12223e4c811828b5f8e3337c98ff5a8348ee47a314218b73d0ab774cf",
+      "nombre": "rag-mma-suelo-20261126-bm25",
+      "retirado": true
+    },
+    {
+      "id": "c4730b2cc5dba6cdfed703cdacad0e029c0a9b72e8488370310f7cf73c502820",
+      "nombre": "rag-mma-suelo-20261126-hibrida",
+      "retirado": true
+    }
+  ],
+  "sin_secretos_en_archivos": true
+}

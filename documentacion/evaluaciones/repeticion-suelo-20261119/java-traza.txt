@@ -1,0 +1,141 @@
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.2)
+
+2026-11-19T23:52:26.336Z  INFO 1 --- [           main] com.rag.AplicacionRag                    : Starting AplicacionRag v0.0.1-SNAPSHOT using Java 17.0.21 with PID 1 (/app/app.jar started by root in /app)
+2026-11-19T23:52:26.340Z  INFO 1 --- [           main] com.rag.AplicacionRag                    : No active profile set, falling back to 1 default profile: "default"
+2026-11-19T23:52:27.616Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-19T23:52:27.669Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46 ms. Found 1 JPA repository interface.
+2026-11-19T23:52:28.464Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-19T23:52:28.481Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-19T23:52:28.481Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-11-19T23:52:28.526Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-19T23:52:28.527Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2060 ms
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-19T23:52:28.883Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-19T23:52:28.957Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-11-19T23:52:28.994Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-19T23:52:29.302Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-19T23:52:29.330Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-19T23:52:29.485Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@45b8bbbf
+2026-11-19T23:52:29.487Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-19T23:52:29.532Z  WARN 1 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-19T23:52:30.459Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-19T23:52:30.533Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-19T23:52:31.211Z  INFO 1 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-19T23:52:31.783Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-19T23:52:32.302Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-19T23:52:32.360Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-19T23:52:32.369Z  INFO 1 --- [           main] com.rag.AplicacionRag                    : Started AplicacionRag in 6.585 seconds (process running for 7.298)
+2026-11-19T23:52:35.187Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-19T23:52:35.187Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-19T23:52:35.188Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+
+======================================
+=== INICIALIZANDO ALMACÉN DOCUMENTAL ===
+======================================
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: docs_chunks
+URL base: http://qdrant:6333
+[HTTP] PUT http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 44 caracteres
+[HTTP] ERROR 409 Conflict
+[HTTP] Respuesta: {"status":{"error":"Wrong input: Collection `docs_chunks` already exists!"},"time":0.001818101}
+Error al crear la colección: Qdrant respondió con estado HTTP 409
+La colección ya existía; se verifica su configuración
+[HTTP] GET http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 4 caracteres
+[HTTP] 200 correcto (respuesta: 1072 caracteres)
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+=== FIN DE INICIALIZACIÓN ===
+
+======================================
+
+
+======================================
+=== INICIALIZANDO ALMACÉN DOCUMENTAL ===
+======================================
+
+=== INICIALIZANDO COLECCIÓN ===
+Nombre: docs_chunks
+URL base: http://qdrant:6333
+[HTTP] PUT http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 44 caracteres
+[HTTP] ERROR 409 Conflict
+[HTTP] Respuesta: {"status":{"error":"Wrong input: Collection `docs_chunks` already exists!"},"time":0.000089053}
+Error al crear la colección: Qdrant respondió con estado HTTP 409
+La colección ya existía; se verifica su configuración
+[HTTP] GET http://qdrant:6333/collections/docs_chunks
+[HTTP] Tamaño del cuerpo: 4 caracteres
+[HTTP] 200 correcto (respuesta: 1072 caracteres)
+La colección existente es compatible: 384 dimensiones, distancia Cosine
+=== FIN DE INICIALIZACIÓN ===
+
+======================================
+
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+K: 18
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+K solicitado: 18
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+Respuesta del LLM para clasificación:
+{"tipo": "SEMANTICA",
+ "razonamiento": "Es una pregunta de análisis y comparación cualitativa sobre el estilo y el juego de suelo de dos luchadores, sin incluir filtros estructurados como fechas, récords o nacionalidades.",
+ "confianza": 0.98}
+Tipo determinado: SEMANTICA
+Confianza: 0.98
+======================================
+
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: Es una pregunta de análisis y comparación cualitativa sobre el estilo y el juego de suelo de dos luchadores, sin incluir filtros estructurados como fechas, récords o nacionalidades.
+Confianza: 0.98
+-------------------------------
+
+Ejecutando consulta documental...
+--- Vector semántico único (texto: 74 caracteres) ---
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 1
+[HTTP] POST http://servicio-vectores:9000/generar-vectores
+[HTTP] Tamaño del cuerpo: 89 caracteres
+[HTTP] 200 correcto (respuesta: 8073 caracteres)
+Vectores generados: 1
+Dimensiones: 384
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 4752 caracteres
+[HTTP] 200 correcto (respuesta: 14722 caracteres)
+2026-11-20T00:22:09.744Z  INFO 1 --- [nio-8080-exec-5] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=18 vectoriales=18 léxicos=0 duplicados=0 seleccionados=18 tiempos=Tiempos[vectorizacionMs=233, vectorialMs=34, lexicoMs=0, totalMs=270]
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+

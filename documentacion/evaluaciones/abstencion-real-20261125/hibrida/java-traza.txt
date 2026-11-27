@@ -1,0 +1,141 @@
+2026-11-26T01:59:08.116375829Z Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-26T01:59:08.770397452Z 
+2026-11-26T01:59:08.770422741Z   .   ____          _            __ _ _
+2026-11-26T01:59:08.770424735Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-11-26T01:59:08.770426519Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-11-26T01:59:08.770428042Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-11-26T01:59:08.770429635Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-11-26T01:59:08.770431148Z  =========|_|==============|___/=/_/_/_/
+2026-11-26T01:59:08.770432600Z 
+2026-11-26T01:59:08.771089168Z  :: Spring Boot ::                (v3.3.2)
+2026-11-26T01:59:08.771094208Z 
+2026-11-26T01:59:08.924392694Z 2026-11-26T01:59:08.919Z  INFO 1 --- [           main] RegistroRespuesta                        : Starting RegistroRespuesta using Java 17.0.21 with PID 1 (/app/registro started by root in /app)
+2026-11-26T01:59:08.924951022Z 2026-11-26T01:59:08.924Z  INFO 1 --- [           main] RegistroRespuesta                        : No active profile set, falling back to 1 default profile: "default"
+2026-11-26T01:59:10.409964006Z 2026-11-26T01:59:10.409Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-26T01:59:10.470421395Z 2026-11-26T01:59:10.470Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 1 JPA repository interface.
+2026-11-26T01:59:11.285315660Z 2026-11-26T01:59:11.284Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-26T01:59:11.299711630Z 2026-11-26T01:59:11.299Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-26T01:59:11.299743912Z 2026-11-26T01:59:11.299Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-11-26T01:59:11.347510088Z 2026-11-26T01:59:11.347Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-26T01:59:11.348310249Z 2026-11-26T01:59:11.348Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2283 ms
+2026-11-26T01:59:11.352838438Z Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-26T01:59:11.766910629Z 2026-11-26T01:59:11.760Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-26T01:59:11.867495519Z 2026-11-26T01:59:11.867Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-11-26T01:59:11.914904726Z 2026-11-26T01:59:11.914Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-26T01:59:12.308424517Z 2026-11-26T01:59:12.308Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-26T01:59:12.342575508Z 2026-11-26T01:59:12.342Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-26T01:59:12.490708613Z 2026-11-26T01:59:12.490Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@42238078
+2026-11-26T01:59:12.493159767Z 2026-11-26T01:59:12.492Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-26T01:59:12.547427023Z 2026-11-26T01:59:12.546Z  WARN 1 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-26T01:59:13.751123049Z 2026-11-26T01:59:13.750Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-26T01:59:13.810001689Z 2026-11-26T01:59:13.809Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-26T01:59:14.610851479Z 2026-11-26T01:59:14.610Z  INFO 1 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-26T01:59:15.289089532Z 2026-11-26T01:59:15.288Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-26T01:59:15.850818028Z 2026-11-26T01:59:15.850Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-26T01:59:15.911923503Z 2026-11-26T01:59:15.911Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-26T01:59:15.921181316Z 2026-11-26T01:59:15.920Z  INFO 1 --- [           main] RegistroRespuesta                        : Started RegistroRespuesta in 7.572 seconds (process running for 8.129)
+2026-11-26T01:59:16.891092664Z 2026-11-26T01:59:16.890Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-26T01:59:16.891137790Z 2026-11-26T01:59:16.891Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-26T01:59:16.891887107Z 2026-11-26T01:59:16.891Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-11-26T01:59:17.397097756Z 
+2026-11-26T01:59:17.397123516Z ======================================
+2026-11-26T01:59:17.397125530Z === PREGUNTA RECIBIDA ===
+2026-11-26T01:59:17.397127193Z ======================================
+2026-11-26T01:59:17.397132183Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-26T01:59:17.397235712Z K: 18
+2026-11-26T01:59:17.397243577Z 
+2026-11-26T01:59:17.397246854Z ========================================
+2026-11-26T01:59:17.397249559Z === ORQUESTADOR RAG ADAPTATIVO ===
+2026-11-26T01:59:17.397252023Z ========================================
+2026-11-26T01:59:17.397315832Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-26T01:59:17.397322324Z K solicitado: 18
+2026-11-26T01:59:17.397324749Z 
+2026-11-26T01:59:17.397326983Z ======================================
+2026-11-26T01:59:17.397329608Z === CLASIFICANDO CONSULTA ===
+2026-11-26T01:59:17.397331672Z ======================================
+2026-11-26T01:59:17.397413746Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-26T01:59:19.992716113Z Respuesta del LLM para clasificación:
+2026-11-26T01:59:19.992743426Z {"tipo": "SEMANTICA",
+2026-11-26T01:59:19.992745480Z  "razonamiento": "Es una pregunta conceptual sobre una técnica específica de un luchador, requiriendo comprensión de texto sin filtros estructurados o numéricos.",
+2026-11-26T01:59:19.992747474Z  "confianza": 0.95}
+2026-11-26T01:59:19.995625825Z Tipo determinado: SEMANTICA
+2026-11-26T01:59:19.995637267Z Confianza: 0.95
+2026-11-26T01:59:19.995639081Z ======================================
+2026-11-26T01:59:19.995640664Z 
+2026-11-26T01:59:19.995665351Z 
+2026-11-26T01:59:19.995670091Z --- DECISIÓN DE ESTRATEGIA ---
+2026-11-26T01:59:19.995672064Z Tipo de consulta: SEMANTICA
+2026-11-26T01:59:19.995714897Z Razonamiento: Es una pregunta conceptual sobre una técnica específica de un luchador, requiriendo comprensión de texto sin filtros estructurados o numéricos.
+2026-11-26T01:59:19.996049953Z Confianza: 0.95
+2026-11-26T01:59:19.996053560Z -------------------------------
+2026-11-26T01:59:19.996432641Z 
+2026-11-26T01:59:19.996434785Z Ejecutando consulta documental...
+2026-11-26T01:59:19.997136068Z 2026-11-26T01:59:19.996Z  WARN 1 --- [nio-8080-exec-2] c.r.a.ServicioRecuperacionDocumental     : Recuperación fallida. modo=HIBRIDA alcance=SIN_RESTRICCION etapa=BM25 totalMs=0 error=ExcepcionServicioExterno
+2026-11-26T01:59:20.003006000Z 2026-11-26T01:59:19.998Z ERROR 1 --- [nio-8080-exec-2] c.rag.error.ManejadorGlobalExcepciones   : Falló la dependencia externa Qdrant
+2026-11-26T01:59:20.003019556Z 
+2026-11-26T01:59:20.003022051Z com.rag.error.ExcepcionServicioExterno: El índice BM25 no está preparado. Ejecute POST /inicializar
+2026-11-26T01:59:20.003024235Z 	at com.rag.infraestructura.ClienteQdrant.buscarLexico(ClienteQdrant.java:363) ~[!/:0.0.1-SNAPSHOT]
+2026-11-26T01:59:20.003035847Z 	at com.rag.aplicacion.ServicioRecuperacionDocumental.recuperar(ServicioRecuperacionDocumental.java:67) ~[!/:0.0.1-SNAPSHOT]
+2026-11-26T01:59:20.003037540Z 	at com.rag.aplicacion.ServicioConsultaDocumental.consultar(ServicioConsultaDocumental.java:43) ~[!/:0.0.1-SNAPSHOT]
+2026-11-26T01:59:20.003039073Z 	at com.rag.aplicacion.ServicioConsultaDocumental.consultar(ServicioConsultaDocumental.java:36) ~[!/:0.0.1-SNAPSHOT]
+2026-11-26T01:59:20.003040526Z 	at com.rag.aplicacion.OrquestadorConsultas.ejecutarConsultaSemantica(OrquestadorConsultas.java:70) ~[!/:0.0.1-SNAPSHOT]
+2026-11-26T01:59:20.003042029Z 	at com.rag.aplicacion.OrquestadorConsultas.procesarConsulta(OrquestadorConsultas.java:45) ~[!/:0.0.1-SNAPSHOT]
+2026-11-26T01:59:20.003043452Z 	at com.rag.presentacion.ControladorRag.consultar(ControladorRag.java:135) ~[!/:0.0.1-SNAPSHOT]
+2026-11-26T01:59:20.003044855Z 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+2026-11-26T01:59:20.003046267Z 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source) ~[na:na]
+2026-11-26T01:59:20.003047670Z 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source) ~[na:na]
+2026-11-26T01:59:20.003049063Z 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+2026-11-26T01:59:20.003050586Z 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003052069Z 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003053551Z 	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003055034Z 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003056828Z 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003058341Z 	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003059803Z 	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003061246Z 	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003062729Z 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003064172Z 	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003075424Z 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003076967Z 	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003078429Z 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003079862Z 	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003081315Z 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003082758Z 	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003084190Z 	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003085653Z 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003087126Z 	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003088699Z 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003090162Z 	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003091605Z 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003093048Z 	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003094480Z 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003095963Z 	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003097396Z 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003098839Z 	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:113) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003100302Z 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003101774Z 	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003103237Z 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003106914Z 	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003108397Z 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.11.jar!/:6.1.11]
+2026-11-26T01:59:20.003109850Z 	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003111303Z 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003112916Z 	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003114399Z 	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003115842Z 	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003117264Z 	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003118757Z 	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003120200Z 	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003121683Z 	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003123106Z 	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003124518Z 	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003125961Z 	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:904) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003127394Z 	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003128837Z 	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003130269Z 	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003131732Z 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003133155Z 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.26.jar!/:na]
+2026-11-26T01:59:20.003134628Z 	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+2026-11-26T01:59:20.003136061Z 
+
+--- STDERR ---
+2026-11-26T01:59:19.997199460Z Error en búsqueda semántica: El índice BM25 no está preparado. Ejecute POST /inicializar

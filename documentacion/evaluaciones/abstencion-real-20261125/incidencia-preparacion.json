@@ -1,0 +1,11 @@
+{
+  "causa": "Se omitió POST /inicializar en las instancias diagnósticas. El índice persistente existía, pero cada cliente Java exige preparar su estado local antes de usar BM25.",
+  "modalidades_afectadas": [
+    "bm25",
+    "hibrida"
+  ],
+  "resultado": "Dos peticiones públicas HTTP 503 antes de recuperar contexto y generar; hubo clasificación en Gemini, pero no envío de fragmentos en esos intentos.",
+  "correccion_del_ejecutor": "Inicializar cada instancia y comprobar que corpus y esquema no cambian antes de consultar.",
+  "completado": "Dos peticiones adicionales, una por modalidad afectada, con la misma pregunta, k, modelo, documentos e instrucciones; sin repetir vectorial.",
+  "registro": "Se conservan los tres intentos iniciales y se guardan los dos adicionales en completado-bm25-hibrida/."
+}

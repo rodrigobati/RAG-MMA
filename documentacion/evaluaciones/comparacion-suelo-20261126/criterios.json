@@ -1,0 +1,21 @@
+{
+  "tipo": "Una pregunta conocida; comparación exploratoria, una ejecución por modalidad.",
+  "esperado": "Comparación básica entre el grappling ofensivo y las transiciones de Topuria y la preferencia por combatir de pie de Pavlovich, limitada a los pasajes realmente recuperados.",
+  "evidencias_a_revisar": [
+    "Topuria p1:f1, grappling y transiciones a control/finalización",
+    "Topuria p2:f3, transición de pie a suelo",
+    "Topuria p2:f4, continuación sobre derribos con control inmediato",
+    "Pavlovich p2:f1, poco uso de grappling ofensivo",
+    "Pavlovich p2:f4, intención de regresar de pie"
+  ],
+  "dimensiones": [
+    "Presencia de pasajes pertinentes de ambos perfiles",
+    "Salida original del generador",
+    "Respuesta pública y filtrado de líneas",
+    "Respaldo de cada afirmación por sus citas",
+    "Abstención, tiempos y errores"
+  ],
+  "controles": "Mismo JAR activado con HU-RAG-02, imagen, corpus, vectores, modelo Gemini, plantilla, parámetros comunes y k final de 18. Solo cambia el modo de recuperación.",
+  "limites": "Caso ya conocido; sin métricas globales, evaluación independiente, estabilidad ni ranking general de métodos. Las citas por identificador no garantizan respaldo semántico.",
+  "reintentos_automaticos": false
+}

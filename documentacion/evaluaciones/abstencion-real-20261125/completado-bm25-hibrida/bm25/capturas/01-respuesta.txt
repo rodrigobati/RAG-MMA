@@ -1,0 +1,3 @@
+{"tipo": "SEMANTICA",
+ "razonamiento": "Es una pregunta conceptual sobre una técnica específica, requiriendo comprender el significado del texto sin filtros estructurados, conteos o comparaciones numéricas.",
+ "confianza": 0.95}

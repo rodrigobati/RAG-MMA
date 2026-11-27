@@ -1,0 +1,15 @@
+{
+  "fecha_fin": "2026-11-19T21:22:12.316735-03:00",
+  "http": 200,
+  "segundos": 4.156,
+  "error_transporte": null,
+  "intentos": 1,
+  "k": 18,
+  "recuperacion": {
+    "modo": "VECTORIAL",
+    "degradada": false
+  },
+  "citas_devueltas": 3,
+  "devolucion_alternativa_pasajes": false,
+  "no_se_capturo_salida_interna_del_llm": true
+}

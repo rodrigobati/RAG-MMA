@@ -282,7 +282,8 @@ Se utiliza cuando la respuesta necesita información contenida en el texto libre
 4. El contexto incluye el identificador, nombre de archivo, `idDocumento`, página, índice y texto.
 5. `ServicioConsultaDocumental` construye una instrucción que limita la respuesta al contexto, pide una afirmación factual por línea y exige referencias al final de cada línea.
 6. `ModeloLenguaje.generarRespuesta` realiza una única generación para la respuesta documental. Esta llamada es posterior a la llamada de clasificación.
-7. `ValidadorRespuestaDocumental` procesa la respuesta localmente, línea por línea.
+7. Si la respuesta completa del modelo, después de `trim()`, coincide con el mensaje literal de información insuficiente, el servicio devuelve ese mensaje con citas vacías y conserva el modo de recuperación.
+8. En los demás casos, `ValidadorRespuestaDocumental` procesa la respuesta localmente, línea por línea.
 
 El validador acepta una línea solamente si contiene al menos una referencia y todos sus identificadores existen entre las citas disponibles. Elimina marcas de listas o encabezados, normaliza el texto y devuelve únicamente las citas utilizadas por las líneas aceptadas.
 
@@ -290,7 +291,7 @@ Las dos ramas de la recuperación híbrida reciben el mismo filtro antes de limi
 
 La validación no compara el significado de la afirmación con el contenido citado. Una referencia válida demuestra procedencia, no garantiza por sí sola respaldo semántico.
 
-Si no se recuperan fragmentos, la respuesta indica que no hay información suficiente. Si el modelo devuelve una respuesta vacía o ninguna línea verificable, el servicio no vuelve a invocar al modelo: responde con los pasajes recuperados más relacionados, limitados a 500 caracteres por cita.
+Si no se recuperan fragmentos, la respuesta indica que no hay información suficiente y no se invoca al generador. Si hay fragmentos y el modelo devuelve el mensaje literal «No hay información suficiente en los documentos proporcionados.», se conserva ese mensaje con citas vacías; no se lo trata como una afirmación sin referencias ni se lo reemplaza por pasajes. Esto respeta la abstención explícita del modelo, pero no demuestra que falte información en el corpus. Para las demás respuestas, si la generación está vacía o no queda ninguna línea aceptada por sus referencias, el servicio no vuelve a invocar al modelo: responde con los pasajes recuperados más relacionados, limitados a 500 caracteres por cita. Los fallos de dependencias conservan su tratamiento de errores y no se convierten en abstenciones.
 
 ### Consulta estructurada
 

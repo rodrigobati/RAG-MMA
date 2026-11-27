@@ -1,0 +1,40 @@
+{
+  "fecha_fin": "2026-11-25T12:48:25.209073-03:00",
+  "modalidad": "hibrida",
+  "modo": "HIBRIDA",
+  "caso": "suelo",
+  "http": 200,
+  "segundos_http": 2.875,
+  "error_transporte": null,
+  "intentos": 1,
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "hibrida/capturas/01-instruccion.txt",
+      "respuesta": "hibrida/capturas/01-respuesta.txt",
+      "instruccion_sha256": "aea3d9e1a267f7938dacd26b5aa87c33ea0f97cb65a2d1341645cdea91d628b1"
+    },
+    {
+      "tipo": "generacion",
+      "instruccion": "hibrida/capturas/02-instruccion.txt",
+      "respuesta": "hibrida/capturas/02-respuesta.txt",
+      "instruccion_sha256": "03be5351a1a3b59549a0666d2d3429803e341193fc8829d68dd1d63d3ff8e226"
+    }
+  ],
+  "fragmentos_contexto": 18,
+  "perfiles_contexto": {
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 6,
+    "topuria-prueba": 3,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+  },
+  "citas_api": 18,
+  "recuperacion": {
+    "modo": "HIBRIDA",
+    "degradada": false
+  },
+  "abstencion_literal_generador": true,
+  "salida_original_generador": "No hay información suficiente en los documentos proporcionados.",
+  "devolucion_alternativa_pasajes": true
+}

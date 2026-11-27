@@ -1,0 +1,65 @@
+{
+  "respuesta": "- Topuria cuenta con un grappling ofensivo altamente especializado y una transición de pie a suelo fluida y agresiva. [C10][C17]\n- Topuria conecta golpes duros que obligan al rival a defenderse alto para desde allí tomar ángulos y realizar derribos con control inmediato. [C10][C16]\n- Pavlovich no utiliza el grappling de forma ofensiva y su intención técnica es siempre regresar a pie para mantener la pelea en su área de striking. [C18]",
+  "citas": [
+    {
+      "id": "C10",
+      "localizador": "topuria-prueba:p2:f3",
+      "pagina": 2,
+      "puntuacion": 0.44031388,
+      "texto": "rol ni precisión \ndesde temprano, puede verse obligado a perseguir intercambios donde sus ventajas \ndisminuyen. \n7. Análisis técnico general \nEn striking, Topuria se mueve en líneas cortas, combinando desplazamientos eficientes con \ngolpes tensos que salen de la guardia sin preparación visible. Su mano derecha es su \nherramienta principal, pero su gancho izquierdo y sus uppercuts cortos cumplen la función \nde castigar entradas desordenadas. En grappling, su transición de pie a suelo es fluida y \nagresiva: conecta golpes duros que obligan al rival a defenderse alto, y desde allí toma \nángulos p",
+      "id_punto": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+      "id_documento": "topuria-prueba",
+      "nombre_fuente": "topuria.pdf",
+      "indice_fragmento": 3,
+      "caracter_inicio": 1100,
+      "caracter_fin": 1700,
+      "tipo_puntuacion": "SIMILITUD_COSENO"
+    },
+    {
+      "id": "C17",
+      "localizador": "topuria-prueba:p1:f1",
+      "pagina": 1,
+      "puntuacion": 0.39776766,
+      "texto": "Ilia Topuria – Perfil técnico y competitivo \nFecha de nacimiento: 1997-07-21 \n1. Introducción general \nIlia Topuria es un peleador cuya identidad competitiva se define por una combinación poco \ncomún de potencia en corta distancia, control técnico preciso y un grappling ofensivo \naltamente especializado. Compite en la división de peso pluma, donde destaca por su \ncapacidad para desactivar sistemas defensivos mediante presión calculada, golpes limpios \ny transiciones rápidas hacia posiciones de control o intentos de finalización. Su estilo se \nsostiene en una ecuación de anticipación, disciplin",
+      "id_punto": "a9cccb86-0577-314c-83b3-315180f59683",
+      "id_documento": "topuria-prueba",
+      "nombre_fuente": "topuria.pdf",
+      "indice_fragmento": 1,
+      "caracter_inicio": 0,
+      "caracter_fin": 600,
+      "tipo_puntuacion": "SIMILITUD_COSENO"
+    },
+    {
+      "id": "C16",
+      "localizador": "topuria-prueba:p2:f4",
+      "pagina": 2,
+      "puntuacion": 0.41141325,
+      "texto": "al a defenderse alto, y desde allí toma \nángulos para derribos con control inmediato. Su IQ de pelea es elevado; identifica patrones \ndel oponente con rapidez y ajusta la pelea de manera incremental. \n8. Rivalidades significativas y matchups relevantes \nFrente a peleadores de alto volumen como Max Holloway, el reto estaría en gestionar el \nritmo y la distancia sin ceder espacio táctico. Contra especialistas en anti-wrestling como \nVolkanovski, su capacidad de cerrar distancia sería decisiva. En escenarios hipotéticos \ncontra grapplers explosivos como Tsarukyan o Makhachev, su defensa inicial s",
+      "id_punto": "674fec68-d6b2-3f14-b33f-e1b4745e984a",
+      "id_documento": "topuria-prueba",
+      "nombre_fuente": "topuria.pdf",
+      "indice_fragmento": 4,
+      "caracter_inicio": 1650,
+      "caracter_fin": 2250,
+      "tipo_puntuacion": "SIMILITUD_COSENO"
+    },
+    {
+      "id": "C18",
+      "localizador": "sergei-pavlovich-perfil-tecnico-y-competitivo:p2:f4",
+      "pagina": 2,
+      "puntuacion": 0.39583337,
+      "texto": "nsa suele \nbasarse en distancia, guardia alta y retrocesos cortos, intentando mantener los intercambios \nen el rango donde su potencia puede surgir. Aunque no utiliza grappling de forma ofensiva, \nsu intención técnica es siempre regresar a pie y mantener la pelea en el espacio donde su \nstriking domina. \n8. Rivalidades significativas y matchups relevantes \nContra grapplers dominantes como Khabib Nurmagomedov en escenarios hipotéticos de \npeso equivalente o ajustado, su vulnerabilidad principal estaría en la defensa del clinch y del \nderribo. Frente a strikers técnicos como Alex Pereira, la pel",
+      "id_punto": "29c514c2-40ce-314f-9ef5-2c3736c22b28",
+      "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+      "nombre_fuente": "Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "indice_fragmento": 4,
+      "caracter_inicio": 1650,
+      "caracter_fin": 2250,
+      "tipo_puntuacion": "SIMILITUD_COSENO"
+    }
+  ],
+  "recuperacion": {
+    "modo": "VECTORIAL",
+    "degradada": false
+  }
+}

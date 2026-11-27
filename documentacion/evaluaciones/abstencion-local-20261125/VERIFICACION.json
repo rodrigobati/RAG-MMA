@@ -1,0 +1,294 @@
+{
+  "tipo": "Pruebas locales con proveedores sustituidos; no es una nueva evaluación con Gemini.",
+  "fecha": "2026-11-25",
+  "historia": "HU-RAG-02",
+  "implementacion": "Reconocer el mensaje completo de información insuficiente antes de validar afirmaciones; devolver citas vacías y conservar recuperación.",
+  "entorno": {
+    "java": "25.0.3 (Eclipse Adoptium)",
+    "release_compilacion": 17,
+    "maven": "3.9.16",
+    "dependencias": "Caché local, modo offline"
+  },
+  "comando_regresion_antes": "mvn -o -B -ntp -f pom-verificacion-hu-rag-02.xml -Dtest=PruebaServicioConsultaDocumental#conservaLaAbstencionDelModeloAunqueExistanFragmentos test",
+  "regresion_antes": {
+    "total": 1,
+    "fallos": 1,
+    "errores": 0,
+    "prueba": "conservaLaAbstencionDelModeloAunqueExistanFragmentos",
+    "fallo_esperado": "expected: <No hay información suficiente en los documentos proporcionados.> but was: <No se pudo generar una síntesis completamente respaldada. Estos son los pasajes recuperados más relacionados:\n\n- «La principal fortaleza táctica de Ilia Topuria es la capacidad de castigar errores mínimos.» [C1]\n- «Topuria aprovecha una mala lectura de distancia, un cambio de postura o un paso mal ubicado para conectar golpes de alto impacto.» [C2]>"
+  },
+  "comando_verificacion_final": "mvn -o -B -ntp -f pom-verificacion-hu-rag-02.xml verify",
+  "primera_verificacion": {
+    "total": 224,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 2,
+    "resultado": "No pasó el mínimo global de complejidad: 763 cubiertos de 848 (menos de 90 %).",
+    "ajuste": "Se agregó una regresión del validador para líneas vacías entre afirmaciones citadas, conservando las afirmaciones y sus citas."
+  },
+  "resultado_final": "BUILD SUCCESS; All coverage checks have been met.",
+  "pruebas": {
+    "total": 225,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 2
+  },
+  "aprobadas": 223,
+  "cobertura_global": [
+    {
+      "tipo": "INSTRUCTION",
+      "cubierto": 10202,
+      "sin_cubrir": 143
+    },
+    {
+      "tipo": "BRANCH",
+      "cubierto": 850,
+      "sin_cubrir": 73
+    },
+    {
+      "tipo": "LINE",
+      "cubierto": 2207,
+      "sin_cubrir": 34
+    },
+    {
+      "tipo": "COMPLEXITY",
+      "cubierto": 764,
+      "sin_cubrir": 84
+    },
+    {
+      "tipo": "METHOD",
+      "cubierto": 369,
+      "sin_cubrir": 11
+    },
+    {
+      "tipo": "CLASS",
+      "cubierto": 81,
+      "sin_cubrir": 1
+    }
+  ],
+  "cobertura_servicio_documental": [
+    {
+      "tipo": "INSTRUCTION",
+      "cubierto": 285,
+      "sin_cubrir": 0
+    },
+    {
+      "tipo": "BRANCH",
+      "cubierto": 16,
+      "sin_cubrir": 0
+    },
+    {
+      "tipo": "LINE",
+      "cubierto": 78,
+      "sin_cubrir": 0
+    },
+    {
+      "tipo": "COMPLEXITY",
+      "cubierto": 14,
+      "sin_cubrir": 0
+    },
+    {
+      "tipo": "METHOD",
+      "cubierto": 6,
+      "sin_cubrir": 0
+    },
+    {
+      "tipo": "CLASS",
+      "cubierto": 1,
+      "sin_cubrir": 0
+    }
+  ],
+  "umbral_minimo": 0.9,
+  "pruebas_omitidas": [
+    {
+      "clase": "com.rag.evaluacion.PruebaEvaluacionRecuperacion",
+      "prueba": "comparaLasTresModalidadesSobreUnaColeccionCongelada",
+      "motivo": "Environment variable [RAG_EVALUACION_ARCHIVO] does not exist"
+    },
+    {
+      "clase": "com.rag.infraestructura.PruebaIntegracionBm25Qdrant",
+      "prueba": "indexaPuntosPreviosFiltraFusionaYReflejaUnaRecargaEnAmbasRamas",
+      "motivo": "Environment variable [QDRANT_URL_PRUEBA] does not exist"
+    }
+  ],
+  "suites": [
+    {
+      "clase": "com.rag.aplicacion.fabrica.PruebaFabricasTiposLuchador",
+      "total": 8,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.modelo.PruebaFragmentoVectorizado",
+      "total": 2,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.PruebaNormalizadorMetadatosLuchador",
+      "total": 9,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.PruebaOrquestadorConsultas",
+      "total": 6,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.PruebaServicioClasificacionConsultas",
+      "total": 8,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.PruebaServicioConsultaDocumental",
+      "total": 27,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.PruebaServicioConsultasEstructuradas",
+      "total": 18,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.PruebaServicioExtraccionMetadatos",
+      "total": 9,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.PruebaServicioIngesta",
+      "total": 9,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.PruebaServicioRecuperacionDocumental",
+      "total": 7,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.aplicacion.PruebaValidadorRespuestaDocumental",
+      "total": 8,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.configuracion.PruebaConfiguracionAplicacion",
+      "total": 2,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.configuracion.PruebaConfiguracionModeloLenguaje",
+      "total": 8,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.dominio.PruebaDominioLuchadores",
+      "total": 9,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.evaluacion.PruebaEvaluacionRecuperacion",
+      "total": 1,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 1
+    },
+    {
+      "clase": "com.rag.infraestructura.gemini.PruebaClienteGemini",
+      "total": 5,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.infraestructura.ollama.PruebaClienteOllama",
+      "total": 1,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.infraestructura.openai.PruebaClienteOpenAI",
+      "total": 13,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.infraestructura.PruebaClienteHttp",
+      "total": 11,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.infraestructura.PruebaClienteQdrant",
+      "total": 35,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.infraestructura.PruebaClienteVectoresSemanticos",
+      "total": 4,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    },
+    {
+      "clase": "com.rag.infraestructura.PruebaIntegracionBm25Qdrant",
+      "total": 1,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 1
+    },
+    {
+      "clase": "com.rag.presentacion.PruebaControladorRag",
+      "total": 24,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0
+    }
+  ],
+  "aislamiento": {
+    "pom_original_sha256": "030d0bfc446daa48ed9e200c2d3ba791b6a098f9e3e45c0aec05a7c0635a2b8a",
+    "jar_habitual_sha256": "7880c62fefbad9a90ce932b792221165228a81aea3661a5797b9cfd32ced775c",
+    "unica_diferencia_pom_temporal": "build.directory = ${project.basedir}/target/verificacion-hu-rag-02",
+    "salida": "backend/Java/target/verificacion-hu-rag-02",
+    "pom_original_sin_cambios": true,
+    "jar_habitual_sin_reemplazar": true,
+    "activacion_en_servicio_habitual": false,
+    "consultas_reales_nuevas_a_gemini": 0
+  },
+  "fuentes_sha256": {
+    "ServicioConsultaDocumental.java": "9f673e07dafc4295f8008380ae335e82415b65b6e2e6dcddf77ddd204dc2bd9d",
+    "PruebaServicioConsultaDocumental.java": "7baf326e583ec01bf8c1b43327b4e530f6f9d5794d32f5d2af2da57e7aae4b02",
+    "PruebaValidadorRespuestaDocumental.java": "9ecefd80be08f5c1f67eb152bfd466e4426e2608eb80f134c5bc5ab8d4202913",
+    "PruebaControladorRag.java": "104099c5108b7667c7af4955967d9162c7195355b4a1f27990a25dbfafb4cdbc"
+  },
+  "limite": "Las pruebas verifican la política local y el contrato; no demuestran suficiencia del corpus ni calidad del modelo real."
+}

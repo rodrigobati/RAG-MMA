@@ -1,0 +1,3 @@
+{"tipo": "SEMANTICA",
+ "razonamiento": "Es una pregunta conceptual sobre una técnica específica de un luchador, requiriendo comprensión de texto sin filtros estructurados o numéricos.",
+ "confianza": 0.95}

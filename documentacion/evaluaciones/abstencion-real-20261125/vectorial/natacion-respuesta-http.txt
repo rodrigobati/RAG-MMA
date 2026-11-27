@@ -1,0 +1,1 @@
+{"respuesta":"No hay información suficiente en los documentos proporcionados.","citas":[],"recuperacion":{"modo":"VECTORIAL","degradada":false}}

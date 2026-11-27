@@ -1,0 +1,10 @@
+{
+  "confirmado": true,
+  "pregunta_presentada_al_usuario": "¿Confirmás que hagamos esa única prueba, enviando a Google Gemini la pregunta y hasta 18 fragmentos de los perfiles de MMA?",
+  "pregunta_de_la_prueba_explicada_antes_de_confirmar": "¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?",
+  "respuesta_del_usuario": "dale",
+  "destino_externo_autorizado": "Google Gemini",
+  "datos_autorizados": "La pregunta indicada y hasta 18 fragmentos de los perfiles de MMA.",
+  "accion": "Comprobar previamente la ausencia de información sobre natación, ejecutar una única consulta, guardar la respuesta y revisar su respaldo.",
+  "sin_reintentos_automaticos": true
+}

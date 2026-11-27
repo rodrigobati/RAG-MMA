@@ -1,0 +1,12 @@
+{
+  "estado": "consulta_no_ejecutada",
+  "fase": "antes_de_iniciar_el_ejecutor",
+  "motivo": "La revisión automática rechazó ejecutar la consulta porque requiere autorización explícita para enviar a Google Gemini la pregunta y los fragmentos recuperados del corpus.",
+  "preparacion_completada": true,
+  "fragmentos_en_corpus": 55,
+  "pregunta": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+  "maximo_fragmentos_de_contexto": 18,
+  "proveedor_externo": "Google Gemini",
+  "consultas_de_prueba_enviadas": 0,
+  "requiere_respuesta_del_usuario": true
+}

@@ -225,7 +225,9 @@ Al reutilizar un `idDocumento`, los fragmentos anteriores se reemplazan y los me
 - **Consulta estructurada:** interpreta filtros o comparaciones y consulta directamente PostgreSQL.
 - **Consulta estructurada con análisis documental:** selecciona luchadores en PostgreSQL y limita la recuperación de Qdrant a sus documentos.
 
-`ValidadorRespuestaDocumental` conserva únicamente líneas con referencias existentes. Si no obtiene una síntesis verificable, devuelve los pasajes recuperados en lugar de volver a generar la respuesta.
+Si el modelo devuelve exactamente «No hay información suficiente en los documentos proporcionados.», el servicio conserva ese mensaje y devuelve citas vacías. Para las demás respuestas, `ValidadorRespuestaDocumental` conserva únicamente líneas con referencias existentes. Si la generación está vacía o no queda ninguna línea aceptada, el servicio devuelve los pasajes recuperados en lugar de volver a generar la respuesta. La validación de referencias no comprueba por sí sola el respaldo semántico de las afirmaciones.
+
+La corrección del tratamiento de información insuficiente y sus pruebas locales están registradas en [HU-RAG-02](documentacion/especificaciones/HU-RAG-02-RESPUESTA-SIN-INFORMACION.md).
 
 ## API principal
 

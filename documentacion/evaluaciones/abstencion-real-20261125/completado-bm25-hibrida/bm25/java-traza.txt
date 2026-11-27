@@ -1,0 +1,116 @@
+2026-11-26T02:01:20.174941545Z Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-26T02:01:20.853334229Z 
+2026-11-26T02:01:20.853362985Z   .   ____          _            __ _ _
+2026-11-26T02:01:20.853365119Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-11-26T02:01:20.853366882Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-11-26T02:01:20.853368435Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-11-26T02:01:20.853369978Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-11-26T02:01:20.853371421Z  =========|_|==============|___/=/_/_/_/
+2026-11-26T02:01:20.853372874Z 
+2026-11-26T02:01:20.854204709Z  :: Spring Boot ::                (v3.3.2)
+2026-11-26T02:01:20.854211352Z 
+2026-11-26T02:01:21.004139175Z 2026-11-26T02:01:20.999Z  INFO 1 --- [           main] RegistroRespuesta                        : Starting RegistroRespuesta using Java 17.0.21 with PID 1 (/app/registro started by root in /app)
+2026-11-26T02:01:21.004753220Z 2026-11-26T02:01:21.004Z  INFO 1 --- [           main] RegistroRespuesta                        : No active profile set, falling back to 1 default profile: "default"
+2026-11-26T02:01:22.479226041Z 2026-11-26T02:01:22.478Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-26T02:01:22.535681965Z 2026-11-26T02:01:22.535Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 48 ms. Found 1 JPA repository interface.
+2026-11-26T02:01:23.404354155Z 2026-11-26T02:01:23.403Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-26T02:01:23.419586494Z 2026-11-26T02:01:23.419Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-26T02:01:23.419630980Z 2026-11-26T02:01:23.419Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-11-26T02:01:23.476414840Z 2026-11-26T02:01:23.476Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-26T02:01:23.477328706Z 2026-11-26T02:01:23.477Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2337 ms
+2026-11-26T02:01:23.481451878Z Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-26T02:01:23.921184346Z 2026-11-26T02:01:23.919Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-26T02:01:24.020886533Z 2026-11-26T02:01:24.020Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-11-26T02:01:24.066516555Z 2026-11-26T02:01:24.066Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-26T02:01:24.455517118Z 2026-11-26T02:01:24.455Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-26T02:01:24.493078476Z 2026-11-26T02:01:24.492Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-26T02:01:24.639596992Z 2026-11-26T02:01:24.639Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@39a865c1
+2026-11-26T02:01:24.641652087Z 2026-11-26T02:01:24.641Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-26T02:01:24.682159830Z 2026-11-26T02:01:24.681Z  WARN 1 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-26T02:01:25.783028158Z 2026-11-26T02:01:25.782Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-26T02:01:25.833451368Z 2026-11-26T02:01:25.833Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-26T02:01:26.562729760Z 2026-11-26T02:01:26.562Z  INFO 1 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-26T02:01:27.221404337Z 2026-11-26T02:01:27.220Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-26T02:01:27.773289105Z 2026-11-26T02:01:27.773Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-26T02:01:27.833929589Z 2026-11-26T02:01:27.833Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-26T02:01:27.843238773Z 2026-11-26T02:01:27.843Z  INFO 1 --- [           main] RegistroRespuesta                        : Started RegistroRespuesta in 7.434 seconds (process running for 8.003)
+2026-11-26T02:01:27.936301103Z 2026-11-26T02:01:27.936Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-26T02:01:27.936337523Z 2026-11-26T02:01:27.936Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-26T02:01:27.937137673Z 2026-11-26T02:01:27.937Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-11-26T02:01:28.398255246Z 
+2026-11-26T02:01:28.398282259Z ======================================
+2026-11-26T02:01:28.398285214Z === INICIALIZANDO ALMACÉN DOCUMENTAL ===
+2026-11-26T02:01:28.398288110Z ======================================
+2026-11-26T02:01:28.398971222Z [HTTP] GET http://qdrant:6333/
+2026-11-26T02:01:28.399015378Z [HTTP] Tamaño del cuerpo: 4 caracteres
+2026-11-26T02:01:28.452245292Z [HTTP] 200 correcto (respuesta: 112 caracteres)
+2026-11-26T02:01:28.459018023Z 
+2026-11-26T02:01:28.459025257Z === INICIALIZANDO COLECCIÓN ===
+2026-11-26T02:01:28.459027571Z Nombre: docs_chunks
+2026-11-26T02:01:28.459031860Z URL base: http://qdrant:6333
+2026-11-26T02:01:28.465258609Z [HTTP] PUT http://qdrant:6333/collections/docs_chunks
+2026-11-26T02:01:28.465267537Z [HTTP] Tamaño del cuerpo: 44 caracteres
+2026-11-26T02:01:28.470386944Z [HTTP] ERROR 409 Conflict
+2026-11-26T02:01:28.470394719Z [HTTP] Respuesta: {"status":{"error":"Wrong input: Collection `docs_chunks` already exists!"},"time":0.001194161}
+2026-11-26T02:01:28.470549551Z Error al crear la colección: Qdrant respondió con estado HTTP 409
+2026-11-26T02:01:28.470554530Z La colección ya existía; se verifica su configuración
+2026-11-26T02:01:28.470633599Z [HTTP] GET http://qdrant:6333/collections/docs_chunks
+2026-11-26T02:01:28.470638348Z [HTTP] Tamaño del cuerpo: 4 caracteres
+2026-11-26T02:01:28.518917076Z [HTTP] 200 correcto (respuesta: 1072 caracteres)
+2026-11-26T02:01:28.521314414Z La colección existente es compatible: 384 dimensiones, distancia Cosine
+2026-11-26T02:01:28.522306216Z [HTTP] POST http://qdrant:6333/collections/docs_chunks/points/count?timeout=10
+2026-11-26T02:01:28.522312639Z [HTTP] Tamaño del cuerpo: 62 caracteres
+2026-11-26T02:01:28.531218349Z [HTTP] 200 correcto (respuesta: 55 caracteres)
+2026-11-26T02:01:28.531371747Z === FIN DE INICIALIZACIÓN ===
+2026-11-26T02:01:28.531375715Z 
+2026-11-26T02:01:28.531377429Z ======================================
+2026-11-26T02:01:28.531379042Z 
+2026-11-26T02:01:28.603466389Z 
+2026-11-26T02:01:28.603487349Z ======================================
+2026-11-26T02:01:28.603490415Z === PREGUNTA RECIBIDA ===
+2026-11-26T02:01:28.603492750Z ======================================
+2026-11-26T02:01:28.603649965Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-26T02:01:28.603732536Z K: 18
+2026-11-26T02:01:28.603753406Z 
+2026-11-26T02:01:28.603756042Z ========================================
+2026-11-26T02:01:28.603758246Z === ORQUESTADOR RAG ADAPTATIVO ===
+2026-11-26T02:01:28.603817982Z ========================================
+2026-11-26T02:01:28.603863886Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-26T02:01:28.603929463Z K solicitado: 18
+2026-11-26T02:01:28.603974706Z 
+2026-11-26T02:01:28.603979646Z ======================================
+2026-11-26T02:01:28.603992351Z === CLASIFICANDO CONSULTA ===
+2026-11-26T02:01:28.603994435Z ======================================
+2026-11-26T02:01:28.604132944Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-26T02:01:40.504663325Z Respuesta del LLM para clasificación:
+2026-11-26T02:01:40.504686189Z {"tipo": "SEMANTICA",
+2026-11-26T02:01:40.504689335Z  "razonamiento": "Es una pregunta conceptual sobre una técnica específica, requiriendo comprender el significado del texto sin filtros estructurados, conteos o comparaciones numéricas.",
+2026-11-26T02:01:40.504693343Z  "confianza": 0.95}
+2026-11-26T02:01:40.506565448Z Tipo determinado: SEMANTICA
+2026-11-26T02:01:40.506577761Z Confianza: 0.95
+2026-11-26T02:01:40.506580687Z ======================================
+2026-11-26T02:01:40.506583342Z 
+2026-11-26T02:01:40.506585847Z 
+2026-11-26T02:01:40.506588152Z --- DECISIÓN DE ESTRATEGIA ---
+2026-11-26T02:01:40.506590777Z Tipo de consulta: SEMANTICA
+2026-11-26T02:01:40.506593221Z Razonamiento: Es una pregunta conceptual sobre una técnica específica, requiriendo comprender el significado del texto sin filtros estructurados, conteos o comparaciones numéricas.
+2026-11-26T02:01:40.506830801Z Confianza: 0.95
+2026-11-26T02:01:40.506838375Z -------------------------------
+2026-11-26T02:01:40.507241243Z 
+2026-11-26T02:01:40.507244709Z Ejecutando consulta documental...
+2026-11-26T02:01:40.511403571Z [HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+2026-11-26T02:01:40.511413681Z [HTTP] Tamaño del cuerpo: 183 caracteres
+2026-11-26T02:01:40.516858786Z [HTTP] 200 correcto (respuesta: 15310 caracteres)
+2026-11-26T02:01:40.521753148Z 2026-11-26T02:01:40.519Z  INFO 1 --- [nio-8080-exec-3] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=LEXICA alcance=SIN_RESTRICCION k=18 vectoriales=0 léxicos=18 duplicados=0 seleccionados=18 tiempos=Tiempos[vectorizacionMs=0, vectorialMs=0, lexicoMs=10, totalMs=12]
+2026-11-26T02:01:41.261716451Z 
+2026-11-26T02:01:41.261739966Z ========================================
+2026-11-26T02:01:41.261742952Z === RESPUESTA COMPLETADA ===
+2026-11-26T02:01:41.261745567Z ========================================
+2026-11-26T02:01:41.261747941Z 
+2026-11-26T02:01:41.261750226Z 
+2026-11-26T02:01:41.261752500Z ======================================
+2026-11-26T02:01:41.261754875Z === RESPUESTA GENERADA ===
+2026-11-26T02:01:41.261757219Z ======================================
+2026-11-26T02:01:41.261759534Z 
+
+--- STDERR ---

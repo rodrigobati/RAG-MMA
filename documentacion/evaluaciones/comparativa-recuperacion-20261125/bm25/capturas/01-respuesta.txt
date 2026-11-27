@@ -1,0 +1,3 @@
+{"tipo": "SEMANTICA",
+ "razonamiento": "Es una pregunta de comparación cualitativa sobre estilos y habilidades técnicas (juego de suelo) sin incluir filtros estructurados como fechas, nacionalidades específicas, récords numéricos o conteos.",
+ "confianza": 0.98}

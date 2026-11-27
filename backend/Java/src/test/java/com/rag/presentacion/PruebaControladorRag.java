@@ -1,6 +1,9 @@
 package com.rag.presentacion;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rag.aplicacion.puerto.AlmacenDocumental;
+import com.rag.aplicacion.modelo.ModoRecuperacion;
+import com.rag.dto.RecuperacionConsulta;
 import com.rag.dto.RespuestaConsulta;
 import com.rag.dominio.Luchador;
 import com.rag.error.ExcepcionServicioExterno;
@@ -11,6 +14,8 @@ import com.rag.aplicacion.ServicioIngesta;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -25,6 +30,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -124,6 +130,42 @@ class PruebaControladorRag {
                 .andExpect(status().isOk());
 
         verify(orquestadorConsultas).procesarConsulta("Pregunta válida", 18);
+    }
+
+    @ParameterizedTest
+    @EnumSource(ModoRecuperacion.class)
+    void serializaLaAbstencionConCitasVaciasYElModoEfectivo(ModoRecuperacion modo) throws Exception {
+        String pregunta = "¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?";
+        String mensaje = "No hay información suficiente en los documentos proporcionados.";
+        when(orquestadorConsultas.procesarConsulta(pregunta, 18))
+                .thenReturn(new RespuestaConsulta(mensaje, List.of(), new RecuperacionConsulta(modo, false)));
+
+        simuladorMvc.perform(post("/consultar")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(new ObjectMapper().writeValueAsString(
+                                Map.of("pregunta", pregunta, "k", 18))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.respuesta").value(mensaje))
+                .andExpect(jsonPath("$.citas").isArray())
+                .andExpect(jsonPath("$.citas").isEmpty())
+                .andExpect(jsonPath("$.recuperacion.modo").value(modo.name()))
+                .andExpect(jsonPath("$.recuperacion.degradada").value(false));
+    }
+
+    @Test
+    void mantieneElErrorDeGeminiEnLaConsultaSinPresentarloComoAbstencion() throws Exception {
+        when(orquestadorConsultas.procesarConsulta("Pregunta válida", 6))
+                .thenThrow(new ExcepcionServicioExterno(
+                        "Gemini", "Gemini respondió con estado HTTP 503", 503));
+
+        simuladorMvc.perform(post("/consultar")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"pregunta\":\"Pregunta válida\",\"k\":6}"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.codigo").value("DEPENDENCIA_NO_DISPONIBLE"))
+                .andExpect(jsonPath("$.mensaje").value("Gemini respondió con estado HTTP 503"))
+                .andExpect(jsonPath("$.ruta").value("/consultar"))
+                .andExpect(jsonPath("$.respuesta").doesNotExist());
     }
 
     @Test

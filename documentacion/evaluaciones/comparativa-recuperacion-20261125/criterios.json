@@ -1,0 +1,15 @@
+{
+  "tipo": "Comparación exploratoria de dos casos conocidos; una ejecución por pregunta y modo.",
+  "variable": "Modo de recuperación: VECTORIAL, LEXICA o HIBRIDA.",
+  "controles": "Mismo JAR, runtime, corpus, vectores, modelo y cliente Gemini, instrucciones, parámetros comunes y k final de 18. Misma instrumentación en las tres instancias.",
+  "suelo": [
+    "Comprobar evidencia de grappling y transiciones de Topuria y preferencia por combatir de pie de Pavlovich.",
+    "Distinguir comparación redactada, abstención y devolución de pasajes.",
+    "Contrastar detalles con citas asignadas; separar respaldo del contexto completo y del PDF completo."
+  ],
+  "natacion": "Los cinco documentos revisados no describen una técnica de natación de Pavlovich. Distinguir abstención original, respuesta pública insuficiente, pasajes y contenido sin respaldo.",
+  "medidas": "HTTP, tiempos observados, fuentes representadas, citas y revisión documental. Sin precisión o recall sin etiquetado exhaustivo.",
+  "limites": "Casos ya usados en diagnósticos, sin evaluación independiente ni medición de estabilidad. La generación puede variar con controles iguales; no inferir superioridad general.",
+  "reintentos_automaticos": false,
+  "consultas_programadas": 6
+}

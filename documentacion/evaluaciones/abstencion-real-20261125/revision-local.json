@@ -1,0 +1,48 @@
+{
+  "tipo": "Comprobación local posterior de los artefactos de la prueba real.",
+  "casos_finales": [
+    {
+      "modo": "vectorial",
+      "http": 200,
+      "segundos": 6.5,
+      "fragmentos": 18,
+      "citas": 0,
+      "contexto_igual": true,
+      "interseccion_fragmentos_anteriores": 18,
+      "plantilla_igual": true,
+      "instruccion_completa_igual": true
+    },
+    {
+      "modo": "bm25",
+      "http": 200,
+      "segundos": 12.718,
+      "fragmentos": 18,
+      "citas": 0,
+      "contexto_igual": false,
+      "interseccion_fragmentos_anteriores": 18,
+      "plantilla_igual": true,
+      "instruccion_completa_igual": false
+    },
+    {
+      "modo": "hibrida",
+      "http": 200,
+      "segundos": 12.469,
+      "fragmentos": 18,
+      "citas": 0,
+      "contexto_igual": true,
+      "interseccion_fragmentos_anteriores": 18,
+      "plantilla_igual": true,
+      "instruccion_completa_igual": true
+    }
+  ],
+  "contextos_verificados": 54,
+  "peticiones_publicas_totales": 5,
+  "peticiones_completadas": 3,
+  "fallos_de_preparacion_antes_de_generar": 2,
+  "llamadas_reales_al_modelo": 8,
+  "clasificaciones": 5,
+  "generaciones": 3,
+  "json_revisados_antes_de_este_informe": 64,
+  "controles_de_integridad_correctos": true,
+  "temporales_retirados": 5
+}

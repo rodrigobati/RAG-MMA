@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-11-25T22:59:06.637805-03:00",
+  "modalidad": "bm25",
+  "modo": "LEXICA",
+  "http": 503,
+  "segundos_http": 3.297,
+  "error_transporte": null,
+  "intentos": 1,
+  "fragmentos_contexto": 0,
+  "perfiles_contexto": {},
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "bm25/capturas/01-instruccion.txt",
+      "respuesta": "bm25/capturas/01-respuesta.txt",
+      "instruccion_sha256": "b65c385b678857e44cd054533dfed41ed2467524800ea61b086f2d536e069f23"
+    }
+  ],
+  "salida_original_generador": null,
+  "respuesta_api": null,
+  "citas_api": 0,
+  "recuperacion": null,
+  "contexto_igual_al_anterior": false,
+  "instruccion_generacion_igual_a_anterior": null,
+  "criterio_cumplido": false
+}

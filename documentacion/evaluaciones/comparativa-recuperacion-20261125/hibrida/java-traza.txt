@@ -1,0 +1,193 @@
+2026-11-25T15:48:13.990368362Z Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-25T15:48:14.620501766Z 
+2026-11-25T15:48:14.620527857Z   .   ____          _            __ _ _
+2026-11-25T15:48:14.620529851Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-11-25T15:48:14.620531534Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-11-25T15:48:14.620533037Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-11-25T15:48:14.620534540Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-11-25T15:48:14.620535993Z  =========|_|==============|___/=/_/_/_/
+2026-11-25T15:48:14.620537395Z 
+2026-11-25T15:48:14.621524971Z  :: Spring Boot ::                (v3.3.2)
+2026-11-25T15:48:14.621530011Z 
+2026-11-25T15:48:14.774371084Z 2026-11-25T15:48:14.769Z  INFO 1 --- [           main] RegistroRespuesta                        : Starting RegistroRespuesta using Java 17.0.21 with PID 1 (/app/registro started by root in /app)
+2026-11-25T15:48:14.774903995Z 2026-11-25T15:48:14.774Z  INFO 1 --- [           main] RegistroRespuesta                        : No active profile set, falling back to 1 default profile: "default"
+2026-11-25T15:48:16.217717645Z 2026-11-25T15:48:16.217Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-25T15:48:16.275588355Z 2026-11-25T15:48:16.275Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 49 ms. Found 1 JPA repository interface.
+2026-11-25T15:48:17.151584120Z 2026-11-25T15:48:17.151Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-25T15:48:17.168964140Z 2026-11-25T15:48:17.168Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-25T15:48:17.169009468Z 2026-11-25T15:48:17.168Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-11-25T15:48:17.224457926Z 2026-11-25T15:48:17.224Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-25T15:48:17.225526369Z 2026-11-25T15:48:17.225Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2315 ms
+2026-11-25T15:48:17.230729574Z Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-25T15:48:17.634834088Z 2026-11-25T15:48:17.632Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-25T15:48:17.730840434Z 2026-11-25T15:48:17.730Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-11-25T15:48:17.783362073Z 2026-11-25T15:48:17.783Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-25T15:48:18.166394977Z 2026-11-25T15:48:18.166Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-25T15:48:18.202737727Z 2026-11-25T15:48:18.202Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-25T15:48:18.359393327Z 2026-11-25T15:48:18.359Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6ffc6ea7
+2026-11-25T15:48:18.361712833Z 2026-11-25T15:48:18.361Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-25T15:48:18.399355806Z 2026-11-25T15:48:18.399Z  WARN 1 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-25T15:48:19.471642802Z 2026-11-25T15:48:19.471Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-25T15:48:19.528372556Z 2026-11-25T15:48:19.528Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-25T15:48:20.266225723Z 2026-11-25T15:48:20.265Z  INFO 1 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-25T15:48:20.936182375Z 2026-11-25T15:48:20.935Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-25T15:48:21.494824745Z 2026-11-25T15:48:21.494Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-25T15:48:21.554197516Z 2026-11-25T15:48:21.553Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-25T15:48:21.564202157Z 2026-11-25T15:48:21.563Z  INFO 1 --- [           main] RegistroRespuesta                        : Started RegistroRespuesta in 7.344 seconds (process running for 7.916)
+2026-11-25T15:48:21.764759213Z 2026-11-25T15:48:21.764Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-25T15:48:21.764784432Z 2026-11-25T15:48:21.764Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-25T15:48:21.765577478Z 2026-11-25T15:48:21.765Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-25T15:48:22.193703195Z 
+2026-11-25T15:48:22.193729816Z ======================================
+2026-11-25T15:48:22.193731800Z === INICIALIZANDO ALMACÉN DOCUMENTAL ===
+2026-11-25T15:48:22.193734125Z ======================================
+2026-11-25T15:48:22.194412330Z [HTTP] GET http://qdrant:6333/
+2026-11-25T15:48:22.194470783Z [HTTP] Tamaño del cuerpo: 4 caracteres
+2026-11-25T15:48:22.248462150Z [HTTP] 200 correcto (respuesta: 112 caracteres)
+2026-11-25T15:48:22.255527460Z 
+2026-11-25T15:48:22.255536027Z === INICIALIZANDO COLECCIÓN ===
+2026-11-25T15:48:22.255538572Z Nombre: docs_chunks
+2026-11-25T15:48:22.255540205Z URL base: http://qdrant:6333
+2026-11-25T15:48:22.261904817Z [HTTP] PUT http://qdrant:6333/collections/docs_chunks
+2026-11-25T15:48:22.261917571Z [HTTP] Tamaño del cuerpo: 44 caracteres
+2026-11-25T15:48:22.264807195Z [HTTP] ERROR 409 Conflict
+2026-11-25T15:48:22.264810932Z [HTTP] Respuesta: {"status":{"error":"Wrong input: Collection `docs_chunks` already exists!"},"time":0.000136445}
+2026-11-25T15:48:22.264924172Z Error al crear la colección: Qdrant respondió con estado HTTP 409
+2026-11-25T15:48:22.264929342Z La colección ya existía; se verifica su configuración
+2026-11-25T15:48:22.264992594Z [HTTP] GET http://qdrant:6333/collections/docs_chunks
+2026-11-25T15:48:22.264995260Z [HTTP] Tamaño del cuerpo: 4 caracteres
+2026-11-25T15:48:22.310237661Z [HTTP] 200 correcto (respuesta: 1072 caracteres)
+2026-11-25T15:48:22.312819938Z La colección existente es compatible: 384 dimensiones, distancia Cosine
+2026-11-25T15:48:22.313785335Z [HTTP] POST http://qdrant:6333/collections/docs_chunks/points/count?timeout=10
+2026-11-25T15:48:22.313795715Z [HTTP] Tamaño del cuerpo: 62 caracteres
+2026-11-25T15:48:22.320410827Z [HTTP] 200 correcto (respuesta: 55 caracteres)
+2026-11-25T15:48:22.320566260Z === FIN DE INICIALIZACIÓN ===
+2026-11-25T15:48:22.320569636Z 
+2026-11-25T15:48:22.320571370Z ======================================
+2026-11-25T15:48:22.320573033Z 
+2026-11-25T15:48:22.393921516Z 
+2026-11-25T15:48:22.393963938Z ======================================
+2026-11-25T15:48:22.393966152Z === PREGUNTA RECIBIDA ===
+2026-11-25T15:48:22.393967755Z ======================================
+2026-11-25T15:48:22.394055215Z Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+2026-11-25T15:48:22.394128746Z K: 18
+2026-11-25T15:48:22.394173424Z 
+2026-11-25T15:48:22.394177442Z ========================================
+2026-11-25T15:48:22.394179035Z === ORQUESTADOR RAG ADAPTATIVO ===
+2026-11-25T15:48:22.394180448Z ========================================
+2026-11-25T15:48:22.394214424Z Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+2026-11-25T15:48:22.394224633Z K solicitado: 18
+2026-11-25T15:48:22.394277496Z 
+2026-11-25T15:48:22.394282265Z ======================================
+2026-11-25T15:48:22.394330469Z === CLASIFICANDO CONSULTA ===
+2026-11-25T15:48:22.394333234Z ======================================
+2026-11-25T15:48:22.394337743Z Pregunta: ¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?
+2026-11-25T15:48:23.476375833Z Respuesta del LLM para clasificación:
+2026-11-25T15:48:23.476400250Z {"tipo": "SEMANTICA",
+2026-11-25T15:48:23.476402264Z  "razonamiento": "Es una pregunta de análisis y comparación cualitativa sobre estilos de lucha (juego de suelo) sin restricciones basadas en filtros exactos, números o metadatos estructurados.",
+2026-11-25T15:48:23.476404208Z  "confianza": 0.98}
+2026-11-25T15:48:23.478365120Z Tipo determinado: SEMANTICA
+2026-11-25T15:48:23.478374078Z Confianza: 0.98
+2026-11-25T15:48:23.478375951Z ======================================
+2026-11-25T15:48:23.478377765Z 
+2026-11-25T15:48:23.478396100Z 
+2026-11-25T15:48:23.478401280Z --- DECISIÓN DE ESTRATEGIA ---
+2026-11-25T15:48:23.478403385Z Tipo de consulta: SEMANTICA
+2026-11-25T15:48:23.478428699Z Razonamiento: Es una pregunta de análisis y comparación cualitativa sobre estilos de lucha (juego de suelo) sin restricciones basadas en filtros exactos, números o metadatos estructurados.
+2026-11-25T15:48:23.478752692Z Confianza: 0.98
+2026-11-25T15:48:23.478755377Z -------------------------------
+2026-11-25T15:48:23.479169540Z 
+2026-11-25T15:48:23.479174089Z Ejecutando consulta documental...
+2026-11-25T15:48:23.484174786Z [HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+2026-11-25T15:48:23.484187741Z [HTTP] Tamaño del cuerpo: 189 caracteres
+2026-11-25T15:48:23.487103876Z [HTTP] 200 correcto (respuesta: 25441 caracteres)
+2026-11-25T15:48:23.489760217Z --- Vector semántico único (texto: 74 caracteres) ---
+2026-11-25T15:48:23.489767542Z 
+2026-11-25T15:48:23.489769405Z --- GENERANDO VECTORES SEMÁNTICOS ---
+2026-11-25T15:48:23.489774755Z Textos por procesar: 1
+2026-11-25T15:48:23.491721631Z [HTTP] POST http://servicio-vectores:9000/generar-vectores
+2026-11-25T15:48:23.491724617Z [HTTP] Tamaño del cuerpo: 89 caracteres
+2026-11-25T15:48:23.506961754Z [HTTP] 200 correcto (respuesta: 8073 caracteres)
+2026-11-25T15:48:23.511941259Z Vectores generados: 1
+2026-11-25T15:48:23.512131057Z Dimensiones: 384
+2026-11-25T15:48:23.512135746Z --- FIN DE GENERACIÓN DE VECTORES ---
+2026-11-25T15:48:23.512138251Z 
+2026-11-25T15:48:23.518900339Z [HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+2026-11-25T15:48:23.518915869Z [HTTP] Tamaño del cuerpo: 4752 caracteres
+2026-11-25T15:48:23.521454016Z [HTTP] 200 correcto (respuesta: 24064 caracteres)
+2026-11-25T15:48:23.529518805Z 2026-11-25T15:48:23.528Z  INFO 1 --- [nio-8080-exec-3] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=HIBRIDA alcance=SIN_RESTRICCION k=18 vectoriales=30 léxicos=30 duplicados=19 seleccionados=18 tiempos=Tiempos[vectorizacionMs=22, vectorialMs=10, lexicoMs=9, totalMs=48]
+2026-11-25T15:48:25.195702861Z 
+2026-11-25T15:48:25.195716958Z ========================================
+2026-11-25T15:48:25.195718872Z === RESPUESTA COMPLETADA ===
+2026-11-25T15:48:25.195720324Z ========================================
+2026-11-25T15:48:25.195721707Z 
+2026-11-25T15:48:25.195723070Z 
+2026-11-25T15:48:25.195724362Z ======================================
+2026-11-25T15:48:25.195725725Z === RESPUESTA GENERADA ===
+2026-11-25T15:48:25.195727067Z ======================================
+2026-11-25T15:48:25.195728440Z 
+2026-11-25T15:48:25.908573957Z 
+2026-11-25T15:48:25.908600328Z ======================================
+2026-11-25T15:48:25.908602382Z === PREGUNTA RECIBIDA ===
+2026-11-25T15:48:25.908603975Z ======================================
+2026-11-25T15:48:25.908607502Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-25T15:48:25.908610007Z K: 18
+2026-11-25T15:48:25.908611380Z 
+2026-11-25T15:48:25.908612792Z ========================================
+2026-11-25T15:48:25.908614185Z === ORQUESTADOR RAG ADAPTATIVO ===
+2026-11-25T15:48:25.908615618Z ========================================
+2026-11-25T15:48:25.908617000Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-25T15:48:25.908618493Z K solicitado: 18
+2026-11-25T15:48:25.908621660Z 
+2026-11-25T15:48:25.908623082Z ======================================
+2026-11-25T15:48:25.908624475Z === CLASIFICANDO CONSULTA ===
+2026-11-25T15:48:25.908625848Z ======================================
+2026-11-25T15:48:25.908627240Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-25T15:48:33.321017020Z Respuesta del LLM para clasificación:
+2026-11-25T15:48:33.321037399Z {"tipo": "SEMANTICA",
+2026-11-25T15:48:33.321040796Z  "razonamiento": "Es una pregunta conceptual sobre una técnica específica, requiriendo comprender el significado del texto sin incluir filtros estructurados, fechas, números o agregaciones.",
+2026-11-25T15:48:33.321044784Z  "confianza": 0.95}
+2026-11-25T15:48:33.321312613Z Tipo determinado: SEMANTICA
+2026-11-25T15:48:33.321320238Z Confianza: 0.95
+2026-11-25T15:48:33.321323234Z ======================================
+2026-11-25T15:48:33.321325729Z 
+2026-11-25T15:48:33.321354224Z 
+2026-11-25T15:48:33.321359194Z --- DECISIÓN DE ESTRATEGIA ---
+2026-11-25T15:48:33.321361208Z Tipo de consulta: SEMANTICA
+2026-11-25T15:48:33.321362781Z Razonamiento: Es una pregunta conceptual sobre una técnica específica, requiriendo comprender el significado del texto sin incluir filtros estructurados, fechas, números o agregaciones.
+2026-11-25T15:48:33.321452535Z Confianza: 0.95
+2026-11-25T15:48:33.321454970Z -------------------------------
+2026-11-25T15:48:33.321456543Z 
+2026-11-25T15:48:33.321457925Z Ejecutando consulta documental...
+2026-11-25T15:48:33.321632584Z [HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+2026-11-25T15:48:33.321637243Z [HTTP] Tamaño del cuerpo: 183 caracteres
+2026-11-25T15:48:33.326746649Z [HTTP] 200 correcto (respuesta: 23280 caracteres)
+2026-11-25T15:48:33.327791597Z --- Vector semántico único (texto: 68 caracteres) ---
+2026-11-25T15:48:33.327796606Z 
+2026-11-25T15:48:33.327798460Z --- GENERANDO VECTORES SEMÁNTICOS ---
+2026-11-25T15:48:33.327800043Z Textos por procesar: 1
+2026-11-25T15:48:33.327858557Z [HTTP] POST http://servicio-vectores:9000/generar-vectores
+2026-11-25T15:48:33.327863106Z [HTTP] Tamaño del cuerpo: 83 caracteres
+2026-11-25T15:48:33.340335399Z [HTTP] 200 correcto (respuesta: 8064 caracteres)
+2026-11-25T15:48:33.341373874Z Vectores generados: 1
+2026-11-25T15:48:33.341377712Z Dimensiones: 384
+2026-11-25T15:48:33.341379375Z --- FIN DE GENERACIÓN DE VECTORES ---
+2026-11-25T15:48:33.341381399Z 
+2026-11-25T15:48:33.341720848Z [HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+2026-11-25T15:48:33.341729344Z [HTTP] Tamaño del cuerpo: 4739 caracteres
+2026-11-25T15:48:33.343748631Z [HTTP] 200 correcto (respuesta: 24153 caracteres)
+2026-11-25T15:48:33.345255126Z 2026-11-25T15:48:33.344Z  INFO 1 --- [nio-8080-exec-4] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=HIBRIDA alcance=SIN_RESTRICCION k=18 vectoriales=30 léxicos=27 duplicados=17 seleccionados=18 tiempos=Tiempos[vectorizacionMs=13, vectorialMs=3, lexicoMs=6, totalMs=23]
+2026-11-25T15:48:34.517496328Z 
+2026-11-25T15:48:34.517501138Z ========================================
+2026-11-25T15:48:34.517503252Z === RESPUESTA COMPLETADA ===
+2026-11-25T15:48:34.517504775Z ========================================
+2026-11-25T15:48:34.517506187Z 
+2026-11-25T15:48:34.517507500Z 
+2026-11-25T15:48:34.517508893Z ======================================
+2026-11-25T15:48:34.517510255Z === RESPUESTA GENERADA ===
+2026-11-25T15:48:34.517511598Z ======================================
+2026-11-25T15:48:34.517534833Z 
+
+--- STDERR ---
+2026-11-25T15:48:25.194990429Z La respuesta generada no contiene afirmaciones verificables; se devuelven los pasajes recuperados
+2026-11-25T15:48:34.517098641Z La respuesta generada no contiene afirmaciones verificables; se devuelven los pasajes recuperados

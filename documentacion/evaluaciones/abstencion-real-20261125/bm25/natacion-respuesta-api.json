@@ -1,0 +1,8 @@
+{
+  "marcaTiempo": "2026-11-26T01:59:06.625946506Z",
+  "estado": 503,
+  "error": "Service Unavailable",
+  "codigo": "DEPENDENCIA_NO_DISPONIBLE",
+  "mensaje": "El índice BM25 no está preparado. Ejecute POST /inicializar",
+  "ruta": "/consultar"
+}

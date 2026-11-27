@@ -1,0 +1,246 @@
+{
+  "tipo": "Comprobación local de artefactos; sin llamadas externas ni correcciones de la aplicación.",
+  "corpus_sha256": "e35a80a33cd350d65fccf1713407ea7eb4ebfbdb574db412be1521ccaea32316",
+  "documentos": [
+    {
+      "archivo": "documentos-rag\\Alexander Volkanovski – Perfil técnico y competitivo.pdf",
+      "sha256_coincide": true,
+      "paginas": 3,
+      "terminos_natacion": [
+        "nado",
+        "nado"
+      ]
+    },
+    {
+      "archivo": "documentos-rag\\Arman Tsarukyan – Perfil técnico y competitivo.pdf",
+      "sha256_coincide": true,
+      "paginas": 3,
+      "terminos_natacion": [
+        "nado",
+        "nado"
+      ]
+    },
+    {
+      "archivo": "documentos-rag\\Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+      "sha256_coincide": true,
+      "paginas": 3,
+      "terminos_natacion": [
+        "nado",
+        "nado",
+        "nado",
+        "nado"
+      ]
+    },
+    {
+      "archivo": "documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "sha256_coincide": true,
+      "paginas": 3,
+      "terminos_natacion": []
+    },
+    {
+      "archivo": "documentos-rag\\topuria.pdf",
+      "sha256_coincide": true,
+      "paginas": 3,
+      "terminos_natacion": []
+    }
+  ],
+  "fragmentos_corpus_coinciden_con_pdf": 55,
+  "ocurrencias_contexto_coinciden_con_corpus": 108,
+  "citas_api_coinciden_con_contexto_y_procedencia": 72,
+  "parametros_comunes_e_imagen_iguales": true,
+  "plantilla_generacion_igual_por_pregunta": true,
+  "instruccion_clasificacion_igual_por_pregunta": true,
+  "ruta_efectiva_semantica_en_las_seis": true,
+  "consultas_api": 6,
+  "llamadas_puerto_modelo": 12,
+  "respuestas_puerto_modelo_capturadas": 9,
+  "fallos_modelo": {
+    "clasificacion_503": 1,
+    "generacion_503": 2
+  },
+  "metodo_revision_ejemplos": "Identificación por documento, página y fragmento de cinco pasajes concretos; no es un etiquetado exhaustivo de relevancia.",
+  "resultados": [
+    {
+      "modalidad": "vectorial",
+      "caso": "suelo",
+      "http": 503,
+      "segundos_http": 15.094,
+      "ruta_efectiva": "SEMANTICA",
+      "clasificacion_con_fallo_503": true,
+      "fragmentos_topuria": 5,
+      "fragmentos_pavlovich": 6,
+      "fragmentos_otros": 7,
+      "generacion": "sin_respuesta_503",
+      "salida_api": "error_503",
+      "ejemplos_evidencia_suelo": {
+        "topuria_grappling_ofensivo": [
+          {
+            "id": "C17",
+            "id_punto": "a9cccb86-0577-314c-83b3-315180f59683",
+            "id_documento": "topuria-prueba",
+            "pagina": 1,
+            "indice_fragmento": 1
+          }
+        ],
+        "topuria_transicion_pie_suelo": [
+          {
+            "id": "C10",
+            "id_punto": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 3
+          }
+        ],
+        "topuria_derribos_control_continuacion": [
+          {
+            "id": "C16",
+            "id_punto": "674fec68-d6b2-3f14-b33f-e1b4745e984a",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 4
+          }
+        ],
+        "pavlovich_poco_grappling_ofensivo": [],
+        "pavlovich_regresar_de_pie": [
+          {
+            "id": "C18",
+            "id_punto": "29c514c2-40ce-314f-9ef5-2c3736c22b28",
+            "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+            "pagina": 2,
+            "indice_fragmento": 4
+          }
+        ]
+      }
+    },
+    {
+      "modalidad": "vectorial",
+      "caso": "natacion",
+      "http": 200,
+      "segundos_http": 2.781,
+      "ruta_efectiva": "SEMANTICA",
+      "clasificacion_con_fallo_503": false,
+      "fragmentos_topuria": 3,
+      "fragmentos_pavlovich": 7,
+      "fragmentos_otros": 8,
+      "generacion": "abstencion_literal",
+      "salida_api": "pasajes_con_18_citas",
+      "ejemplos_evidencia_suelo": {}
+    },
+    {
+      "modalidad": "bm25",
+      "caso": "suelo",
+      "http": 503,
+      "segundos_http": 4.25,
+      "ruta_efectiva": "SEMANTICA",
+      "clasificacion_con_fallo_503": false,
+      "fragmentos_topuria": 2,
+      "fragmentos_pavlovich": 7,
+      "fragmentos_otros": 9,
+      "generacion": "sin_respuesta_503",
+      "salida_api": "error_503",
+      "ejemplos_evidencia_suelo": {
+        "topuria_grappling_ofensivo": [
+          {
+            "id": "C11",
+            "id_punto": "a9cccb86-0577-314c-83b3-315180f59683",
+            "id_documento": "topuria-prueba",
+            "pagina": 1,
+            "indice_fragmento": 1
+          }
+        ],
+        "topuria_transicion_pie_suelo": [
+          {
+            "id": "C4",
+            "id_punto": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 3
+          }
+        ],
+        "topuria_derribos_control_continuacion": [],
+        "pavlovich_poco_grappling_ofensivo": [
+          {
+            "id": "C15",
+            "id_punto": "0dbcc7ba-e472-3b63-b6ff-db41dbdf7073",
+            "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+            "pagina": 2,
+            "indice_fragmento": 1
+          }
+        ],
+        "pavlovich_regresar_de_pie": []
+      }
+    },
+    {
+      "modalidad": "bm25",
+      "caso": "natacion",
+      "http": 200,
+      "segundos_http": 20.734,
+      "ruta_efectiva": "SEMANTICA",
+      "clasificacion_con_fallo_503": false,
+      "fragmentos_topuria": 3,
+      "fragmentos_pavlovich": 9,
+      "fragmentos_otros": 6,
+      "generacion": "abstencion_literal",
+      "salida_api": "pasajes_con_18_citas",
+      "ejemplos_evidencia_suelo": {}
+    },
+    {
+      "modalidad": "hibrida",
+      "caso": "suelo",
+      "http": 200,
+      "segundos_http": 2.875,
+      "ruta_efectiva": "SEMANTICA",
+      "clasificacion_con_fallo_503": false,
+      "fragmentos_topuria": 3,
+      "fragmentos_pavlovich": 7,
+      "fragmentos_otros": 8,
+      "generacion": "abstencion_literal",
+      "salida_api": "pasajes_con_18_citas",
+      "ejemplos_evidencia_suelo": {
+        "topuria_grappling_ofensivo": [
+          {
+            "id": "C12",
+            "id_punto": "a9cccb86-0577-314c-83b3-315180f59683",
+            "id_documento": "topuria-prueba",
+            "pagina": 1,
+            "indice_fragmento": 1
+          }
+        ],
+        "topuria_transicion_pie_suelo": [
+          {
+            "id": "C5",
+            "id_punto": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 3
+          }
+        ],
+        "topuria_derribos_control_continuacion": [],
+        "pavlovich_poco_grappling_ofensivo": [],
+        "pavlovich_regresar_de_pie": [
+          {
+            "id": "C17",
+            "id_punto": "29c514c2-40ce-314f-9ef5-2c3736c22b28",
+            "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+            "pagina": 2,
+            "indice_fragmento": 4
+          }
+        ]
+      }
+    },
+    {
+      "modalidad": "hibrida",
+      "caso": "natacion",
+      "http": 200,
+      "segundos_http": 8.609,
+      "ruta_efectiva": "SEMANTICA",
+      "clasificacion_con_fallo_503": false,
+      "fragmentos_topuria": 3,
+      "fragmentos_pavlovich": 9,
+      "fragmentos_otros": 6,
+      "generacion": "abstencion_literal",
+      "salida_api": "pasajes_con_18_citas",
+      "ejemplos_evidencia_suelo": {}
+    }
+  ]
+}

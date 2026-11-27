@@ -1,0 +1,5 @@
+{
+  "fase": "preparacion",
+  "descripcion": "El primer /inicializar devolvió una respuesta HTTP satisfactoria de texto. El auxiliar esperaba JSON y se interrumpió antes de /consultar. Se corrigió únicamente el lector de respuestas del auxiliar y se repitió la inicialización idempotente.",
+  "consultas_al_modelo_antes_de_recuperar": 0
+}

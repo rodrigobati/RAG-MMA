@@ -1,0 +1,199 @@
+{
+  "tipo": "Comprobación local de artefactos y revisión textual del asistente; sin llamadas a un modelo juez.",
+  "revision_humana_pendiente": true,
+  "casos": [
+    {
+      "modo": "vectorial",
+      "http": 200,
+      "segundos_http": 5.891,
+      "fragmentos_contexto": 18,
+      "citas_api": 4,
+      "tipo_salida": "sintesis_filtrada",
+      "contexto_igual_a_corrida_previa": true,
+      "lineas_publicas": 3
+    },
+    {
+      "modo": "bm25",
+      "http": 200,
+      "segundos_http": 9.985,
+      "fragmentos_contexto": 18,
+      "citas_api": 3,
+      "tipo_salida": "sintesis_filtrada",
+      "contexto_igual_a_corrida_previa": true,
+      "lineas_publicas": 2
+    },
+    {
+      "modo": "hibrida",
+      "http": 200,
+      "segundos_http": 2.031,
+      "fragmentos_contexto": 18,
+      "citas_api": 0,
+      "tipo_salida": "abstencion",
+      "contexto_igual_a_corrida_previa": false,
+      "lineas_publicas": 1
+    }
+  ],
+  "contextos_comprobados": 54,
+  "citas_publicas_comprobadas": 7,
+  "clasificaciones": 3,
+  "generaciones": 3,
+  "plantilla_comun_identica": true,
+  "revision_por_linea": {
+    "vectorial": [
+      {
+        "linea": 1,
+        "citas": [
+          "C10",
+          "C17"
+        ],
+        "evaluacion": "Respaldo textual en las citas asignadas: C17 describe el grappling ofensivo especializado y C10 la transición fluida y agresiva de pie a suelo.",
+        "texto_publico": "- Topuria cuenta con un grappling ofensivo altamente especializado y una transición de pie a suelo fluida y agresiva. [C10][C17]",
+        "fuentes": [
+          {
+            "id": "C10",
+            "id_punto": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 3,
+            "texto": "rol ni precisión \ndesde temprano, puede verse obligado a perseguir intercambios donde sus ventajas \ndisminuyen. \n7. Análisis técnico general \nEn striking, Topuria se mueve en líneas cortas, combinando desplazamientos eficientes con \ngolpes tensos que salen de la guardia sin preparación visible. Su mano derecha es su \nherramienta principal, pero su gancho izquierdo y sus uppercuts cortos cumplen la función \nde castigar entradas desordenadas. En grappling, su transición de pie a suelo es fluida y \nagresiva: conecta golpes duros que obligan al rival a defenderse alto, y desde allí toma \nángulos p"
+          },
+          {
+            "id": "C17",
+            "id_punto": "a9cccb86-0577-314c-83b3-315180f59683",
+            "id_documento": "topuria-prueba",
+            "pagina": 1,
+            "indice_fragmento": 1,
+            "texto": "Ilia Topuria – Perfil técnico y competitivo \nFecha de nacimiento: 1997-07-21 \n1. Introducción general \nIlia Topuria es un peleador cuya identidad competitiva se define por una combinación poco \ncomún de potencia en corta distancia, control técnico preciso y un grappling ofensivo \naltamente especializado. Compite en la división de peso pluma, donde destaca por su \ncapacidad para desactivar sistemas defensivos mediante presión calculada, golpes limpios \ny transiciones rápidas hacia posiciones de control o intentos de finalización. Su estilo se \nsostiene en una ecuación de anticipación, disciplin"
+          }
+        ]
+      },
+      {
+        "linea": 2,
+        "citas": [
+          "C10",
+          "C16"
+        ],
+        "evaluacion": "Respaldo textual conjunto: C10 describe los golpes y la defensa alta; C16 contiene la continuación sobre ángulos para derribos con control inmediato. La respuesta cita ambos fragmentos.",
+        "texto_publico": "- Topuria conecta golpes duros que obligan al rival a defenderse alto para desde allí tomar ángulos y realizar derribos con control inmediato. [C10][C16]",
+        "fuentes": [
+          {
+            "id": "C10",
+            "id_punto": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 3,
+            "texto": "rol ni precisión \ndesde temprano, puede verse obligado a perseguir intercambios donde sus ventajas \ndisminuyen. \n7. Análisis técnico general \nEn striking, Topuria se mueve en líneas cortas, combinando desplazamientos eficientes con \ngolpes tensos que salen de la guardia sin preparación visible. Su mano derecha es su \nherramienta principal, pero su gancho izquierdo y sus uppercuts cortos cumplen la función \nde castigar entradas desordenadas. En grappling, su transición de pie a suelo es fluida y \nagresiva: conecta golpes duros que obligan al rival a defenderse alto, y desde allí toma \nángulos p"
+          },
+          {
+            "id": "C16",
+            "id_punto": "674fec68-d6b2-3f14-b33f-e1b4745e984a",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 4,
+            "texto": "al a defenderse alto, y desde allí toma \nángulos para derribos con control inmediato. Su IQ de pelea es elevado; identifica patrones \ndel oponente con rapidez y ajusta la pelea de manera incremental. \n8. Rivalidades significativas y matchups relevantes \nFrente a peleadores de alto volumen como Max Holloway, el reto estaría en gestionar el \nritmo y la distancia sin ceder espacio táctico. Contra especialistas en anti-wrestling como \nVolkanovski, su capacidad de cerrar distancia sería decisiva. En escenarios hipotéticos \ncontra grapplers explosivos como Tsarukyan o Makhachev, su defensa inicial s"
+          }
+        ]
+      },
+      {
+        "linea": 3,
+        "citas": [
+          "C18"
+        ],
+        "evaluacion": "Respaldo textual en C18: el perfil dice que no utiliza grappling ofensivo y que busca regresar de pie para mantener su striking. Se evalúa fidelidad al pasaje, no verdad deportiva externa.",
+        "texto_publico": "- Pavlovich no utiliza el grappling de forma ofensiva y su intención técnica es siempre regresar a pie para mantener la pelea en su área de striking. [C18]",
+        "fuentes": [
+          {
+            "id": "C18",
+            "id_punto": "29c514c2-40ce-314f-9ef5-2c3736c22b28",
+            "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+            "pagina": 2,
+            "indice_fragmento": 4,
+            "texto": "nsa suele \nbasarse en distancia, guardia alta y retrocesos cortos, intentando mantener los intercambios \nen el rango donde su potencia puede surgir. Aunque no utiliza grappling de forma ofensiva, \nsu intención técnica es siempre regresar a pie y mantener la pelea en el espacio donde su \nstriking domina. \n8. Rivalidades significativas y matchups relevantes \nContra grapplers dominantes como Khabib Nurmagomedov en escenarios hipotéticos de \npeso equivalente o ajustado, su vulnerabilidad principal estaría en la defensa del clinch y del \nderribo. Frente a strikers técnicos como Alex Pereira, la pel"
+          }
+        ]
+      }
+    ],
+    "bm25": [
+      {
+        "linea": 1,
+        "citas": [
+          "C4",
+          "C11"
+        ],
+        "evaluacion": "Respaldo textual conjunto: C4 describe la transición fluida y agresiva; C11 describe grappling ofensivo especializado y transiciones hacia control o finalización.",
+        "texto_publico": "- Ilia Topuria cuenta con un grappling ofensivo altamente especializado que incluye transiciones fluidas y agresivas de pie a suelo para buscar control o finalización. [C4][C11]",
+        "fuentes": [
+          {
+            "id": "C4",
+            "id_punto": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+            "id_documento": "topuria-prueba",
+            "pagina": 2,
+            "indice_fragmento": 3,
+            "texto": "rol ni precisión \ndesde temprano, puede verse obligado a perseguir intercambios donde sus ventajas \ndisminuyen. \n7. Análisis técnico general \nEn striking, Topuria se mueve en líneas cortas, combinando desplazamientos eficientes con \ngolpes tensos que salen de la guardia sin preparación visible. Su mano derecha es su \nherramienta principal, pero su gancho izquierdo y sus uppercuts cortos cumplen la función \nde castigar entradas desordenadas. En grappling, su transición de pie a suelo es fluida y \nagresiva: conecta golpes duros que obligan al rival a defenderse alto, y desde allí toma \nángulos p"
+          },
+          {
+            "id": "C11",
+            "id_punto": "a9cccb86-0577-314c-83b3-315180f59683",
+            "id_documento": "topuria-prueba",
+            "pagina": 1,
+            "indice_fragmento": 1,
+            "texto": "Ilia Topuria – Perfil técnico y competitivo \nFecha de nacimiento: 1997-07-21 \n1. Introducción general \nIlia Topuria es un peleador cuya identidad competitiva se define por una combinación poco \ncomún de potencia en corta distancia, control técnico preciso y un grappling ofensivo \naltamente especializado. Compite en la división de peso pluma, donde destaca por su \ncapacidad para desactivar sistemas defensivos mediante presión calculada, golpes limpios \ny transiciones rápidas hacia posiciones de control o intentos de finalización. Su estilo se \nsostiene en una ecuación de anticipación, disciplin"
+          }
+        ]
+      },
+      {
+        "linea": 2,
+        "citas": [
+          "C15"
+        ],
+        "evaluacion": "Respaldo textual en C15: rara vez utiliza grappling ofensivo y prioriza la distancia donde su striking puede decidir.",
+        "texto_publico": "- Sergei Pavlovich rara vez utiliza grappling ofensivo y prioriza mantener las peleas en distancia para decidir mediante su striking. [C15]",
+        "fuentes": [
+          {
+            "id": "C15",
+            "id_punto": "0dbcc7ba-e472-3b63-b6ff-db41dbdf7073",
+            "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+            "pagina": 2,
+            "indice_fragmento": 1,
+            "texto": "sin exponerse tanto como otros peleadores explosivos. Aunque rara vez utiliza grappling \nofensivo, su defensa en pie es razonable, priorizando mantener peleas en distancia donde \nsu striking puede decidir. \n5. Fortalezas tácticas \nSu principal fortaleza táctica es el impacto inmediato. Pavlovich convierte el primer minuto \nde pelea en un territorio extremadamente peligroso para cualquier oponente. Su presión \nobliga a retroceder, y cuando el rival retrocede sin control, sus golpes lineales encuentran \nblancos limpios. La combinación de jab potente y manos explosivas lo hace particularmente \nef"
+          }
+        ]
+      }
+    ],
+    "hibrida": []
+  },
+  "hibrida": {
+    "salida": "Abstención literal, sin comparación ni citas.",
+    "evidencia_en_contexto_para_contraste_basico": [
+      {
+        "id": "C5",
+        "id_punto": "15d4dfc4-3e9e-365a-97b6-588bc7429f24",
+        "id_documento": "topuria-prueba",
+        "nombre_fuente": "topuria.pdf",
+        "pagina": 2,
+        "indice_fragmento": 3,
+        "texto": "rol ni precisión \ndesde temprano, puede verse obligado a perseguir intercambios donde sus ventajas \ndisminuyen. \n7. Análisis técnico general \nEn striking, Topuria se mueve en líneas cortas, combinando desplazamientos eficientes con \ngolpes tensos que salen de la guardia sin preparación visible. Su mano derecha es su \nherramienta principal, pero su gancho izquierdo y sus uppercuts cortos cumplen la función \nde castigar entradas desordenadas. En grappling, su transición de pie a suelo es fluida y \nagresiva: conecta golpes duros que obligan al rival a defenderse alto, y desde allí toma \nángulos p"
+      },
+      {
+        "id": "C12",
+        "id_punto": "a9cccb86-0577-314c-83b3-315180f59683",
+        "id_documento": "topuria-prueba",
+        "nombre_fuente": "topuria.pdf",
+        "pagina": 1,
+        "indice_fragmento": 1,
+        "texto": "Ilia Topuria – Perfil técnico y competitivo \nFecha de nacimiento: 1997-07-21 \n1. Introducción general \nIlia Topuria es un peleador cuya identidad competitiva se define por una combinación poco \ncomún de potencia en corta distancia, control técnico preciso y un grappling ofensivo \naltamente especializado. Compite en la división de peso pluma, donde destaca por su \ncapacidad para desactivar sistemas defensivos mediante presión calculada, golpes limpios \ny transiciones rápidas hacia posiciones de control o intentos de finalización. Su estilo se \nsostiene en una ecuación de anticipación, disciplin"
+      },
+      {
+        "id": "C17",
+        "id_punto": "29c514c2-40ce-314f-9ef5-2c3736c22b28",
+        "id_documento": "sergei-pavlovich-perfil-tecnico-y-competitivo",
+        "nombre_fuente": "Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+        "pagina": 2,
+        "indice_fragmento": 4,
+        "texto": "nsa suele \nbasarse en distancia, guardia alta y retrocesos cortos, intentando mantener los intercambios \nen el rango donde su potencia puede surgir. Aunque no utiliza grappling de forma ofensiva, \nsu intención técnica es siempre regresar a pie y mantener la pelea en el espacio donde su \nstriking domina. \n8. Rivalidades significativas y matchups relevantes \nContra grapplers dominantes como Khabib Nurmagomedov en escenarios hipotéticos de \npeso equivalente o ajustado, su vulnerabilidad principal estaría en la defensa del clinch y del \nderribo. Frente a strikers técnicos como Alex Pereira, la pel"
+      }
+    ],
+    "observacion_del_asistente": "El contexto contiene grappling ofensivo y transiciones de Topuria y preferencia de Pavlovich por regresar de pie. La respuesta no aprovechó esos pasajes para ofrecer la comparación básica prevista. La causa de la abstención no se determinó."
+  },
+  "limites": "La correspondencia con pasajes no prueba verdad deportiva externa ni calidad global. Una ejecución por método no permite elegir un ganador general ni medir estabilidad."
+}

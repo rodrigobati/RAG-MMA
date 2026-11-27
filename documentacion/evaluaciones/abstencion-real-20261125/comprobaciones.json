@@ -1,0 +1,28 @@
+{
+  "corpus_sin_cambios": true,
+  "perfiles_sin_cambios": true,
+  "esquema_payload_sin_cambios": true,
+  "configuracion_habitual_conservada": true,
+  "api_habitual_saludable": true,
+  "jar_habitual_actualizado": true,
+  "fuentes_sin_cambios": true,
+  "consultas_registradas": 3,
+  "temporales": [
+    {
+      "id": "fdd2fe6ca9c94b6733308c153730e947ed0c8f1ef8ae1f26568288f0761b86a2",
+      "nombre": "rag-mma-abstencion-real-20261125-vectorial",
+      "retirado": true
+    },
+    {
+      "id": "24d138ad613e95fcead0286bc5e998020bfd522884b9b85ef94ab0fb39f993e2",
+      "nombre": "rag-mma-abstencion-real-20261125-bm25",
+      "retirado": true
+    },
+    {
+      "id": "3e817f4a971b7eeb67a2a5f694a2a490146d4562d1707c0398034cea86e94b84",
+      "nombre": "rag-mma-abstencion-real-20261125-hibrida",
+      "retirado": true
+    }
+  ],
+  "sin_secretos_en_archivos": true
+}

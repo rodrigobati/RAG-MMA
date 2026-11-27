@@ -1,0 +1,23 @@
+{
+  "tipo_comprobacion": "Referencias disponibles y formato; sin evaluación semántica",
+  "abstencion_literal": false,
+  "cantidad_referencias_disponibles": 18,
+  "verificable_segun_codigo": true,
+  "texto_aceptado": "- Ilia Topuria cuenta con un grappling ofensivo altamente especializado que incluye transiciones fluidas y agresivas de pie a suelo para buscar control o finalización. [C4][C11]\n- Sergei Pavlovich rara vez utiliza grappling ofensivo y prioriza mantener las peleas en distancia para decidir mediante su striking. [C15]",
+  "referencias_aceptadas": [
+    "C4",
+    "C11",
+    "C15"
+  ],
+  "salida_validacion_coincide_con_api": true,
+  "lineas": [
+    {
+      "texto": "Ilia Topuria cuenta con un grappling ofensivo altamente especializado que incluye transiciones fluidas y agresivas de pie a suelo para buscar control o finalización [C4][C11].",
+      "aceptada_por_validacion": true
+    },
+    {
+      "texto": "Sergei Pavlovich rara vez utiliza grappling ofensivo y prioriza mantener las peleas en distancia para decidir mediante su striking [C15].",
+      "aceptada_por_validacion": true
+    }
+  ]
+}

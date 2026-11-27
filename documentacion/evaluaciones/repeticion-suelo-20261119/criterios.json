@@ -1,0 +1,13 @@
+{
+  "decision": "Comprobar si la API actual entrega una comparación respaldada por sus citas para esta pregunta.",
+  "alcance": "Una consulta; sin nueva ingesta, cambios de parámetros, modelo o código, ni diapositivas.",
+  "criterios": [
+    "Distinguir una comparación redactada de una abstención o una devolución alternativa de pasajes.",
+    "Identificar las afirmaciones sobre Topuria y Pavlovich.",
+    "Contrastar cada afirmación con sus citas y con la página fuente del PDF.",
+    "Conservar el texto original y registrar datos añadidos, cortes u omisiones.",
+    "No inferir calidad general, estabilidad ni mejoras causales a partir de una ejecución."
+  ],
+  "sin_reintentos_automaticos": true,
+  "nota_comparacion": "El contenedor actual está configurado en VECTORIAL; el ejemplo guardado del 17 de noviembre usa HIBRIDA. Se preserva la configuración actual y no se trata la repetición como un control idéntico."
+}

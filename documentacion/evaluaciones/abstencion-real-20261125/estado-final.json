@@ -1,0 +1,10 @@
+{
+  "api_habitual": "http://localhost:8080",
+  "estado": "running",
+  "salud_docker": "healthy",
+  "modo": "VECTORIAL",
+  "jar_sha256": "c483241561cbc1bc9439887504c8c0d66a0aa6524ee1bd7d787eb0ea2b92ac53",
+  "temporales_de_esta_prueba_retirados": true,
+  "registros_sin_secretos": true,
+  "consultas_adicionales_al_modelo_en_este_control": 0
+}

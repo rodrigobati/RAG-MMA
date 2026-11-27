@@ -1,0 +1,39 @@
+{
+  "fecha": "2026-11-26T16:34:05.060598-03:00",
+  "modalidad": "hibrida",
+  "modo": "HIBRIDA",
+  "http": 200,
+  "segundos_http": 2.031,
+  "error_transporte": null,
+  "intentos": 1,
+  "fragmentos_contexto": 18,
+  "perfiles_contexto": {
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 6,
+    "topuria-prueba": 3,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+  },
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "hibrida/capturas/01-instruccion.txt",
+      "respuesta": "hibrida/capturas/01-respuesta.txt",
+      "instruccion_sha256": "aea3d9e1a267f7938dacd26b5aa87c33ea0f97cb65a2d1341645cdea91d628b1"
+    },
+    {
+      "tipo": "generacion",
+      "instruccion": "hibrida/capturas/02-instruccion.txt",
+      "respuesta": "hibrida/capturas/02-respuesta.txt",
+      "instruccion_sha256": "23a2d62d5bf4d3d0319533b0c4d539a9e2e57d5033cdcd4d398ed255ca895a27"
+    }
+  ],
+  "salida_original_generador": "No hay información suficiente en los documentos proporcionados.",
+  "respuesta_api": "No hay información suficiente en los documentos proporcionados.",
+  "citas_api": 0,
+  "recuperacion": {
+    "modo": "HIBRIDA",
+    "degradada": false
+  },
+  "tipo_salida": "abstencion"
+}

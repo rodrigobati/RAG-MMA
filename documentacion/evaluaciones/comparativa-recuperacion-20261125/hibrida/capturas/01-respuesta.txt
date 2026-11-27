@@ -1,0 +1,3 @@
+{"tipo": "SEMANTICA",
+ "razonamiento": "Es una pregunta de análisis y comparación cualitativa sobre estilos de lucha (juego de suelo) sin restricciones basadas en filtros exactos, números o metadatos estructurados.",
+ "confianza": 0.98}

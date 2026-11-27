@@ -1,0 +1,9 @@
+{
+  "autorizacion_explicita": true,
+  "pregunta_presentada_al_usuario": "¿Autorizás enviar a Google Gemini la pregunta y hasta 18 fragmentos de los perfiles de MMA para esta única prueba?",
+  "respuesta_del_usuario": "si, explicame de que tratan los llamados fragmentos",
+  "explicacion_entregada_antes_de_ejecutar": "Los fragmentos son pequeños trozos de texto de los PDF. El sistema selecciona los relacionados con la pregunta y conserva el nombre del documento y la página de origen.",
+  "destino": "Google Gemini",
+  "alcance": "Una consulta sobre el juego de suelo de Topuria y Pavlovich, con hasta 18 fragmentos recuperados del corpus de MMA y la configuración existente. Guardar la respuesta y revisar su respaldo documental.",
+  "sin_reintentos_automaticos": true
+}

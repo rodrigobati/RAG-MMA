@@ -1,0 +1,12 @@
+{
+  "esperado": "Con generación literal de información insuficiente, HTTP 200 con el mismo mensaje, citas vacías y modo efectivo no degradado.",
+  "comprobar": [
+    "Fragmentos capturados iguales al corpus",
+    "Salida original del generador",
+    "Respuesta pública",
+    "Mismo prompt y contexto que la corrida previa cuando coincidan",
+    "Corpus, perfiles e índices conservados",
+    "JAR habitual actualizado y API saludable"
+  ],
+  "limites": "Una pregunta conocida y una ejecución por modo; no mide calidad global ni estabilidad. Un error del proveedor no se interpreta como fallo de abstención."
+}

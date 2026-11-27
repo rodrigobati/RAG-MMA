@@ -1,0 +1,8 @@
+{
+  "fase": "Arranque previo a las consultas",
+  "error": "RemoteDisconnected al consultar salud antes de que la instancia estuviera lista.",
+  "consultas_enviadas": 0,
+  "capturas_llm": 0,
+  "ajuste": "Se trata ConnectionError como un estado transitorio durante la espera de salud; no se cambió la aplicación.",
+  "registros_anteriores": "arranque-interrumpido-01/"
+}

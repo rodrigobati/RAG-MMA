@@ -1,0 +1,8 @@
+{
+  "autorizacion_explicita_posterior_a_la_explicacion": true,
+  "pregunta_presentada": "Con esta explicación, ¿confirmás enviar a Google Gemini tu pregunta y hasta 18 de esos fragmentos para esta única prueba?",
+  "respuesta_del_usuario": "si, ¿lo hiciste?",
+  "explicacion_previa": "Los fragmentos son pequeños trozos de texto de los PDF, por ejemplo un párrafo sobre cómo pelea Topuria. Conservan el nombre del archivo y la página para comprobar la respuesta.",
+  "destino": "Google Gemini",
+  "alcance": "Una consulta sobre el juego de suelo de Topuria y Pavlovich, enviando la pregunta y hasta 18 fragmentos de los perfiles de MMA. Guardar y revisar la respuesta, sin reintentos automáticos ni cambios de documentos o configuración."
+}

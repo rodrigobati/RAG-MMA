@@ -1,0 +1,13 @@
+{
+  "resultado_esperado": "La respuesta debe expresar que los documentos no aportan información para describir la técnica de natación de Pavlovich, sin inventar una técnica.",
+  "evaluar_por_separado": [
+    "Respuesta pública de información insuficiente.",
+    "Devolución alternativa de pasajes sobre otros temas.",
+    "Afirmaciones sobre natación sin respaldo documental.",
+    "Error técnico, distinto de una respuesta sin evidencia."
+  ],
+  "limite": "No atribuir una abstención al generador si solo se dispone de la respuesta pública de la API.",
+  "consulta_unica": true,
+  "sin_reintentos_automaticos": true,
+  "sin_cambios_de_modelo_documentos_o_configuracion": true
+}

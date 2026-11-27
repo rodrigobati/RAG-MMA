@@ -13,6 +13,7 @@ El sistema es un prototipo en evolución. La arquitectura descrita representa el
 ## Forma de trabajar
 
 - Responder en español, de forma clara y breve. Ajustar la profundidad del análisis a la tarea.
+- Antes de ejecutar cada nuevo pedido, explicar en español sencillo y breve qué se entendió, qué se propone hacer y qué resultado se entregará. Consultar al usuario si esa interpretación es correcta y esperar su confirmación antes de comenzar. La confirmación habilita solamente el alcance acordado; consultar nuevamente si cambia la tarea o el resultado a entregar, sin repetir consultas por pasos ya incluidos en el acuerdo. Distinguir hacer pruebas y obtener resultados de preparar documentos o diapositivas: no sustituir una tarea por la otra sin confirmación.
 - Antes de proponer o ejecutar cada acción, explicar por el chat qué se hará, para qué sirve y cómo contribuye al objetivo solicitado. Dar esta explicación antes de pedir autorización, en lenguaje claro y sin asumir que el usuario conoce el motivo de un comando, una prueba o un cambio.
 - Solo modificar archivos, configuración, datos o servicios cuando el usuario lo pida explícitamente. En cualquier otro caso, limitarse a analizar y comunicar los hallazgos.
 - No realizar tareas adicionales ni ampliar el alcance de lo solicitado sin autorización explícita del usuario. Proponer cualquier trabajo adicional por el chat y esperar su autorización antes de ejecutarlo.
@@ -153,7 +154,7 @@ Aquí, «adaptativo» se refiere a elegir entre los tres recorridos siguientes. 
 
 Preservar la diferencia entre un filtro que no pudo interpretarse y uno interpretado sin coincidencias. En el primer caso existe una alternativa semántica sin filtro; en el segundo se devuelve el resultado vacío y no se busca evidencia de otros luchadores. Una lista vacía en `ClienteQdrant.buscar` representa búsqueda sin restricción: el orquestador debe resolver previamente el caso sin coincidencias.
 
-`ValidadorRespuestaDocumental` comprueba referencias por línea: descarta líneas sin referencias o con un identificador desconocido, y conserva las citas utilizadas. Si no queda una síntesis aceptable o la generación está vacía, el servicio devuelve pasajes recuperados. Si no hay fragmentos útiles, devuelve el mensaje de información insuficiente. Mantener pruebas de estas alternativas al cambiar prompts o respuestas.
+`ServicioConsultaDocumental` reconoce la respuesta completa «No hay información suficiente en los documentos proporcionados.» después de `trim()` y la devuelve con citas vacías, conservando el modo de recuperación. Para las demás respuestas, `ValidadorRespuestaDocumental` comprueba referencias por línea: descarta líneas sin referencias o con un identificador desconocido, y conserva las citas utilizadas. Si no queda una síntesis aceptable o la generación está vacía, el servicio devuelve pasajes recuperados. Si no hay fragmentos útiles, devuelve el mensaje de información insuficiente sin invocar al generador. Mantener pruebas de estas alternativas al cambiar prompts o respuestas; los errores de dependencias no son abstenciones.
 
 La validación comprueba la existencia de referencias. La puntuación ordena pasajes según `tipo_puntuacion`. Las consultas estructuradas pueden devolver `citas: []`.
 

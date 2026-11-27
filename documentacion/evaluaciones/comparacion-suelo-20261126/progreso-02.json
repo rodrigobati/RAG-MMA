@@ -1,0 +1,80 @@
+[
+  {
+    "fecha": "2026-11-26T16:33:29.644151-03:00",
+    "modalidad": "vectorial",
+    "modo": "VECTORIAL",
+    "http": 200,
+    "segundos_http": 5.891,
+    "error_transporte": null,
+    "intentos": 1,
+    "fragmentos_contexto": 18,
+    "perfiles_contexto": {
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 6,
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+      "topuria-prueba": 5,
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+    },
+    "llamadas_modelo": [
+      {
+        "tipo": "clasificacion",
+        "instruccion": "vectorial/capturas/01-instruccion.txt",
+        "respuesta": "vectorial/capturas/01-respuesta.txt",
+        "instruccion_sha256": "aea3d9e1a267f7938dacd26b5aa87c33ea0f97cb65a2d1341645cdea91d628b1"
+      },
+      {
+        "tipo": "generacion",
+        "instruccion": "vectorial/capturas/02-instruccion.txt",
+        "respuesta": "vectorial/capturas/02-respuesta.txt",
+        "instruccion_sha256": "0502551bc02deedba9272f8cd7f3fdb47548842562dfb4b6dfcaad5276176310"
+      }
+    ],
+    "salida_original_generador": "Topuria cuenta con un grappling ofensivo altamente especializado y una transición de pie a suelo fluida y agresiva [C10][C17].\nTopuria conecta golpes duros que obligan al rival a defenderse alto para desde allí tomar ángulos y realizar derribos con control inmediato [C10][C16].\nPavlovich no utiliza el grappling de forma ofensiva y su intención técnica es siempre regresar a pie para mantener la pelea en su área de striking [C18].",
+    "respuesta_api": "- Topuria cuenta con un grappling ofensivo altamente especializado y una transición de pie a suelo fluida y agresiva. [C10][C17]\n- Topuria conecta golpes duros que obligan al rival a defenderse alto para desde allí tomar ángulos y realizar derribos con control inmediato. [C10][C16]\n- Pavlovich no utiliza el grappling de forma ofensiva y su intención técnica es siempre regresar a pie para mantener la pelea en su área de striking. [C18]",
+    "citas_api": 4,
+    "recuperacion": {
+      "modo": "VECTORIAL",
+      "degradada": false
+    },
+    "tipo_salida": "sintesis_filtrada"
+  },
+  {
+    "fecha": "2026-11-26T16:33:51.388133-03:00",
+    "modalidad": "bm25",
+    "modo": "LEXICA",
+    "http": 200,
+    "segundos_http": 9.985,
+    "error_transporte": null,
+    "intentos": 1,
+    "fragmentos_contexto": 18,
+    "perfiles_contexto": {
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+      "topuria-prueba": 2,
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 2
+    },
+    "llamadas_modelo": [
+      {
+        "tipo": "clasificacion",
+        "instruccion": "bm25/capturas/01-instruccion.txt",
+        "respuesta": "bm25/capturas/01-respuesta.txt",
+        "instruccion_sha256": "aea3d9e1a267f7938dacd26b5aa87c33ea0f97cb65a2d1341645cdea91d628b1"
+      },
+      {
+        "tipo": "generacion",
+        "instruccion": "bm25/capturas/02-instruccion.txt",
+        "respuesta": "bm25/capturas/02-respuesta.txt",
+        "instruccion_sha256": "95697586e2f9a4bfb85f10d7b252f5648a84c5c5ec428885dfc111cea422c4fe"
+      }
+    ],
+    "salida_original_generador": "Ilia Topuria cuenta con un grappling ofensivo altamente especializado que incluye transiciones fluidas y agresivas de pie a suelo para buscar control o finalización [C4][C11].\nSergei Pavlovich rara vez utiliza grappling ofensivo y prioriza mantener las peleas en distancia para decidir mediante su striking [C15].",
+    "respuesta_api": "- Ilia Topuria cuenta con un grappling ofensivo altamente especializado que incluye transiciones fluidas y agresivas de pie a suelo para buscar control o finalización. [C4][C11]\n- Sergei Pavlovich rara vez utiliza grappling ofensivo y prioriza mantener las peleas en distancia para decidir mediante su striking. [C15]",
+    "citas_api": 3,
+    "recuperacion": {
+      "modo": "LEXICA",
+      "degradada": false
+    },
+    "tipo_salida": "sintesis_filtrada"
+  }
+]

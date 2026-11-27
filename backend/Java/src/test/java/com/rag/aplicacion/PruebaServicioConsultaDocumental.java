@@ -11,9 +11,13 @@ import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.aplicacion.puerto.GeneradorVectores;
 import com.rag.aplicacion.puerto.ModeloLenguaje;
 import com.rag.dto.RespuestaConsulta;
+import com.rag.error.ExcepcionServicioExterno;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -23,6 +27,8 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -30,11 +36,14 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class PruebaServicioConsultaDocumental {
 
+    private static final String RESPUESTA_INSUFICIENTE =
+            "No hay información suficiente en los documentos proporcionados.";
     private static final String FORTALEZA_TOPURIA =
             "La principal fortaleza táctica de Ilia Topuria es la capacidad "
                     + "de castigar errores mínimos.";
@@ -88,11 +97,12 @@ class PruebaServicioConsultaDocumental {
         assertTrue(instruccion.getValue().contains(USO_DE_LA_FORTALEZA));
         assertTrue(instruccion.getValue().contains("[C1] Documento: topuria.pdf"));
         assertTrue(instruccion.getValue().contains("[C2] Documento: topuria.pdf"));
+        assertTrue(instruccion.getValue().contains("\"" + RESPUESTA_INSUFICIENTE + "\""));
         assertFalse(instruccion.getValue().contains("\"afirmaciones\""));
     }
 
     @Test
-    void devuelvePasajesSiLaGeneracionNoProduceAfirmacionesVerificables()
+    void conservaLaAbstencionDelModeloAunqueExistanFragmentos()
             throws Exception {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
@@ -102,8 +112,142 @@ class PruebaServicioConsultaDocumental {
                 "¿Cuáles son sus fortalezas?",
                 3);
 
+        assertEquals(
+                "No hay información suficiente en los documentos proporcionados.",
+                respuesta.respuesta());
+        assertTrue(respuesta.citas().isEmpty());
+        verify(modeloLenguaje).generarRespuesta(anyString());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"\n ", "\t", "\r\n"})
+    void reconoceLaAbstencionConEspaciosExteriores(String espacio) throws Exception {
+        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
+        when(modeloLenguaje.generarRespuesta(anyString()))
+                .thenReturn(new RespuestaGenerada(espacio + RESPUESTA_INSUFICIENTE + espacio));
+
+        RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
+
+        assertEquals(RESPUESTA_INSUFICIENTE, respuesta.respuesta());
+        assertTrue(respuesta.citas().isEmpty());
+        verify(modeloLenguaje).generarRespuesta(anyString());
+    }
+
+    @ParameterizedTest
+    @EnumSource(ModoRecuperacion.class)
+    void conservaLaAbstencionYElModoDeRecuperacion(ModoRecuperacion modo) throws Exception {
+        var servicioPorModo = new ServicioConsultaDocumental(
+                new ServicioRecuperacionDocumental(generadorVectores, almacenDocumental,
+                        modo, TipoPuntuacion.SIMILITUD_COSENO, 30, 30, 60),
+                modeloLenguaje, new ValidadorRespuestaDocumental());
+        int limite = modo == ModoRecuperacion.HIBRIDA ? 30 : 2;
+        if (modo != ModoRecuperacion.LEXICA) {
+            prepararRecuperacion(List.of(), fragmentosRecuperados(), limite);
+        }
+        if (modo != ModoRecuperacion.VECTORIAL) {
+            when(almacenDocumental.buscarLexico("pregunta", limite, List.of()))
+                    .thenReturn(fragmentosRecuperados());
+        }
+        when(modeloLenguaje.generarRespuesta(anyString()))
+                .thenReturn(new RespuestaGenerada(RESPUESTA_INSUFICIENTE));
+
+        RespuestaConsulta respuesta = servicioPorModo.consultar("pregunta", 2);
+
+        assertEquals(RESPUESTA_INSUFICIENTE, respuesta.respuesta());
+        assertTrue(respuesta.citas().isEmpty());
+        assertEquals(modo, respuesta.recuperacion().modo());
+        assertFalse(respuesta.recuperacion().degradada());
+        verify(modeloLenguaje).generarRespuesta(anyString());
+    }
+
+    @Test
+    void validaLosDatosCitadosCuandoLaAbstencionEsSoloUnaParteDelTexto() throws Exception {
+        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
+        when(modeloLenguaje.generarRespuesta(anyString()))
+                .thenReturn(new RespuestaGenerada(RESPUESTA_INSUFICIENTE
+                        + "\nTopuria aprovecha errores de distancia [C2]."));
+
+        RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
+
+        assertEquals("- Topuria aprovecha errores de distancia. [C2]", respuesta.respuesta());
+        assertEquals(List.of("C2"), respuesta.citas().stream().map(cita -> cita.id()).toList());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "Topuria castiga errores mínimos.",
+            "Topuria castiga errores mínimos [C9]."
+    })
+    void noAceptaDatosSinReferenciasValidasPorAcompanarLaAbstencion(String dato) throws Exception {
+        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
+        when(modeloLenguaje.generarRespuesta(anyString()))
+                .thenReturn(new RespuestaGenerada(RESPUESTA_INSUFICIENTE + "\n" + dato));
+
+        RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
+
+        assertTrue(respuesta.respuesta().startsWith("No se pudo generar una síntesis"));
+        assertEquals(2, respuesta.citas().size());
+        verify(modeloLenguaje).generarRespuesta(anyString());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "\"No hay información suficiente en los documentos proporcionados.\"",
+            "- No hay información suficiente en los documentos proporcionados.",
+            "No hay información suficiente en los documentos proporcionados",
+            "No hay  información suficiente en los documentos proporcionados."
+    })
+    void noTrataComoAbstencionLiteralLasVariantesNoAdmitidas(String texto) throws Exception {
+        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
+        when(modeloLenguaje.generarRespuesta(anyString()))
+                .thenReturn(new RespuestaGenerada(texto));
+
+        RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
+
         assertTrue(respuesta.respuesta().contains("pasajes recuperados"));
         assertEquals(2, respuesta.citas().size());
+    }
+
+    @Test
+    void devuelvePasajesSiLaGeneracionNoProduceAfirmacionesVerificables() throws Exception {
+        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
+        when(modeloLenguaje.generarRespuesta(anyString()))
+                .thenReturn(new RespuestaGenerada("Topuria castiga errores mínimos."));
+
+        RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
+
+        assertTrue(respuesta.respuesta().contains("pasajes recuperados"));
+        assertEquals(2, respuesta.citas().size());
+        verify(modeloLenguaje).generarRespuesta(anyString());
+    }
+
+    @Test
+    void conservaLaAbstencionSinAmpliarElAlcanceDocumental() throws Exception {
+        List<String> idsPermitidos = List.of("topuria");
+        prepararRecuperacion(idsPermitidos, fragmentosRecuperados(), 3);
+        when(modeloLenguaje.generarRespuesta(anyString()))
+                .thenReturn(new RespuestaGenerada(RESPUESTA_INSUFICIENTE));
+
+        RespuestaConsulta respuesta = servicio.consultar(
+                "pregunta", 3, AlcanceDocumental.soloDocumentos(idsPermitidos));
+
+        assertEquals(RESPUESTA_INSUFICIENTE, respuesta.respuesta());
+        assertTrue(respuesta.citas().isEmpty());
+        verify(almacenDocumental).buscar(any(float[].class), eq(3), eq(idsPermitidos));
+        verifyNoMoreInteractions(almacenDocumental);
+        verify(modeloLenguaje).generarRespuesta(anyString());
+    }
+
+    @Test
+    void propagaElErrorDelModeloSinConvertirloEnAbstencionNiReintentar() throws Exception {
+        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
+        var error = new ExcepcionServicioExterno("Gemini", "Gemini respondió con estado HTTP 503", 503);
+        when(modeloLenguaje.generarRespuesta(anyString())).thenThrow(error);
+
+        ExcepcionServicioExterno resultado = assertThrows(
+                ExcepcionServicioExterno.class, () -> servicio.consultar("pregunta", 3));
+
+        assertSame(error, resultado);
         verify(modeloLenguaje).generarRespuesta(anyString());
     }
 
@@ -210,8 +354,7 @@ class PruebaServicioConsultaDocumental {
                         0, pasajeLargo.length(), 0.9, pasajeLargo)),
                 1);
         when(modeloLenguaje.generarRespuesta(anyString()))
-                .thenReturn(new RespuestaGenerada(
-                        "No hay información suficiente en los documentos proporcionados."));
+                .thenReturn(new RespuestaGenerada(""));
         RespuestaConsulta respuesta = servicio.consultar(
                 "¿Qué información contiene el perfil de Topuria?",
                 1);

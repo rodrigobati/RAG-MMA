@@ -1,0 +1,40 @@
+{
+  "fecha_fin": "2026-11-25T12:48:11.688100-03:00",
+  "modalidad": "bm25",
+  "modo": "LEXICA",
+  "caso": "natacion",
+  "http": 200,
+  "segundos_http": 20.734,
+  "error_transporte": null,
+  "intentos": 1,
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "bm25/capturas/03-instruccion.txt",
+      "respuesta": "bm25/capturas/03-respuesta.txt",
+      "instruccion_sha256": "b65c385b678857e44cd054533dfed41ed2467524800ea61b086f2d536e069f23"
+    },
+    {
+      "tipo": "generacion",
+      "instruccion": "bm25/capturas/04-instruccion.txt",
+      "respuesta": "bm25/capturas/04-respuesta.txt",
+      "instruccion_sha256": "c76ef15a8c7b279cca836a221a5f6b15d44e7972a2aac5c7bc57bb32659391bd"
+    }
+  ],
+  "fragmentos_contexto": 18,
+  "perfiles_contexto": {
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 9,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+    "topuria-prueba": 3,
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 1,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 3
+  },
+  "citas_api": 18,
+  "recuperacion": {
+    "modo": "LEXICA",
+    "degradada": false
+  },
+  "abstencion_literal_generador": true,
+  "salida_original_generador": "No hay información suficiente en los documentos proporcionados.",
+  "devolucion_alternativa_pasajes": true
+}

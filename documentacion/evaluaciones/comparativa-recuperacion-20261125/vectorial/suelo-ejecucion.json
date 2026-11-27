@@ -1,0 +1,37 @@
+{
+  "fecha_fin": "2026-11-25T12:47:33.342954-03:00",
+  "modalidad": "vectorial",
+  "modo": "VECTORIAL",
+  "caso": "suelo",
+  "http": 503,
+  "segundos_http": 15.094,
+  "error_transporte": null,
+  "intentos": 1,
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "vectorial/capturas/01-instruccion.txt",
+      "respuesta": null,
+      "instruccion_sha256": "aea3d9e1a267f7938dacd26b5aa87c33ea0f97cb65a2d1341645cdea91d628b1"
+    },
+    {
+      "tipo": "generacion",
+      "instruccion": "vectorial/capturas/02-instruccion.txt",
+      "respuesta": null,
+      "instruccion_sha256": "0502551bc02deedba9272f8cd7f3fdb47548842562dfb4b6dfcaad5276176310"
+    }
+  ],
+  "fragmentos_contexto": 18,
+  "perfiles_contexto": {
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 6,
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 5,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 1,
+    "topuria-prueba": 5,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 1
+  },
+  "citas_api": 0,
+  "recuperacion": null,
+  "abstencion_literal_generador": false,
+  "salida_original_generador": null,
+  "devolucion_alternativa_pasajes": false
+}

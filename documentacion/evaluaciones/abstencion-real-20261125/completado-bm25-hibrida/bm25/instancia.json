@@ -1,0 +1,29 @@
+{
+  "id": "2d25a7acb1596bc6df09d09dc9c8ae33b109406b740b7e4f0a4f61f4a856518f",
+  "imagen": "sha256:beb9ab6a3a01f2577d72a281bd3507b621eced83cf154e9f0c6d01f2db2ad5c7",
+  "entorno_sin_secretos": {
+    "GEMINI_API_KEY": "[PRESENTE; OMITIDO]",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "OLLAMA_MODEL": "llama3.1:8b-instruct-q4_K_M",
+    "OLLAMA_URL": "http://ollama:11434/api/generate",
+    "QDRANT_COLECCION": "docs_chunks",
+    "QDRANT_DIMENSIONES": "384",
+    "QDRANT_DISTANCIA": "Cosine",
+    "QDRANT_HOST": "http://qdrant:6333",
+    "QDRANT_UMBRAL_PUNTUACION": "0.2",
+    "RAG_BM25_NORMALIZACION": "0.75",
+    "RAG_BM25_SATURACION": "1.2",
+    "RAG_CONSTANTE_RRF": "60",
+    "RAG_LIMITE_LEXICO": "30",
+    "RAG_LIMITE_VECTORIAL": "30",
+    "RAG_MODO_RECUPERACION": "LEXICA",
+    "RAG_PROVEEDOR_LLM": "gemini",
+    "RAG_TIEMPO_QDRANT_SEGUNDOS": "10",
+    "SPRING_DATASOURCE_PASSWORD": "[PRESENTE; OMITIDO]",
+    "SPRING_DATASOURCE_URL": "jdbc:postgresql://postgres:5432/rag_fighters",
+    "SPRING_DATASOURCE_USERNAME": "rag_user",
+    "SPRING_JPA_HIBERNATE_DDL_AUTO": "validate",
+    "URL_VECTORES": "http://servicio-vectores:9000/generar-vectores"
+  },
+  "jar_sha256": "c483241561cbc1bc9439887504c8c0d66a0aa6524ee1bd7d787eb0ea2b92ac53"
+}

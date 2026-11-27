@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-11-25T23:01:41.270747-03:00",
+  "modalidad": "bm25",
+  "modo": "LEXICA",
+  "http": 200,
+  "segundos_http": 12.718,
+  "error_transporte": null,
+  "intentos": 1,
+  "fragmentos_contexto": 18,
+  "perfiles_contexto": {
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 9,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+    "topuria-prueba": 3,
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 1,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 3
+  },
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "bm25/capturas/01-instruccion.txt",
+      "respuesta": "bm25/capturas/01-respuesta.txt",
+      "instruccion_sha256": "b65c385b678857e44cd054533dfed41ed2467524800ea61b086f2d536e069f23"
+    },
+    {
+      "tipo": "generacion",
+      "instruccion": "bm25/capturas/02-instruccion.txt",
+      "respuesta": "bm25/capturas/02-respuesta.txt",
+      "instruccion_sha256": "a7e229bdacdf70b18b292c3200988a87c655f797a7608d23041583f391fb0caa"
+    }
+  ],
+  "salida_original_generador": "No hay información suficiente en los documentos proporcionados.",
+  "respuesta_api": "No hay información suficiente en los documentos proporcionados.",
+  "citas_api": 0,
+  "recuperacion": {
+    "modo": "LEXICA",
+    "degradada": false
+  },
+  "contexto_igual_al_anterior": false,
+  "instruccion_generacion_igual_a_anterior": false,
+  "criterio_cumplido": true
+}

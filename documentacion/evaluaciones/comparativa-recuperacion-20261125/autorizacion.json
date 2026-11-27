@@ -1,0 +1,9 @@
+{
+  "confirmado": true,
+  "alcance_presentado": "Comparar vectorial, BM25 e híbrida con las dos preguntas ya probadas: diferencias entre el juego de suelo de Topuria y Pavlovich, e información sobre la técnica de natación de Pavlovich. Seis consultas con documentos, Gemini, instrucciones y límite final de 18 fragmentos iguales. Guardar respuestas, citas, tiempos y un cuadro con conclusiones para la presentación, sin crear diapositivas.",
+  "pregunta_de_autorizacion": "¿Confirmás estas seis consultas, enviando a Google Gemini cada pregunta y hasta 18 fragmentos de los perfiles por consulta?",
+  "respuesta_del_usuario": "si",
+  "destino_externo": "Google Gemini",
+  "datos_autorizados": "Cada una de las dos preguntas y hasta 18 fragmentos de los perfiles de MMA por consulta, para tres modalidades: seis consultas en total.",
+  "sin_reintentos_automaticos": true
+}

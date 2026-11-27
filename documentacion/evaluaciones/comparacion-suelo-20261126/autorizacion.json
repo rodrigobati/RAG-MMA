@@ -1,0 +1,12 @@
+{
+  "confirmado": true,
+  "pregunta_de_confirmacion": "¿Hacemos esas tres consultas a Gemini, con hasta 18 fragmentos por consulta?",
+  "respuesta_usuario": "si",
+  "pregunta_del_experimento": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+  "destino_externo": "Google Gemini",
+  "datos": "La pregunta y hasta 18 fragmentos de los perfiles de MMA por consulta.",
+  "modalidades": ["VECTORIAL", "LEXICA", "HIBRIDA"],
+  "consultas_programadas": 3,
+  "resultado_acordado": "Guardar respuestas exactas, citas y tiempos; revisar el respaldo en los fragmentos y anotar los resultados.",
+  "reintentos_automaticos": false
+}

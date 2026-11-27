@@ -1,0 +1,161 @@
+{
+  "respuesta_publica": "Advertencia de sintesis sin respaldo seguida de 18 extractos.",
+  "citas": [
+    {
+      "id": "C1",
+      "archivo": "documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "pagina": 1,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C2",
+      "archivo": "documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "pagina": 3,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C3",
+      "archivo": "documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "pagina": 1,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C4",
+      "archivo": "documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "pagina": 2,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C5",
+      "archivo": "documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "pagina": 1,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C6",
+      "archivo": "documentos-rag\\Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+      "pagina": 1,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C7",
+      "archivo": "documentos-rag\\Alexander Volkanovski – Perfil técnico y competitivo.pdf",
+      "pagina": 1,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C8",
+      "archivo": "documentos-rag\\Alexander Volkanovski – Perfil técnico y competitivo.pdf",
+      "pagina": 3,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C9",
+      "archivo": "documentos-rag\\topuria.pdf",
+      "pagina": 2,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C10",
+      "archivo": "documentos-rag\\Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+      "pagina": 1,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C11",
+      "archivo": "documentos-rag\\Arman Tsarukyan – Perfil técnico y competitivo.pdf",
+      "pagina": 3,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C12",
+      "archivo": "documentos-rag\\Arman Tsarukyan – Perfil técnico y competitivo.pdf",
+      "pagina": 2,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C13",
+      "archivo": "documentos-rag\\topuria.pdf",
+      "pagina": 1,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C14",
+      "archivo": "documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "pagina": 2,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C15",
+      "archivo": "documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "pagina": 1,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C16",
+      "archivo": "documentos-rag\\topuria.pdf",
+      "pagina": 2,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C17",
+      "archivo": "documentos-rag\\Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+      "pagina": 1,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    },
+    {
+      "id": "C18",
+      "archivo": "documentos-rag\\Khabib Nurmagomedov – Perfil técnico y competitivo.pdf",
+      "pagina": 3,
+      "coincide_con_pdf": true,
+      "coincide_con_punto_guardado": true,
+      "pertinencia_para_natacion": "No describe una tecnica de natacion; pertenece a perfiles de combate."
+    }
+  ],
+  "distribucion_por_fuente": {
+    "Sergei Pavlovich – Perfil técnico y competitivo.pdf": 7,
+    "Khabib Nurmagomedov – Perfil técnico y competitivo.pdf": 4,
+    "Alexander Volkanovski – Perfil técnico y competitivo.pdf": 2,
+    "topuria.pdf": 3,
+    "Arman Tsarukyan – Perfil técnico y competitivo.pdf": 2
+  },
+  "respuesta_directa_de_falta_de_informacion": false,
+  "no_se_presenta_una_tecnica_de_natacion_en_la_salida_publica": true,
+  "salida_original_del_generador_disponible": false,
+  "no_se_infiere_que_gemini_se_haya_abstenido_literalmente": true,
+  "alcance": "Una consulta real; no una tasa general de calidad ni una prueba de la salida interna del modelo."
+}

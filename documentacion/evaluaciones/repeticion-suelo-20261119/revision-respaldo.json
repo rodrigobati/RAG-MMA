@@ -1,0 +1,53 @@
+{
+  "tipo_revision": "Contraste documental realizado por el asistente; sin juez LLM adicional ni nueva consulta al sistema.",
+  "citas": [
+    {
+      "id": "C10",
+      "archivo": "documentos-rag\\topuria.pdf",
+      "pagina": 2,
+      "indice_fragmento": 3,
+      "fragmento_coincide_con_pdf": true,
+      "pdf_sha256": "423b8cfb2ed9fcd85c9601da020faeff19323940e8819453f5228e938507e3f7"
+    },
+    {
+      "id": "C17",
+      "archivo": "documentos-rag\\topuria.pdf",
+      "pagina": 1,
+      "indice_fragmento": 1,
+      "fragmento_coincide_con_pdf": true,
+      "pdf_sha256": "423b8cfb2ed9fcd85c9601da020faeff19323940e8819453f5228e938507e3f7"
+    },
+    {
+      "id": "C18",
+      "archivo": "documentos-rag\\Sergei Pavlovich – Perfil técnico y competitivo.pdf",
+      "pagina": 2,
+      "indice_fragmento": 4,
+      "fragmento_coincide_con_pdf": true,
+      "pdf_sha256": "69fd60af32acb47231119492d542c4c8cd6c806e7a1aab901241d0497a69411c"
+    }
+  ],
+  "contenido": [
+    {
+      "afirmacion": "Topuria tiene grappling ofensivo especializado",
+      "respaldo": "C17",
+      "estado": "respaldada_en_cita"
+    },
+    {
+      "afirmacion": "Topuria realiza transiciones fluidas y agresivas de pie a suelo",
+      "respaldo": "C10",
+      "estado": "respaldada_en_cita"
+    },
+    {
+      "afirmacion": "para conseguir derribos",
+      "respaldo": "La continuación de la página 2 del PDF completo; no las citas C10/C17 tal como se devolvieron.",
+      "estado": "respaldo_en_pdf_completo_pero_incompleto_en_citas_asignadas"
+    },
+    {
+      "afirmacion": "Pavlovich no utiliza grappling ofensivo y busca volver a pie",
+      "respaldo": "C18",
+      "estado": "respaldada_en_cita"
+    }
+  ],
+  "no_se_infiere_causa_de_la_generacion": true,
+  "no_se_calcula_tasa_general_de_calidad": true
+}

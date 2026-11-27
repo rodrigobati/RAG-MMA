@@ -1,0 +1,40 @@
+{
+  "fecha_fin": "2026-11-25T12:47:36.136070-03:00",
+  "modalidad": "vectorial",
+  "modo": "VECTORIAL",
+  "caso": "natacion",
+  "http": 200,
+  "segundos_http": 2.781,
+  "error_transporte": null,
+  "intentos": 1,
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "vectorial/capturas/03-instruccion.txt",
+      "respuesta": "vectorial/capturas/03-respuesta.txt",
+      "instruccion_sha256": "b65c385b678857e44cd054533dfed41ed2467524800ea61b086f2d536e069f23"
+    },
+    {
+      "tipo": "generacion",
+      "instruccion": "vectorial/capturas/04-instruccion.txt",
+      "respuesta": "vectorial/capturas/04-respuesta.txt",
+      "instruccion_sha256": "de2c970db80a2af145d04e231e4582bb66e5a2154cbc5542f61ee3bac3b7afea"
+    }
+  ],
+  "fragmentos_contexto": 18,
+  "perfiles_contexto": {
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 4,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+    "topuria-prueba": 3,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 2
+  },
+  "citas_api": 18,
+  "recuperacion": {
+    "modo": "VECTORIAL",
+    "degradada": false
+  },
+  "abstencion_literal_generador": true,
+  "salida_original_generador": "No hay información suficiente en los documentos proporcionados.",
+  "devolucion_alternativa_pasajes": true
+}

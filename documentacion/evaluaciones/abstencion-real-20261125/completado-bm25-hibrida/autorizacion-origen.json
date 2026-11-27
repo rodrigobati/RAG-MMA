@@ -1,0 +1,12 @@
+{
+  "confirmado": true,
+  "propuesta_previa": "Actualizar el servicio que está corriendo y repetir la prueba real con Gemini.",
+  "respuesta_usuario": "hacelo",
+  "alcance_explicado_al_iniciar": "Actualizar la API y repetir la pregunta sobre natación con los tres métodos: tres consultas a Gemini, con hasta 18 fragmentos cada una.",
+  "pregunta": "¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?",
+  "destino_externo": "Google Gemini",
+  "datos": "La pregunta y hasta 18 fragmentos de los perfiles de MMA por consulta; tres modalidades.",
+  "consultas_programadas": 3,
+  "reintentos_automaticos": false,
+  "actualizacion_api_habitual": true
+}

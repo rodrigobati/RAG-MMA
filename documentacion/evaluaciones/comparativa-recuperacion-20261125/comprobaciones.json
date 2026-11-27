@@ -1,0 +1,27 @@
+{
+  "corpus_sin_cambios": true,
+  "perfiles_sin_cambios": true,
+  "esquema_payload_sin_cambios": true,
+  "api_original_sin_cambios": true,
+  "fuentes_sin_cambios": true,
+  "jar_sin_cambios": true,
+  "peticiones_registradas": 6,
+  "temporales": [
+    {
+      "id": "08d984804c4182a6614682198753c1257652a69c03ea3f9cb8b8a43a673e26d7",
+      "nombre": "rag-mma-comparativa-20261125-vectorial",
+      "retirado": true
+    },
+    {
+      "id": "a0f4b4c3860b9c6d2faafc89d7b029cc7d1a27bcb64ef990b2a2e2016324128b",
+      "nombre": "rag-mma-comparativa-20261125-bm25",
+      "retirado": true
+    },
+    {
+      "id": "5d566696597c63ee783f2ae4e8d2a2675360eb4f186a6785e567603feae5e740",
+      "nombre": "rag-mma-comparativa-20261125-hibrida",
+      "retirado": true
+    }
+  ],
+  "sin_secretos_en_archivos": true
+}

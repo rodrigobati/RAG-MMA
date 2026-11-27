@@ -1,0 +1,95 @@
+[
+  {
+    "fecha": "2026-11-25T22:58:53.451645-03:00",
+    "modalidad": "vectorial",
+    "modo": "VECTORIAL",
+    "http": 200,
+    "segundos_http": 6.5,
+    "error_transporte": null,
+    "intentos": 1,
+    "fragmentos_contexto": 18,
+    "perfiles_contexto": {
+      "sergei-pavlovich-perfil-tecnico-y-competitivo": 7,
+      "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 4,
+      "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+      "topuria-prueba": 3,
+      "arman-tsarukyan-perfil-tecnico-y-competitivo": 2
+    },
+    "llamadas_modelo": [
+      {
+        "tipo": "clasificacion",
+        "instruccion": "vectorial/capturas/01-instruccion.txt",
+        "respuesta": "vectorial/capturas/01-respuesta.txt",
+        "instruccion_sha256": "b65c385b678857e44cd054533dfed41ed2467524800ea61b086f2d536e069f23"
+      },
+      {
+        "tipo": "generacion",
+        "instruccion": "vectorial/capturas/02-instruccion.txt",
+        "respuesta": "vectorial/capturas/02-respuesta.txt",
+        "instruccion_sha256": "de2c970db80a2af145d04e231e4582bb66e5a2154cbc5542f61ee3bac3b7afea"
+      }
+    ],
+    "salida_original_generador": "No hay información suficiente en los documentos proporcionados.",
+    "respuesta_api": "No hay información suficiente en los documentos proporcionados.",
+    "citas_api": 0,
+    "recuperacion": {
+      "modo": "VECTORIAL",
+      "degradada": false
+    },
+    "contexto_igual_al_anterior": true,
+    "instruccion_generacion_igual_a_anterior": true,
+    "criterio_cumplido": true
+  },
+  {
+    "fecha": "2026-11-25T22:59:06.637805-03:00",
+    "modalidad": "bm25",
+    "modo": "LEXICA",
+    "http": 503,
+    "segundos_http": 3.297,
+    "error_transporte": null,
+    "intentos": 1,
+    "fragmentos_contexto": 0,
+    "perfiles_contexto": {},
+    "llamadas_modelo": [
+      {
+        "tipo": "clasificacion",
+        "instruccion": "bm25/capturas/01-instruccion.txt",
+        "respuesta": "bm25/capturas/01-respuesta.txt",
+        "instruccion_sha256": "b65c385b678857e44cd054533dfed41ed2467524800ea61b086f2d536e069f23"
+      }
+    ],
+    "salida_original_generador": null,
+    "respuesta_api": null,
+    "citas_api": 0,
+    "recuperacion": null,
+    "contexto_igual_al_anterior": false,
+    "instruccion_generacion_igual_a_anterior": null,
+    "criterio_cumplido": false
+  },
+  {
+    "fecha": "2026-11-25T22:59:20.015656-03:00",
+    "modalidad": "hibrida",
+    "modo": "HIBRIDA",
+    "http": 503,
+    "segundos_http": 2.656,
+    "error_transporte": null,
+    "intentos": 1,
+    "fragmentos_contexto": 0,
+    "perfiles_contexto": {},
+    "llamadas_modelo": [
+      {
+        "tipo": "clasificacion",
+        "instruccion": "hibrida/capturas/01-instruccion.txt",
+        "respuesta": "hibrida/capturas/01-respuesta.txt",
+        "instruccion_sha256": "b65c385b678857e44cd054533dfed41ed2467524800ea61b086f2d536e069f23"
+      }
+    ],
+    "salida_original_generador": null,
+    "respuesta_api": null,
+    "citas_api": 0,
+    "recuperacion": null,
+    "contexto_igual_al_anterior": false,
+    "instruccion_generacion_igual_a_anterior": null,
+    "criterio_cumplido": false
+  }
+]

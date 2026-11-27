@@ -1,0 +1,61 @@
+2026-11-25T14:52:42.345713314Z 
+2026-11-25T14:52:42.345739875Z ======================================
+2026-11-25T14:52:42.345742971Z === PREGUNTA RECIBIDA ===
+2026-11-25T14:52:42.345747210Z ======================================
+2026-11-25T14:52:42.345888275Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-25T14:52:42.345956788Z K: 18
+2026-11-25T14:52:42.345960395Z 
+2026-11-25T14:52:42.345963140Z ========================================
+2026-11-25T14:52:42.346009341Z === ORQUESTADOR RAG ADAPTATIVO ===
+2026-11-25T14:52:42.346017597Z ========================================
+2026-11-25T14:52:42.346033838Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-25T14:52:42.346098553Z K solicitado: 18
+2026-11-25T14:52:42.346102722Z 
+2026-11-25T14:52:42.346105236Z ======================================
+2026-11-25T14:52:42.346107701Z === CLASIFICANDO CONSULTA ===
+2026-11-25T14:52:42.346110016Z ======================================
+2026-11-25T14:52:42.346153750Z Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+2026-11-25T14:52:44.719759465Z Respuesta del LLM para clasificación:
+2026-11-25T14:52:44.719786507Z {"tipo": "SEMANTICA",
+2026-11-25T14:52:44.719800204Z  "razonamiento": "Es una pregunta conceptual sobre una técnica específica de un luchador, requiriendo comprender el significado del texto sin filtros estructurados, conteos o comparaciones numéricas.",
+2026-11-25T14:52:44.719803360Z  "confianza": 0.95}
+2026-11-25T14:52:44.721437850Z Tipo determinado: SEMANTICA
+2026-11-25T14:52:44.721443460Z Confianza: 0.95
+2026-11-25T14:52:44.721445274Z ======================================
+2026-11-25T14:52:44.721446767Z 
+2026-11-25T14:52:44.721480981Z 
+2026-11-25T14:52:44.721485991Z --- DECISIÓN DE ESTRATEGIA ---
+2026-11-25T14:52:44.721487904Z Tipo de consulta: SEMANTICA
+2026-11-25T14:52:44.721542101Z Razonamiento: Es una pregunta conceptual sobre una técnica específica de un luchador, requiriendo comprender el significado del texto sin filtros estructurados, conteos o comparaciones numéricas.
+2026-11-25T14:52:44.721864973Z Confianza: 0.95
+2026-11-25T14:52:44.721867748Z -------------------------------
+2026-11-25T14:52:44.722160754Z 
+2026-11-25T14:52:44.722165073Z Ejecutando consulta documental...
+2026-11-25T14:52:44.722842163Z --- Vector semántico único (texto: 68 caracteres) ---
+2026-11-25T14:52:44.722851230Z 
+2026-11-25T14:52:44.722853044Z --- GENERANDO VECTORES SEMÁNTICOS ---
+2026-11-25T14:52:44.722854557Z Textos por procesar: 1
+2026-11-25T14:52:44.724769888Z [HTTP] POST http://servicio-vectores:9000/generar-vectores
+2026-11-25T14:52:44.724773064Z [HTTP] Tamaño del cuerpo: 83 caracteres
+2026-11-25T14:52:44.859841854Z [HTTP] 200 correcto (respuesta: 8064 caracteres)
+2026-11-25T14:52:44.865210843Z Vectores generados: 1
+2026-11-25T14:52:44.865221153Z Dimensiones: 384
+2026-11-25T14:52:44.865223468Z --- FIN DE GENERACIÓN DE VECTORES ---
+2026-11-25T14:52:44.865225973Z 
+2026-11-25T14:52:44.873960273Z [HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+2026-11-25T14:52:44.873981343Z [HTTP] Tamaño del cuerpo: 4739 caracteres
+2026-11-25T14:52:44.889333587Z [HTTP] 200 correcto (respuesta: 14637 caracteres)
+2026-11-25T14:52:44.894481673Z 2026-11-25T14:52:44.892Z  INFO 1 --- [nio-8080-exec-7] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=18 vectoriales=18 léxicos=0 duplicados=0 seleccionados=18 tiempos=Tiempos[vectorizacionMs=142, vectorialMs=25, lexicoMs=0, totalMs=169]
+2026-11-25T14:52:46.448015048Z 
+2026-11-25T14:52:46.448020338Z ========================================
+2026-11-25T14:52:46.448022212Z === RESPUESTA COMPLETADA ===
+2026-11-25T14:52:46.448023745Z ========================================
+2026-11-25T14:52:46.448034105Z 
+2026-11-25T14:52:46.448035558Z 
+2026-11-25T14:52:46.448036810Z ======================================
+2026-11-25T14:52:46.448038153Z === RESPUESTA GENERADA ===
+2026-11-25T14:52:46.448039485Z ======================================
+2026-11-25T14:52:46.448040728Z 
+
+--- STDERR ---
+2026-11-25T14:52:46.447285490Z La respuesta generada no contiene afirmaciones verificables; se devuelven los pasajes recuperados

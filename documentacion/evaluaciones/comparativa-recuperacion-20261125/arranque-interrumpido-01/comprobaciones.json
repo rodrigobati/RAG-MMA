@@ -1,0 +1,17 @@
+{
+  "corpus_sin_cambios": true,
+  "perfiles_sin_cambios": true,
+  "esquema_payload_sin_cambios": true,
+  "api_original_sin_cambios": true,
+  "fuentes_sin_cambios": true,
+  "jar_sin_cambios": true,
+  "peticiones_registradas": 0,
+  "temporales": [
+    {
+      "id": "60c543dbac61bcab7657140177156f8eae0c4a8eca46f70b341ce758238205a7",
+      "nombre": "rag-mma-comparativa-20261125-vectorial",
+      "retirado": true
+    }
+  ],
+  "sin_secretos_en_archivos": true
+}

@@ -1,0 +1,40 @@
+{
+  "fecha_fin": "2026-11-25T12:48:34.522651-03:00",
+  "modalidad": "hibrida",
+  "modo": "HIBRIDA",
+  "caso": "natacion",
+  "http": 200,
+  "segundos_http": 8.609,
+  "error_transporte": null,
+  "intentos": 1,
+  "llamadas_modelo": [
+    {
+      "tipo": "clasificacion",
+      "instruccion": "hibrida/capturas/03-instruccion.txt",
+      "respuesta": "hibrida/capturas/03-respuesta.txt",
+      "instruccion_sha256": "b65c385b678857e44cd054533dfed41ed2467524800ea61b086f2d536e069f23"
+    },
+    {
+      "tipo": "generacion",
+      "instruccion": "hibrida/capturas/04-instruccion.txt",
+      "respuesta": "hibrida/capturas/04-respuesta.txt",
+      "instruccion_sha256": "c0c983d956860c4bbd326c12325a24de0687aa8d471ec51cd5320e1eeffd7ab7"
+    }
+  ],
+  "fragmentos_contexto": 18,
+  "perfiles_contexto": {
+    "sergei-pavlovich-perfil-tecnico-y-competitivo": 9,
+    "alexander-volkanovski-perfil-tecnico-y-competitivo": 2,
+    "khabib-nurmagomedov-perfil-tecnico-y-competitivo": 2,
+    "arman-tsarukyan-perfil-tecnico-y-competitivo": 2,
+    "topuria-prueba": 3
+  },
+  "citas_api": 18,
+  "recuperacion": {
+    "modo": "HIBRIDA",
+    "degradada": false
+  },
+  "abstencion_literal_generador": true,
+  "salida_original_generador": "No hay información suficiente en los documentos proporcionados.",
+  "devolucion_alternativa_pasajes": true
+}

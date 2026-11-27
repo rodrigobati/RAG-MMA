@@ -1,0 +1,89 @@
+{
+  "fecha": "2026-11-25T12:46:11.239046-03:00",
+  "api": "http://localhost:8080",
+  "contenedor": "rag-mma-java-api-1",
+  "estado": "running",
+  "salud": "healthy",
+  "inicio_contenedor": "2026-11-25T14:49:21.744456049Z",
+  "imagen_id": "sha256:beb9ab6a3a01f2577d72a281bd3507b621eced83cf154e9f0c6d01f2db2ad5c7",
+  "imagen_configurada": "rag-mma-java-api",
+  "entorno": {
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "QDRANT_COLECCION": "docs_chunks",
+    "QDRANT_DIMENSIONES": "384",
+    "QDRANT_DISTANCIA": "Cosine",
+    "QDRANT_UMBRAL_PUNTUACION": "0.2",
+    "RAG_BM25_NORMALIZACION": "0.75",
+    "RAG_BM25_SATURACION": "1.2",
+    "RAG_CONSTANTE_RRF": "60",
+    "RAG_LIMITE_LEXICO": "30",
+    "RAG_LIMITE_VECTORIAL": "30",
+    "RAG_MODO_RECUPERACION": "VECTORIAL",
+    "RAG_PROVEEDOR_LLM": "gemini",
+    "SPRING_JPA_HIBERNATE_DDL_AUTO": "validate"
+  },
+  "jar_sha256": "7880c62fefbad9a90ce932b792221165228a81aea3661a5797b9cfd32ced775c",
+  "jar_local_coincide_con_contenedor": true,
+  "revision_git": "6645ce0a4643d7887ac653ee972a3d780b4b0945",
+  "estado_git_previo": " M AGENTS.md\n?? documentacion/evaluaciones/comparativa-recuperacion-20261125/\n?? documentacion/evaluaciones/repeticion-suelo-20261119/\n?? documentacion/evaluaciones/sin-respaldo-natacion-20261125/\n",
+  "model_name_vectores": "sentence-transformers/all-MiniLM-L6-v2",
+  "k_solicitado": 18,
+  "cambios_de_configuracion": false,
+  "fecha_preparacion": "2026-11-25T12:46:11.482276-03:00",
+  "entorno_base_sin_secretos": {
+    "GEMINI_API_KEY": "[PRESENTE; OMITIDO]",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "OLLAMA_MODEL": "llama3.1:8b-instruct-q4_K_M",
+    "OLLAMA_URL": "http://ollama:11434/api/generate",
+    "QDRANT_COLECCION": "docs_chunks",
+    "QDRANT_DIMENSIONES": "384",
+    "QDRANT_DISTANCIA": "Cosine",
+    "QDRANT_HOST": "http://qdrant:6333",
+    "QDRANT_UMBRAL_PUNTUACION": "0.2",
+    "RAG_BM25_NORMALIZACION": "0.75",
+    "RAG_BM25_SATURACION": "1.2",
+    "RAG_CONSTANTE_RRF": "60",
+    "RAG_LIMITE_LEXICO": "30",
+    "RAG_LIMITE_VECTORIAL": "30",
+    "RAG_MODO_RECUPERACION": "VECTORIAL",
+    "RAG_PROVEEDOR_LLM": "gemini",
+    "RAG_TIEMPO_QDRANT_SEGUNDOS": "10",
+    "SPRING_DATASOURCE_PASSWORD": "[PRESENTE; OMITIDO]",
+    "SPRING_DATASOURCE_URL": "jdbc:postgresql://postgres:5432/rag_fighters",
+    "SPRING_DATASOURCE_USERNAME": "rag_user",
+    "SPRING_JPA_HIBERNATE_DDL_AUTO": "validate",
+    "URL_VECTORES": "http://servicio-vectores:9000/generar-vectores"
+  },
+  "imagen_runtime_comun": "sha256:beb9ab6a3a01f2577d72a281bd3507b621eced83cf154e9f0c6d01f2db2ad5c7",
+  "java_argumentos_comunes": [
+    "-Xmx2048m",
+    "-Xms1024m"
+  ],
+  "modos": {
+    "vectorial": "VECTORIAL",
+    "bm25": "LEXICA",
+    "hibrida": "HIBRIDA"
+  },
+  "preguntas": {
+    "suelo": "¿Qué diferencias hay entre el juego de suelo de Topuria y el de Pavlovich?",
+    "natacion": "¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?"
+  },
+  "k": 18,
+  "corpus_sha256": "e35a80a33cd350d65fccf1713407ea7eb4ebfbdb574db412be1521ccaea32316",
+  "qdrant_version": "1.20.0",
+  "hashes_fuentes": {
+    "backend/Java/src/main/java/com/rag/aplicacion/ServicioConsultaDocumental.java": "2d9030378b90a8a3f480c18c9775e141ac9e6df360f64ed0f5d3e5cc05306885",
+    "backend/Java/src/main/java/com/rag/aplicacion/ServicioRecuperacionDocumental.java": "4b123d89ddd0565db25d5bae5e185a08b26b3599e380e48e2192db7a9a4603e9",
+    "backend/Java/src/main/java/com/rag/aplicacion/ValidadorRespuestaDocumental.java": "3cd0d661f293dc64281662afa984174085ff7a90b54d631e88d117682317fc81",
+    "backend/Java/src/main/java/com/rag/infraestructura/gemini/ClienteGemini.java": "557d185fc66b3c110e02e32a52f3c3fce09014945e221e558cd45b02e6acdcbb"
+  },
+  "auxiliares": {
+    "backend\\Java\\target\\comparativa-recuperacion-20261125\\clases\\RegistroRespuesta.class": "3acfc181f50230334d31cf0b3c0ea259c0f4d3945acdf148dd19d71fdab5b574",
+    "backend\\Java\\target\\comparativa-recuperacion-20261125\\clases\\RegistroRespuesta$1.class": "1366626fe786427c205287fddb59050494c32515bcb5c0ebf0dd5b656732f646",
+    "backend\\Java\\target\\comparativa-recuperacion-20261125\\clases\\RevisarValidacion.class": "07106d7a1d369b43c5302559830b93012f324c3ea59b806d4795b442a69c199b",
+    "documentacion\\evaluaciones\\comparativa-recuperacion-20261125\\RegistroRespuesta.java": "f278283f9b2f97e1c5e019c9a53a55933a9959464d93cd109a64aa3a7270bd96",
+    "documentacion\\evaluaciones\\comparativa-recuperacion-20261125\\RevisarValidacion.java": "66ebe53b4517afbce57d445262015f4bc22f2df219f6be2d5ce746005009ff6d"
+  },
+  "registrador": "Copia instrucciones y respuestas del puerto ModeloLenguaje y devuelve el mismo objeto, sin modificar contenido u opciones.",
+  "orden": "VECTORIAL: suelo/natacion; LEXICA: suelo/natacion; HIBRIDA: suelo/natacion. Una instancia temporal por vez."
+}

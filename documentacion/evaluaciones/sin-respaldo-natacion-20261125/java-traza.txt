@@ -1,0 +1,58 @@
+
+======================================
+=== PREGUNTA RECIBIDA ===
+======================================
+Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+K: 18
+
+========================================
+=== ORQUESTADOR RAG ADAPTATIVO ===
+========================================
+Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+K solicitado: 18
+
+======================================
+=== CLASIFICANDO CONSULTA ===
+======================================
+Pregunta: ¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?
+Respuesta del LLM para clasificación:
+{"tipo": "SEMANTICA",
+ "razonamiento": "Es una pregunta conceptual sobre una técnica específica de un luchador, requiriendo comprender el significado del texto sin filtros estructurados, conteos o comparaciones numéricas.",
+ "confianza": 0.95}
+Tipo determinado: SEMANTICA
+Confianza: 0.95
+======================================
+
+
+--- DECISIÓN DE ESTRATEGIA ---
+Tipo de consulta: SEMANTICA
+Razonamiento: Es una pregunta conceptual sobre una técnica específica de un luchador, requiriendo comprender el significado del texto sin filtros estructurados, conteos o comparaciones numéricas.
+Confianza: 0.95
+-------------------------------
+
+Ejecutando consulta documental...
+--- Vector semántico único (texto: 68 caracteres) ---
+
+--- GENERANDO VECTORES SEMÁNTICOS ---
+Textos por procesar: 1
+[HTTP] POST http://servicio-vectores:9000/generar-vectores
+[HTTP] Tamaño del cuerpo: 83 caracteres
+[HTTP] 200 correcto (respuesta: 8064 caracteres)
+Vectores generados: 1
+Dimensiones: 384
+--- FIN DE GENERACIÓN DE VECTORES ---
+
+[HTTP] POST http://qdrant:6333/collections/docs_chunks/points/query?timeout=10
+[HTTP] Tamaño del cuerpo: 4739 caracteres
+[HTTP] 200 correcto (respuesta: 14637 caracteres)
+2026-11-25T14:52:44.892Z  INFO 1 --- [nio-8080-exec-7] c.r.a.ServicioRecuperacionDocumental     : Recuperación modo=VECTORIAL alcance=SIN_RESTRICCION k=18 vectoriales=18 léxicos=0 duplicados=0 seleccionados=18 tiempos=Tiempos[vectorizacionMs=142, vectorialMs=25, lexicoMs=0, totalMs=169]
+
+========================================
+=== RESPUESTA COMPLETADA ===
+========================================
+
+
+======================================
+=== RESPUESTA GENERADA ===
+======================================
+

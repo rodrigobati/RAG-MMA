@@ -1,0 +1,9 @@
+{
+  "estado": "consulta_no_ejecutada",
+  "fase": "antes_de_iniciar_el_ejecutor",
+  "motivo_revision_automatica": "La revisión automática volvió a rechazar la ejecución: considera que el usuario debe confirmar el envío después de recibir la explicación de qué son los fragmentos.",
+  "respuesta_del_usuario_ya_recibida": "si, explicame de que tratan los llamados fragmentos",
+  "explicacion_entregada": true,
+  "consulta_enviada": false,
+  "requiere_confirmacion_posterior_a_la_explicacion": true
+}

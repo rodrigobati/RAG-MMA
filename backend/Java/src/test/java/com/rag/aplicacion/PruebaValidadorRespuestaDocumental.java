@@ -37,6 +37,19 @@ class PruebaValidadorRespuestaDocumental {
     }
 
     @Test
+    void omiteLineasVaciasSinPerderLasAfirmacionesConCitas() {
+        ResultadoValidacionDocumental resultado = validador.validar(
+                "\nPresiona de forma constante [C1].\n \t\nTiene precisión [C2].\n",
+                citas());
+
+        assertTrue(resultado.verificable());
+        assertEquals(
+                "- Presiona de forma constante. [C1]\n- Tiene precisión. [C2]",
+                resultado.respuesta());
+        assertEquals(List.of("C1", "C2"), resultado.citas().stream().map(Cita::id).toList());
+    }
+
+    @Test
     void admiteIdsEnMinusculaVariasCitasYEliminaDuplicados() {
         ResultadoValidacionDocumental resultado = validador.validar(
                 "1. Combina presión y precisión [c1][C2][C2].",

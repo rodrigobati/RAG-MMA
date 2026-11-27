@@ -1,0 +1,1 @@
+{"marcaTiempo":"2026-11-25T15:47:33.336547594Z","estado":503,"error":"Service Unavailable","codigo":"DEPENDENCIA_NO_DISPONIBLE","mensaje":"Gemini respondió con estado HTTP 503","ruta":"/consultar"}

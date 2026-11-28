@@ -2,13 +2,28 @@
 
 ## Proyecto y alcance
 
-Este es el repositorio [rodrigobati/RAG-MMA](https://github.com/rodrigobati/RAG-MMA), correspondiente al Trabajo Final de Carrera de la UNRN. Implementa un RAG adaptativo sobre perfiles técnicos y competitivos de luchadores de MMA: ingiere PDF, conserva fragmentos documentales y perfiles estructurados, y responde en español.
+Este es el repositorio [rodrigobati/RAG-MMA](https://github.com/rodrigobati/RAG-MMA), correspondiente al Trabajo Final de Carrera de la UNRN.
 
 La carpeta activa de desarrollo es este repositorio. Todas las rutas siguientes son relativas a su raíz. Las carpetas vecinas `Implementacion/`, `rag-front-end/` e `Implementacion-verificar/` no forman parte de esta implementación; no modificarlas ni sincronizarlas por defecto.
 
-Esta guía se revisó contra el código el 27 de octubre de 2026. Mantenerla actualizada con decisiones estables; usar los archivos actuales para comprobar versiones y configuración.
+## Dirección principal actual
 
-El sistema es un prototipo en evolución. La arquitectura descrita representa el estado actual, no una implementación terminada ni un diseño que deba conservarse sin cambios. El trabajo pendiente se resume más abajo y se desarrolla en [Plan de implementación](documentacion/PLAN_DE_IMPLEMENTACION.md).
+Desde el 28 de noviembre de 2026, la dirección principal acordada es **desarrollar un asistente de ciberseguridad de uso general apoyado por el RAG existente**, explorando esta evolución en la rama `rag-ciberseguridad`. La base de MMA quedó conservada en `rag-mma`.
+
+- El RAG debe aportar conocimiento recuperado de documentación sobre vulnerabilidades y procedimientos de prueba. Las referencias iniciales son **OWASP WSTG, CVE y NVD**, junto con los avisos de los fabricantes.
+- Contemplar consultas, análisis, planificación y ejecución de pruebas de penetración mediante herramientas en un entorno de laboratorio autorizado, interpretación de resultados y elaboración de informes con evidencias. Estas son posibilidades de desarrollo, no capacidades ya implementadas.
+- El RAG aportaría la documentación; el modelo coordinaría el análisis y las herramientas ejecutarían las pruebas. La ejecución requeriría incorporar las integraciones correspondientes.
+- Definir el proyecto con utilidad general para personas o equipos de informática y ciberseguridad, independientemente del contexto laboral particular del usuario. Mantener una visión amplia y comenzar con un caso pequeño y manejable, con propuestas y explicaciones sencillas y concretas.
+
+Consultar las [ideas y referencias para el RAG de ciberseguridad](documentacion/IDEAS_RAG_CIBERSEGURIDAD.md) para conservar este enfoque al continuar el trabajo.
+
+## Estado actual de la implementación
+
+El código todavía implementa un RAG adaptativo sobre perfiles técnicos y competitivos de luchadores de MMA: ingiere PDF, conserva fragmentos documentales y perfiles estructurados, y responde en español. La arquitectura, los contratos y los comandos descritos más abajo corresponden a esa base existente. Distinguir ese estado de la dirección de ciberseguridad acordada.
+
+La descripción de arquitectura se revisó contra el código el 27 de octubre de 2026. Mantenerla actualizada con decisiones estables; usar los archivos actuales para comprobar versiones y configuración.
+
+El sistema es un prototipo en evolución. La arquitectura descrita representa el estado actual, no una implementación terminada ni un diseño que deba conservarse sin cambios. Los pendientes técnicos del prototipo de MMA se resumen más abajo y se desarrollan en el [Plan de implementación](documentacion/PLAN_DE_IMPLEMENTACION.md); consultar ese plan según el alcance del pedido, sin tomarlo como un plan ya definido para ciberseguridad.
 
 ## Forma de trabajar
 
@@ -28,6 +43,7 @@ El sistema es un prototipo en evolución. La arquitectura descrita representa el
 
 | Ruta | Responsabilidad |
 | --- | --- |
+| `documentacion/IDEAS_RAG_CIBERSEGURIDAD.md` | Dirección actual de ciberseguridad, referencias OWASP WSTG y CVE/NVD, y posibilidades de análisis y pruebas en laboratorio. |
 | `README.md` | Arranque, uso y limitaciones del sistema completo. |
 | `documentacion/ARQUITECTURA_Y_FUNCIONAMIENTO.md` | Explicación detallada de componentes, clases, flujos y puntos de extensión. |
 | `documentacion/PLAN_DE_IMPLEMENTACION.md` | Problemas observados, evolución propuesta, prioridades, componentes afectados y criterios de aceptación. Consultarlo al trabajar en esas áreas. |

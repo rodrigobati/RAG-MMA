@@ -4,7 +4,7 @@ public record FragmentoRecuperado(
         String idPunto,
         String idDocumento,
         String nombreFuente,
-        int pagina,
+        Integer pagina,
         int indiceFragmento,
         Integer caracterInicio,
         Integer caracterFin,

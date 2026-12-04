@@ -41,48 +41,48 @@ class PruebaIntegracionBm25Qdrant {
         var sinBm25 = new ClienteQdrant(base, coleccion, 2, "Cosine", 0.2, false, 1.2, 0.75, 10, http);
         var conBm25 = new ClienteQdrant(base, coleccion, 2, "Cosine", 0.2, true, 1.2, 0.75, 10, http);
         float[] vector = {1, 0};
-        var alcance = AlcanceDocumental.soloDocumentos(List.of("ilia"));
+        var alcance = AlcanceDocumental.soloDocumentos(List.of("aviso-servidor"));
         assertEquals("1.20.0", http.obtenerJson(base, JsonNode.class).path("version").asText());
 
         sinBm25.inicializar();
         try {
             sinBm25.guardar(List.of(
-                    fragmento("ilia", 0, "Defensa de derribos", 1, 0),
-                    fragmento("ilia", 1, "Técnica de KO, BJJ y UFC", 0, 1),
-                    fragmento("otro", 0, "Técnica de KO, KO y BJJ", 1, 0),
-                    fragmento("ilia", 2, "de la y", 0, 1)));
+                    fragmento("aviso-servidor", 0, "Medidas de seguridad", 1, 0),
+                    fragmento("aviso-servidor", 1, "Análisis de TLS, XSS y SQL", 0, 1),
+                    fragmento("otro", 0, "Análisis de TLS, TLS y XSS", 1, 0),
+                    fragmento("aviso-servidor", 2, "de la y", 0, 1)));
             var baseVectorial = sinBm25.buscar(vector, 6, alcance.ids());
 
             conBm25.inicializar();
             conBm25.inicializar();
             assertEquals(baseVectorial, conBm25.buscar(vector, 6, alcance.ids()));
 
-            for (String consulta : List.of("tecnica", "KO", "BJJ", "UFC")) {
+            for (String consulta : List.of("analisis", "TLS", "XSS", "SQL")) {
                 var resultados = conBm25.buscarLexico(consulta, 1, alcance.ids());
                 assertEquals(1, resultados.size());
-                assertEquals("Técnica de KO, BJJ y UFC", resultados.get(0).texto());
+                assertEquals("Análisis de TLS, XSS y SQL", resultados.get(0).texto());
                 assertTrue(resultados.get(0).puntuacion() > 0);
             }
             assertTrue(conBm25.buscarLexico("de la y", 6, alcance.ids()).isEmpty());
             assertTrue(conBm25.buscarLexico("xyzterm", 6, alcance.ids()).isEmpty());
 
             var generador = mock(GeneradorVectores.class);
-            when(generador.generarVector("KO")).thenReturn(vector);
+            when(generador.generarVector("TLS")).thenReturn(vector);
             var servicio = new ServicioRecuperacionDocumental(generador, conBm25,
                     ModoRecuperacion.HIBRIDA, TipoPuntuacion.SIMILITUD_COSENO, 30, 30, 60);
-            var resultado = servicio.recuperar("KO", 2, alcance);
-            assertEquals(Set.of("Defensa de derribos", "Técnica de KO, BJJ y UFC"),
+            var resultado = servicio.recuperar("TLS", 2, alcance);
+            assertEquals(Set.of("Medidas de seguridad", "Análisis de TLS, XSS y SQL"),
                     resultado.seleccionados().stream().map(FragmentoRecuperado::texto).collect(Collectors.toSet()));
-            assertTrue(resultado.seleccionados().stream().allMatch(f -> f.idDocumento().equals("ilia")));
+            assertTrue(resultado.seleccionados().stream().allMatch(f -> f.idDocumento().equals("aviso-servidor")));
 
-            conBm25.eliminarPorIdDocumento("ilia");
-            conBm25.guardar(List.of(fragmento("ilia", 0, "Nueva defensa", 1, 0)));
-            assertTrue(conBm25.buscarLexico("KO", 6, alcance.ids()).isEmpty());
+            conBm25.eliminarPorIdDocumento("aviso-servidor");
+            conBm25.guardar(List.of(fragmento("aviso-servidor", 0, "Nueva mitigación", 1, 0)));
+            assertTrue(conBm25.buscarLexico("TLS", 6, alcance.ids()).isEmpty());
             var actualizado = conBm25.buscar(vector, 6, alcance.ids());
             assertEquals(1, actualizado.size());
-            assertEquals("Nueva defensa", actualizado.get(0).texto());
+            assertEquals("Nueva mitigación", actualizado.get(0).texto());
             assertEquals(baseVectorial.get(0).idPunto(), actualizado.get(0).idPunto());
-            assertEquals("otro", conBm25.buscarLexico("KO", 1, List.of()).get(0).idDocumento());
+            assertEquals("otro", conBm25.buscarLexico("TLS", 1, List.of()).get(0).idDocumento());
         } finally {
             var solicitud = new Request.Builder().url(base + "/collections/" + coleccion).delete().build();
             try (var respuesta = transporte.newCall(solicitud).execute()) {

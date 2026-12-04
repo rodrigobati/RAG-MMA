@@ -43,7 +43,7 @@ public record PropiedadesRag(
             @DefaultValue("http://localhost:6333")
             String url,
             @NotBlank
-            @DefaultValue("docs_chunks")
+            @DefaultValue("docs_ciberseguridad")
             String coleccion,
             @Positive
             @DefaultValue("384")

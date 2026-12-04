@@ -1,5 +1,8 @@
 package com.rag.aplicacion;
 
+import com.rag.aplicacion.modelo.DocumentoFuente;
+import com.rag.aplicacion.modelo.FichaCve;
+import com.rag.aplicacion.puerto.CatalogoCve;
 import com.rag.aplicacion.modelo.FragmentoDocumental;
 import com.rag.aplicacion.modelo.FragmentoVectorizado;
 import com.rag.aplicacion.modelo.ParametrosIngesta;
@@ -9,59 +12,45 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 
 @Service
 public class ServicioIngesta {
     private final GeneradorVectores generadorVectores;
     private final AlmacenDocumental almacenDocumental;
-    private final ServicioExtraccionMetadatos extractorMetadatos;
     private final ParametrosIngesta parametros;
+    private CatalogoCve catalogoCve;
 
     public ServicioIngesta(
             GeneradorVectores generadorVectores,
             AlmacenDocumental almacenDocumental,
-            ServicioExtraccionMetadatos extractorMetadatos,
-            ParametrosIngesta parametros) {
+            ParametrosIngesta parametros,
+            CatalogoCve catalogoCve) {
         this.generadorVectores = generadorVectores;
         this.almacenDocumental = almacenDocumental;
-        this.extractorMetadatos = extractorMetadatos;
         this.parametros = parametros;
+        this.catalogoCve = catalogoCve;
     }
 
-    static List<String> fragmentar(
-            String texto,
-            int tamanioMaximo,
-            int solapamiento) {
-        if (texto == null || texto.isEmpty()) {
-            return new ArrayList<>();
-        }
-        if (tamanioMaximo <= 0) {
-            throw new IllegalArgumentException(
-                    "tamanioMaximo debe ser mayor a cero");
-        }
-        if (solapamiento < 0 || solapamiento >= tamanioMaximo) {
-            throw new IllegalArgumentException(
-                    "solapamiento debe estar entre cero y tamanioMaximo - 1");
-        }
-
-        List<String> fragmentos = new ArrayList<>();
-        int inicio = 0;
-        int longitud = texto.length();
-        while (inicio < longitud) {
-            int fin = Math.min(inicio + tamanioMaximo, longitud);
-            if (fin > inicio) {
-                fragmentos.add(texto.substring(inicio, fin));
-            }
-            if (fin >= longitud) {
-                break;
-            }
-            int siguiente = fin - solapamiento;
-            inicio = siguiente > inicio ? siguiente : fin;
-        }
-        return fragmentos;
+    /** Incorpora contenido ya obtenido y devuelve su identidad estable en el almacén. */
+    public String ingerirDocumento(DocumentoFuente documento) throws Exception {
+        Objects.requireNonNull(documento, "El documento es obligatorio");
+        String referencia = documento.referencia();
+        String identidad = referencia.length() + ":" + referencia + documento.identificador();
+        String idDocumento = "fuente-" + UUID.nameUUIDFromBytes(
+                identidad.getBytes(StandardCharsets.UTF_8));
+        catalogoCve.eliminarPorDocumento(idDocumento);
+        almacenDocumental.eliminarPorIdDocumento(idDocumento);
+        List<FragmentoDocumental> lote = new ArrayList<>();
+        agregarFragmentos(documento.contenido(), idDocumento, referencia, null, lote);
+        procesarLote(lote);
+        documento.datosCve().ifPresent(datos -> catalogoCve.guardar(new FichaCve(idDocumento, referencia, datos)));
+        return idDocumento;
     }
 
     public void ingerirPdf(
@@ -88,16 +77,14 @@ public class ServicioIngesta {
                 normalizarNombreFuente(nombreFuente, idDocumento);
         System.out.println("Iniciando ingesta de PDF: " + ruta);
 
-        StringBuilder textoDocumentoCompleto = new StringBuilder();
         try (PDDocument documento = PDDocument.load(ruta.toFile())) {
             PDFTextStripper extractorTexto = new PDFTextStripper();
-            List<String> textosLote = new ArrayList<>();
-            List<FragmentoDocumental> fragmentosLote =
-                    new ArrayList<>();
+            List<FragmentoDocumental> lote = new ArrayList<>();
 
             int totalPaginas = documento.getNumberOfPages();
             System.out.println("Total de páginas: " + totalPaginas);
 
+            catalogoCve.eliminarPorDocumento(idDocumento);
             almacenDocumental.eliminarPorIdDocumento(idDocumento);
 
             for (int pagina = 1; pagina <= totalPaginas; pagina++) {
@@ -116,58 +103,8 @@ public class ServicioIngesta {
                                 + (texto != null ? texto.length() : 0)
                                 + " caracteres");
 
-                if (texto != null && !texto.isEmpty()) {
-                    textoDocumentoCompleto
-                            .append(texto)
-                            .append("\n\n");
-                }
-                if (texto == null || texto.trim().isEmpty()) {
-                    System.out.println("Página vacía, omitida");
-                    continue;
-                }
-
-                int cantidadFragmentos = 0;
-                int longitud = texto.length();
-                int inicio = 0;
-
-                while (inicio < longitud) {
-                    int fin = Math.min(
-                            inicio + parametros.tamanioFragmento(),
-                            longitud);
-                    if (fin > inicio) {
-                        String fragmento =
-                                texto.substring(inicio, fin).trim();
-                        if (!fragmento.isEmpty()) {
-                            cantidadFragmentos++;
-                            textosLote.add(fragmento);
-                            fragmentosLote.add(new FragmentoDocumental(
-                                    idDocumento,
-                                    fuenteCita,
-                                    pagina,
-                                    cantidadFragmentos,
-                                    inicio,
-                                    fin,
-                                    fragmento));
-
-                            if (textosLote.size()
-                                    >= parametros.tamanioLote()) {
-                                procesarLote(
-                                        textosLote,
-                                        fragmentosLote);
-                            }
-                        }
-                    }
-
-                    if (fin >= longitud) {
-                        break;
-                    }
-                    inicio = fin - parametros.solapamiento();
-                    if (inicio
-                            <= fin - parametros.tamanioFragmento()
-                            || inicio >= longitud) {
-                        inicio = fin;
-                    }
-                }
+                int cantidadFragmentos = agregarFragmentos(
+                        texto, idDocumento, fuenteCita, pagina, lote);
 
                 System.out.println(
                         "Total de fragmentos generados de la página "
@@ -176,27 +113,41 @@ public class ServicioIngesta {
                                 + cantidadFragmentos);
             }
 
-            if (!textosLote.isEmpty()) {
-                procesarLote(textosLote, fragmentosLote);
-            }
-
-            System.out.println(
-                    "\n=== EXTRAYENDO METADATOS ESTRUCTURADOS ===");
-            if (textoDocumentoCompleto.length() > 0) {
-                extractorMetadatos.extraerYGuardarMetadatosLuchador(
-                        idDocumento,
-                        textoDocumentoCompleto.toString());
-            } else {
-                System.out.println(
-                        "No se pudo extraer texto del documento "
-                                + "para generar metadatos");
-            }
+            procesarLote(lote);
         }
     }
 
-    private void procesarLote(
-            List<String> textos,
-            List<FragmentoDocumental> fragmentos) throws Exception {
+    private int agregarFragmentos(String texto, String idDocumento, String nombreFuente,
+            Integer pagina, List<FragmentoDocumental> lote) throws Exception {
+        if (texto == null || texto.isBlank()) {
+            return 0;
+        }
+        int indiceFragmento = 0;
+        int inicio = 0;
+        while (inicio < texto.length()) {
+            int fin = Math.min(inicio + parametros.tamanioFragmento(), texto.length());
+            String pasaje = texto.substring(inicio, fin).trim();
+            if (!pasaje.isEmpty()) {
+                indiceFragmento++;
+                lote.add(new FragmentoDocumental(idDocumento, nombreFuente, pagina,
+                        indiceFragmento, inicio, fin, pasaje));
+                if (lote.size() >= parametros.tamanioLote()) {
+                    procesarLote(lote);
+                }
+            }
+            if (fin == texto.length()) {
+                break;
+            }
+            inicio = fin - parametros.solapamiento();
+        }
+        return indiceFragmento;
+    }
+
+    private void procesarLote(List<FragmentoDocumental> fragmentos) throws Exception {
+        if (fragmentos.isEmpty()) {
+            return;
+        }
+        List<String> textos = fragmentos.stream().map(FragmentoDocumental::texto).toList();
         System.out.println(
                 "Procesando lote de "
                         + textos.size()
@@ -217,7 +168,6 @@ public class ServicioIngesta {
                     vectores.get(indice)));
         }
         almacenDocumental.guardar(fragmentosVectorizados);
-        textos.clear();
         fragmentos.clear();
     }
 

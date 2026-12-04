@@ -12,6 +12,7 @@ import com.rag.error.ExcepcionServicioExterno;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -336,7 +337,7 @@ public class ClienteQdrant implements AlmacenDocumental {
         String clavePunto =
                 fragmento.idDocumento()
                         + ":"
-                        + fragmento.pagina()
+                        + (fragmento.pagina() == null ? "sin-pagina" : fragmento.pagina())
                         + ":"
                         + fragmento.indiceFragmento();
         return UUID.nameUUIDFromBytes(
@@ -370,6 +371,48 @@ public class ClienteQdrant implements AlmacenDocumental {
         Map<String, Object> cuerpo = prepararConsulta(consulta, k, idsDocumentosPermitidos);
         cuerpo.put("using", CAMPO_TEXTO);
         return ejecutarConsulta(cuerpo, idsDocumentosPermitidos);
+    }
+
+    @Override
+    public List<String> buscarDocumentosPdfPorCve(List<String> identificadores) throws Exception {
+        if (identificadores.isEmpty()) {
+            return List.of();
+        }
+        var condiciones = identificadores.stream().map(id -> Map.of(
+                "key", CAMPO_TEXTO, "match", Map.of("text", id))).toList();
+        var patrones = identificadores.stream().map(id -> Pattern.compile(
+                "\\b" + Pattern.quote(id) + "\\b", Pattern.CASE_INSENSITIVE)).toList();
+        var documentos = new LinkedHashSet<String>();
+        JsonNode siguiente = null;
+        do {
+            Map<String, Object> cuerpo = new LinkedHashMap<>();
+            cuerpo.put("limit", 256);
+            cuerpo.put("with_payload", List.of("doc_id", CAMPO_TEXTO, "page"));
+            cuerpo.put("with_vector", false);
+            cuerpo.put("filter", Map.of(
+                    "must", List.of(Map.of("key", "page", "range", Map.of("gte", 1))),
+                    "should", condiciones));
+            if (siguiente != null) {
+                cuerpo.put("offset", siguiente);
+            }
+            JsonNode resultado = clienteHttp.enviarPostJson(
+                    urlColeccion() + "/points/scroll?timeout=" + tiempoConsultaSegundos,
+                    cuerpo, JsonNode.class).path("result");
+            if (!resultado.path("points").isArray()) {
+                throw new ExcepcionServicioExterno("Qdrant", "Respuesta inválida al buscar PDF por CVE");
+            }
+            for (JsonNode punto : resultado.path("points")) {
+                JsonNode carga = punto.path("payload");
+                String id = carga.path("doc_id").asText("");
+                String texto = carga.path(CAMPO_TEXTO).asText("");
+                if (carga.path("page").canConvertToInt() && carga.path("page").asInt() > 0
+                        && !id.isBlank() && patrones.stream().anyMatch(patron -> patron.matcher(texto).find())) {
+                    documentos.add(id);
+                }
+            }
+            siguiente = resultado.path("next_page_offset");
+        } while (!siguiente.isMissingNode() && !siguiente.isNull());
+        return List.copyOf(documentos);
     }
 
     private Map<String, Object> prepararConsulta(
@@ -431,10 +474,11 @@ public class ClienteQdrant implements AlmacenDocumental {
             JsonNode indice = cargaUtil.path("chunk_index");
             JsonNode texto = cargaUtil.path(CAMPO_TEXTO);
             String idDocumento = cargaUtil.path("doc_id").textValue();
+            String nombreFuente = cargaUtil.path("source_name").textValue();
             if (!(id.isTextual() || id.isIntegralNumber()) || id.asText().isBlank()
                     || idDocumento == null || idDocumento.isBlank()
                     || !puntuacion.isNumber() || !Double.isFinite(puntuacion.asDouble())
-                    || !esEnteroDesde(pagina, 1)
+                    || !tieneProcedenciaValida(pagina, nombreFuente)
                     || !esEnteroDesde(indice, 0)
                     || !texto.isTextual()) {
                 throw new ExcepcionServicioExterno("Qdrant",
@@ -444,8 +488,6 @@ public class ClienteQdrant implements AlmacenDocumental {
                     && !idsDocumentosPermitidos.contains(idDocumento)) {
                 throw new ExcepcionServicioExterno("Qdrant", "Qdrant devolvió un punto fuera del filtro documental");
             }
-            String nombreFuente =
-                    cargaUtil.path("source_name").textValue();
             if (nombreFuente == null || nombreFuente.isBlank()) {
                 nombreFuente = idDocumento;
             }
@@ -453,7 +495,7 @@ public class ClienteQdrant implements AlmacenDocumental {
                     id.asText(),
                     idDocumento,
                     nombreFuente,
-                    pagina.asInt(),
+                    pagina.isNull() ? null : pagina.asInt(),
                     indice.asInt(),
                     enteroONulo(cargaUtil, "char_start"),
                     enteroONulo(cargaUtil, "char_end"),
@@ -461,6 +503,11 @@ public class ClienteQdrant implements AlmacenDocumental {
                     texto.textValue()));
         }
         return List.copyOf(fragmentos);
+    }
+
+    private boolean tieneProcedenciaValida(JsonNode pagina, String referencia) {
+        return esEnteroDesde(pagina, 1)
+                || (pagina.isNull() && referencia != null && !referencia.isBlank());
     }
 
     private Integer enteroONulo(JsonNode nodo, String campo) {

@@ -107,6 +107,15 @@ export const consultar = async (
   return interpretarRespuestaJson<RespuestaConsulta>(respuesta);
 };
 
+export const incorporarCve = async (identificador: string): Promise<RespuestaCarga> => {
+  const respuesta = await solicitarApi('/incorporar-cve', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ identificador }),
+  });
+  return interpretarRespuestaJson<RespuestaCarga>(respuesta);
+};
+
 export const obtenerUrlBaseApi = (): string => URL_BASE_API;
 
 export const obtenerMensajeErrorApi = (
@@ -120,7 +129,7 @@ export const obtenerMensajeErrorApi = (
     if (error.estado === 503) {
       return (
         error.message +
-        ' Verificá que Qdrant, PostgreSQL, Ollama y el servicio de vectores estén disponibles.'
+        ' Verificá que Qdrant, el proveedor de lenguaje y el servicio de vectores estén disponibles.'
       );
     }
     return error.message;

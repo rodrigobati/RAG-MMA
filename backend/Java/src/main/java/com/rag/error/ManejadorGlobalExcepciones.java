@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -15,6 +14,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
+import org.springframework.web.servlet.NoHandlerFoundException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.Instant;
 
@@ -64,14 +65,15 @@ public class ManejadorGlobalExcepciones {
                 solicitud);
     }
 
-    @ExceptionHandler(ExcepcionRecursoNoEncontrado.class)
-    public ResponseEntity<ErrorApi> manejarNoEncontrado(
-            ExcepcionRecursoNoEncontrado excepcion,
+    @ExceptionHandler({NoHandlerFoundException.class, NoResourceFoundException.class,
+            ExcepcionRecursoNoEncontrado.class})
+    public ResponseEntity<ErrorApi> manejarRutaNoEncontrada(
+            Exception excepcion,
             HttpServletRequest solicitud) {
         return construirRespuesta(
                 HttpStatus.NOT_FOUND,
                 "RECURSO_NO_ENCONTRADO",
-                excepcion.getMessage(),
+                "El recurso solicitado no existe",
                 solicitud);
     }
 
@@ -98,18 +100,6 @@ public class ManejadorGlobalExcepciones {
                 HttpStatus.SERVICE_UNAVAILABLE,
                 "DEPENDENCIA_NO_DISPONIBLE",
                 excepcion.getMessage(),
-                solicitud);
-    }
-
-    @ExceptionHandler(DataAccessException.class)
-    public ResponseEntity<ErrorApi> manejarBaseDatos(
-            DataAccessException excepcion,
-            HttpServletRequest solicitud) {
-        REGISTRO.error("Falló el acceso a la base de datos", excepcion);
-        return construirRespuesta(
-                HttpStatus.SERVICE_UNAVAILABLE,
-                "BASE_DATOS_NO_DISPONIBLE",
-                "La base de datos no está disponible",
                 solicitud);
     }
 

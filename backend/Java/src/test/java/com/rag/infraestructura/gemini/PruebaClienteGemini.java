@@ -47,15 +47,15 @@ class PruebaClienteGemini {
                     {"status":"completed","steps":[
                       {"type":"thought","content":[{"type":"text","text":"Análisis interno"}]},
                       {"type":"model_output","content":[
-                        {"type":"text","text":"Buena defensa"},
+                        {"type":"text","text":"El módulo está"},
                         {"type":"image","mime_type":"image/png"},
-                        {"type":"text","text":" de derribos. [C1]"}
+                        {"type":"text","text":" habilitado. [C1]"}
                       ]}
                     ]}
                     """);
         });
 
-        assertEquals("Buena defensa de derribos. [C1]",
+        assertEquals("El módulo está habilitado. [C1]",
                 cliente.generarRespuesta("¿Qué dice el documento?").contenido());
     }
 

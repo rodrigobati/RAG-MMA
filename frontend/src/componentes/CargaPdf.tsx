@@ -55,7 +55,7 @@ export const CargaPdf = ({
       establecerMensaje({
         tipo: 'error',
         texto:
-          'Seleccioná un PDF válido con el perfil de un luchador de MMA',
+          'Seleccioná un documento PDF válido',
       });
       establecerArchivo(null);
       evento.target.value = '';
@@ -81,7 +81,7 @@ export const CargaPdf = ({
       establecerMensaje({
         tipo: 'error',
         texto:
-          'Seleccioná el perfil PDF de un luchador y proporcioná un ID',
+          'Seleccioná un documento PDF y proporcioná un ID',
       });
       return;
     }
@@ -121,7 +121,7 @@ export const CargaPdf = ({
         tipo: 'error',
         texto: obtenerMensajeErrorApi(
           error,
-          'No se pudo subir el perfil'
+          'No se pudo subir el documento'
         ),
       });
     } finally {
@@ -134,12 +134,11 @@ export const CargaPdf = ({
       <div className="flex items-center gap-2 mb-4">
         <Upload className="w-5 h-5 text-blue-600" />
         <h2 className="text-lg font-semibold text-gray-900">
-          Subir perfil de luchador
+          Subir documentación
         </h2>
       </div>
       <p className="text-sm text-gray-600 mb-4">
-        El archivo debe contener un perfil técnico o competitivo de un
-        luchador de MMA.
+        Cargá documentación de ciberseguridad con texto seleccionable.
       </p>
 
       <form onSubmit={cargarArchivo} className="space-y-4" noValidate>
@@ -148,7 +147,7 @@ export const CargaPdf = ({
             htmlFor="entrada-pdf"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Perfil del luchador en PDF
+            Documento en PDF
           </label>
           <input
             ref={referenciaEntradaArchivo}
@@ -173,7 +172,7 @@ export const CargaPdf = ({
             htmlFor="id-documento"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            ID del perfil
+            ID del documento
           </label>
           <input
             id="id-documento"
@@ -185,14 +184,14 @@ export const CargaPdf = ({
                 establecerMensaje(null);
               }
             }}
-            placeholder="ej.: ilia-topuria-perfil"
+            placeholder="ej.: aviso-seguridad-servidor"
             disabled={cargando || deshabilitada}
             maxLength={LIMITE_ID_DOCUMENTO}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed text-sm"
           />
           <p className="mt-1 text-xs text-gray-500">
             Se recomienda usar minúsculas, números y guiones. Reutilizar un ID
-            reemplaza los fragmentos anteriores de ese perfil.
+            reemplaza los fragmentos anteriores de ese documento.
           </p>
         </div>
 
@@ -214,7 +213,7 @@ export const CargaPdf = ({
           ) : (
             <>
               <Upload className="w-4 h-4" />
-              Subir e ingerir perfil
+              Subir e ingerir documento
             </>
           )}
         </button>

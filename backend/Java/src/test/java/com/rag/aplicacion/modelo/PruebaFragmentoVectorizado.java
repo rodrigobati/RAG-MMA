@@ -39,8 +39,8 @@ class PruebaFragmentoVectorizado {
 
     private FragmentoDocumental fragmentoDocumental() {
         return new FragmentoDocumental(
-                "ilia",
-                "ilia.pdf",
+                "aviso-servidor",
+                "aviso-servidor.pdf",
                 1,
                 1,
                 0,

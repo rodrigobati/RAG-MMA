@@ -25,26 +25,26 @@ class PruebaValidadorRespuestaDocumental {
         ResultadoValidacionDocumental resultado = validador.validar(
                 """
                 Respuesta:
-                - Presiona de forma constante [C1].
-                - Tiene una victoria inexistente [C9].
+                - Requiere el módulo habilitado [C1].
+                - Requiere una versión no documentada [C9].
                 Esta línea no tiene cita.
                 """,
                 citas());
 
         assertTrue(resultado.verificable());
-        assertEquals("- Presiona de forma constante. [C1]", resultado.respuesta());
+        assertEquals("- Requiere el módulo habilitado. [C1]", resultado.respuesta());
         assertEquals(List.of("C1"), resultado.citas().stream().map(Cita::id).toList());
     }
 
     @Test
     void omiteLineasVaciasSinPerderLasAfirmacionesConCitas() {
         ResultadoValidacionDocumental resultado = validador.validar(
-                "\nPresiona de forma constante [C1].\n \t\nTiene precisión [C2].\n",
+                "\nRequiere el módulo habilitado [C1].\n \t\nExiste una actualización [C2].\n",
                 citas());
 
         assertTrue(resultado.verificable());
         assertEquals(
-                "- Presiona de forma constante. [C1]\n- Tiene precisión. [C2]",
+                "- Requiere el módulo habilitado. [C1]\n- Existe una actualización. [C2]",
                 resultado.respuesta());
         assertEquals(List.of("C1", "C2"), resultado.citas().stream().map(Cita::id).toList());
     }
@@ -52,12 +52,12 @@ class PruebaValidadorRespuestaDocumental {
     @Test
     void admiteIdsEnMinusculaVariasCitasYEliminaDuplicados() {
         ResultadoValidacionDocumental resultado = validador.validar(
-                "1. Combina presión y precisión [c1][C2][C2].",
+                "1. Documenta la condición y su mitigación [c1][C2][C2].",
                 citas());
 
         assertTrue(resultado.verificable());
         assertEquals(
-                "- Combina presión y precisión. [C1][C2]",
+                "- Documenta la condición y su mitigación. [C1][C2]",
                 resultado.respuesta());
         assertEquals(2, resultado.citas().size());
     }
@@ -92,23 +92,23 @@ class PruebaValidadorRespuestaDocumental {
     }
 
     @Test
-    void conservaLasDosPartesDeUnaRespuestaSobreTopuria() {
-        Cita topuria = cita(
+    void conservaLasDosPartesDeUnaRespuestaSobreServidor() {
+        Cita aviso = cita(
                 "C3",
-                "La principal fortaleza de Topuria es castigar errores mínimos. "
-                        + "Aprovecha errores de distancia o postura para hacerlo.");
+                "El aviso exige una versión afectada del servidor. "
+                        + "También requiere que el módulo esté habilitado.");
         ResultadoValidacionDocumental resultado = validador.validar(
                 """
-                La principal fortaleza es castigar errores mínimos [C3].
-                La utiliza aprovechando errores de distancia o postura [C3].
+                La condición es utilizar una versión afectada [C3].
+                Además requiere el módulo habilitado [C3].
                 """,
-                List.of(topuria));
+                List.of(aviso));
 
         assertTrue(resultado.verificable());
         assertEquals(
                 """
-                - La principal fortaleza es castigar errores mínimos. [C3]
-                - La utiliza aprovechando errores de distancia o postura. [C3]""",
+                - La condición es utilizar una versión afectada. [C3]
+                - Además requiere el módulo habilitado. [C3]""",
                 resultado.respuesta());
         assertEquals(List.of("C3"), resultado.citas().stream().map(Cita::id).toList());
     }
@@ -125,8 +125,8 @@ class PruebaValidadorRespuestaDocumental {
 
     private List<Cita> citas() {
         return List.of(
-                cita("C1", "El luchador presiona de forma constante."),
-                cita("C2", "El perfil describe precisión en el golpeo."));
+                cita("C1", "El software presiona de forma constante."),
+                cita("C2", "El aviso describe una mitigación del servidor."));
     }
 
     private Cita cita(String id, String texto) {

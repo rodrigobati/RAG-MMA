@@ -2,6 +2,8 @@ export type TipoPuntuacion = 'SIMILITUD_COSENO' | 'VECTORIAL' | 'BM25' | 'RRF';
 
 export type ModoRecuperacion = 'VECTORIAL' | 'LEXICA' | 'HIBRIDA';
 
+export type TipoConsulta = 'SEMANTICA' | 'ESTRUCTURADA' | 'ESTRUCTURADA_SEMANTICA';
+
 export interface Cita {
   id: string;
   localizador: string;
@@ -18,6 +20,7 @@ export interface Cita {
 }
 
 export interface RespuestaConsulta {
+  tipoConsulta?: TipoConsulta;
   respuesta: string;
   citas: Cita[];
   recuperacion?: {
@@ -29,6 +32,8 @@ export interface RespuestaConsulta {
 export interface SolicitudConsulta {
   pregunta: string;
   k?: number;
+  tipoConsulta?: TipoConsulta;
+  modoRecuperacion?: ModoRecuperacion;
 }
 
 export interface RespuestaCarga {

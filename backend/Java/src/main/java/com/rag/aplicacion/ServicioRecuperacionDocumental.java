@@ -18,6 +18,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
+import java.text.Normalizer;
+import java.util.Locale;
+import java.util.function.Predicate;
 
 public class ServicioRecuperacionDocumental {
     private static final Logger LOG = LoggerFactory.getLogger(ServicioRecuperacionDocumental.class);
@@ -29,6 +33,12 @@ public class ServicioRecuperacionDocumental {
     private final int limiteVectorial;
     private final int limiteLexico;
     private final int constanteRrf;
+    private Pattern identificadorCve = Pattern.compile("\\bCVE-[0-9]{4}-[0-9]{4,}\\b", Pattern.CASE_INSENSITIVE);
+    private Predicate<FragmentoRecuperado> esDescripcion;
+    private Pattern consultaDescriptiva = Pattern.compile(
+            "\\b(?:que\\s+vulnerabilidad(?:es)?\\s+describ\\w*"
+                    + "|(?:describ\\w*|explic\\w*)\\s+(?:(?:la|las|una|unas|esta|estas)\\s+)?(?:vulnerabilidad(?:es)?|cve)"
+                    + "|en\\s+que\\s+consiste(?:n)?\\s+(?:(?:la|las|una|unas|esta|estas)\\s+)?(?:vulnerabilidad(?:es)?|cve))\\b");
 
     public ServicioRecuperacionDocumental(
             GeneradorVectores generadorVectores,
@@ -38,6 +48,13 @@ public class ServicioRecuperacionDocumental {
             int limiteVectorial,
             int limiteLexico,
             int constanteRrf) {
+        this(generadorVectores, almacen, modo, tipoVectorial, limiteVectorial, limiteLexico, constanteRrf, null);
+    }
+
+    public ServicioRecuperacionDocumental(
+            GeneradorVectores generadorVectores, AlmacenDocumental almacen, ModoRecuperacion modo,
+            TipoPuntuacion tipoVectorial, int limiteVectorial, int limiteLexico, int constanteRrf,
+            Predicate<FragmentoRecuperado> esDescripcion) {
         this.generadorVectores = generadorVectores;
         this.almacen = almacen;
         this.modo = modo;
@@ -45,10 +62,20 @@ public class ServicioRecuperacionDocumental {
         this.limiteVectorial = limiteVectorial;
         this.limiteLexico = limiteLexico;
         this.constanteRrf = constanteRrf;
+        this.esDescripcion = esDescripcion;
     }
 
     public ResultadoRecuperacion recuperar(String pregunta, int k, AlcanceDocumental alcance)
             throws Exception {
+        return recuperar(pregunta, k, alcance, null);
+    }
+
+    public ResultadoRecuperacion recuperar(String pregunta, int k, AlcanceDocumental alcance,
+            ModoRecuperacion modoSolicitado) throws Exception {
+        ModoRecuperacion modo = modoSolicitado == null ? this.modo : modoSolicitado;
+        boolean priorizar = esDescripcion != null && alcance.tipo() == AlcanceDocumental.Tipo.SOLO_DOCUMENTOS
+                && consultaDescriptiva.matcher(Normalizer.normalize(pregunta, Normalizer.Form.NFD)
+                        .replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT)).find();
         long inicio = System.nanoTime();
         long vectorizacionMs = 0;
         long vectorialMs = 0;
@@ -65,7 +92,9 @@ public class ServicioRecuperacionDocumental {
                     etapa = "BM25";
                     long inicioLexico = System.nanoTime();
                     lexicos = almacen.buscarLexico(
-                            pregunta, modo == ModoRecuperacion.HIBRIDA ? limiteLexico : k, alcance.ids());
+                            consultaLexica(pregunta, alcance),
+                            priorizar ? Math.max(k, limiteLexico)
+                                    : modo == ModoRecuperacion.HIBRIDA ? limiteLexico : k, alcance.ids());
                     lexicoMs = transcurrido(inicioLexico);
                 }
                 if (modo != ModoRecuperacion.LEXICA) {
@@ -76,7 +105,8 @@ public class ServicioRecuperacionDocumental {
                     etapa = "búsqueda vectorial";
                     long inicioBusqueda = System.nanoTime();
                     vectoriales = almacen.buscar(
-                            vector, modo == ModoRecuperacion.HIBRIDA ? limiteVectorial : k, alcance.ids());
+                            vector, priorizar ? Math.max(k, limiteVectorial)
+                                    : modo == ModoRecuperacion.HIBRIDA ? limiteVectorial : k, alcance.ids());
                     vectorialMs = transcurrido(inicioBusqueda);
                 }
 
@@ -88,16 +118,20 @@ public class ServicioRecuperacionDocumental {
                     seleccionados = fusion.values().stream()
                             .sorted(Comparator.comparingDouble(FragmentoRecuperado::puntuacion)
                                     .reversed().thenComparing(FragmentoRecuperado::idPunto))
-                            .limit(k)
                             .toList();
                 } else {
                     List<FragmentoRecuperado> candidatos =
                             modo == ModoRecuperacion.LEXICA ? lexicos : vectoriales;
                     seleccionados = candidatos.stream()
                             .filter(ServicioRecuperacionDocumental::tieneTexto)
-                            .limit(k)
                             .toList();
                 }
+                var pasajes = seleccionados.stream();
+                if (priorizar) {
+                    // Orden estable: conserva el ranking relativo y las puntuaciones de cada grupo.
+                    pasajes = pasajes.sorted(Comparator.comparing(fragmento -> !esDescripcion.test(fragmento)));
+                }
+                seleccionados = pasajes.limit(k).toList();
             }
         } catch (Exception excepcion) {
             LOG.warn("Recuperación fallida. modo={} alcance={} etapa={} totalMs={} error={}",
@@ -108,9 +142,9 @@ public class ServicioRecuperacionDocumental {
         var tiempos = new ResultadoRecuperacion.Tiempos(
                 vectorizacionMs, vectorialMs, lexicoMs, transcurrido(inicio));
         LOG.info("Recuperación modo={} alcance={} k={} vectoriales={} léxicos={} duplicados={} "
-                        + "seleccionados={} tiempos={}",
+                        + "seleccionados={} prioridadDescripciones={} tiempos={}",
                 modo, alcance.tipo(), k, vectoriales.size(), lexicos.size(), duplicados,
-                seleccionados.size(), tiempos);
+                seleccionados.size(), priorizar, tiempos);
         LOG.debug("Límites vectorial={} léxico={} constanteRrf={}", limiteVectorial, limiteLexico, constanteRrf);
         TipoPuntuacion tipoPuntuacion = switch (modo) {
             case VECTORIAL -> tipoVectorial;
@@ -143,6 +177,15 @@ public class ServicioRecuperacionDocumental {
             });
         }
         return conTexto;
+    }
+
+    private String consultaLexica(String pregunta, AlcanceDocumental alcance) {
+        if (alcance.tipo() != AlcanceDocumental.Tipo.SOLO_DOCUMENTOS) {
+            return pregunta;
+        }
+        String texto = identificadorCve.matcher(pregunta).replaceAll(" ").replaceAll("\\s+", " ").trim();
+        // Un ID sin otra información sigue siendo una consulta léxica válida.
+        return texto.codePoints().anyMatch(Character::isLetterOrDigit) ? texto : pregunta;
     }
 
     private static boolean tieneTexto(FragmentoRecuperado fragmento) {

@@ -1,5 +1,5 @@
 import { Database, FileCheck2 } from 'lucide-react';
-import { ModoRecuperacion, RespuestaConsulta } from '../tipos';
+import { ModoRecuperacion, RespuestaConsulta, TipoConsulta } from '../tipos';
 import { ListaCitas } from './ListaCitas';
 
 interface PropiedadesPanelRespuesta {
@@ -10,6 +10,12 @@ const etiquetasRecuperacion: Record<ModoRecuperacion, string> = {
   VECTORIAL: 'Búsqueda vectorial',
   LEXICA: 'Búsqueda léxica (BM25)',
   HIBRIDA: 'Búsqueda híbrida',
+};
+
+const etiquetasTipo: Record<TipoConsulta, string> = {
+  SEMANTICA: 'Consulta semántica',
+  ESTRUCTURADA: 'Consulta estructurada',
+  ESTRUCTURADA_SEMANTICA: 'Consulta combinada',
 };
 
 const representarRespuesta = (
@@ -82,6 +88,9 @@ export const PanelRespuesta = ({
           </span>
         </div>
 
+        {respuesta.tipoConsulta && (
+          <p className="mb-2 text-xs text-gray-600">{etiquetasTipo[respuesta.tipoConsulta]}</p>
+        )}
         {respuesta.recuperacion && (
           <p className="mb-2 text-xs text-gray-600">
             {etiquetasRecuperacion[respuesta.recuperacion.modo]}
@@ -94,7 +103,13 @@ export const PanelRespuesta = ({
         </p>
       </div>
 
-      <ListaCitas citas={citas} />
+      {respuesta.tipoConsulta === 'ESTRUCTURADA' ? (
+        <p className="text-sm text-gray-600">
+          Este recorrido utiliza datos estructurados. Los listados incluyen las referencias de origen.
+        </p>
+      ) : (
+        <ListaCitas citas={citas} />
+      )}
     </section>
   );
 };

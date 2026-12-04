@@ -6,6 +6,7 @@
 *.class
 *.jar
 *.war
+**/datos/
 
 # Entornos y cachés de Python
 **/venv/

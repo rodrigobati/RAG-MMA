@@ -23,4 +23,7 @@ public interface AlmacenDocumental {
             String pregunta,
             int cantidad,
             List<String> idsDocumentosPermitidos) throws Exception;
+
+    /** IDs de PDF con al menos una mención literal de los CVE solicitados. */
+    List<String> buscarDocumentosPdfPorCve(List<String> identificadores) throws Exception;
 }

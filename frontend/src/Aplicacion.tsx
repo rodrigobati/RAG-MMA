@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { CargaPdf } from './componentes/CargaPdf';
 import { InterfazConsulta } from './componentes/InterfazConsulta';
+import { IncorporacionCve } from './componentes/IncorporacionCve';
 import {
   inicializarColeccion,
   obtenerMensajeErrorApi,
@@ -33,7 +34,7 @@ function Aplicacion() {
       establecerErrorInicializacion(
         obtenerMensajeErrorApi(
           error,
-          'No se pudo inicializar la base de perfiles'
+          'No se pudo inicializar la base documental'
         )
       );
     }
@@ -54,12 +55,11 @@ function Aplicacion() {
           <div className="flex items-center gap-3 mb-2">
             <BookOpen className="w-8 h-8 text-blue-600" />
             <h1 className="text-3xl font-bold text-gray-900">
-              RAG de luchadores de MMA
+              RAG de ciberseguridad
             </h1>
           </div>
           <p className="text-gray-600">
-            Ingiere perfiles técnicos en PDF y consulta información deportiva
-            de los luchadores.
+            Cargá PDF o incorporá CVE de NVD y consultá sus datos y fuentes.
           </p>
 
           {estadoInicializacion === 'lista' && (
@@ -68,7 +68,7 @@ function Aplicacion() {
               role="status"
             >
               <CheckCircle className="w-4 h-4" />
-              Base de perfiles inicializada
+              Base documental inicializada
             </div>
           )}
 
@@ -91,7 +91,7 @@ function Aplicacion() {
                 <XCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
                 <div>
                   <p className="text-sm font-semibold">
-                    No se pudo inicializar la base de perfiles
+                    No se pudo inicializar la base documental
                   </p>
                   <p className="mt-1 text-sm">{errorInicializacion}</p>
                 </div>
@@ -115,6 +115,9 @@ function Aplicacion() {
           />
         </div>
 
+        <IncorporacionCve alCompletarCarga={registrarCargaCompleta}
+          deshabilitada={estadoInicializacion !== 'lista'} />
+
         <div key={claveActualizacion}>
           <InterfazConsulta
             deshabilitada={estadoInicializacion !== 'lista'}
@@ -123,7 +126,7 @@ function Aplicacion() {
 
         <footer className="mt-12 pt-6 border-t border-gray-200">
           <p className="text-center text-sm text-gray-600 mb-2">
-            Dominio: perfiles técnicos y competitivos de luchadores de MMA
+            Dominio: ciberseguridad
           </p>
           <p className="text-center text-sm text-gray-500">
             Conectado a la API en{' '}

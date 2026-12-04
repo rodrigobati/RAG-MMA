@@ -62,37 +62,21 @@ services:
     networks:
       - rag-network
 
-  # Base de datos relacional para datos estructurados
-  postgres:
-    image: postgres:16-alpine
-    restart: unless-stopped
-    ports:
-      - "5432:5432"
-    environment:
-      - POSTGRES_DB=rag_fighters
-      - POSTGRES_USER=rag_user
-      - POSTGRES_PASSWORD=rag_password
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - rag-network
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U rag_user -d rag_fighters"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   # API Java (Spring Boot)
   java-api:
     build:
       context: ./backend/Java
       dockerfile: Dockerfile
     restart: unless-stopped
+    volumes:
+      - catalogo_cve:/app/datos
     ports:
       - "8080:8080"
     environment:
       - QDRANT_HOST=http://qdrant:6333
-      - QDRANT_COLECCION=${QDRANT_COLECCION:-docs_chunks}
+      - QDRANT_COLECCION=${QDRANT_COLECCION:-docs_ciberseguridad}
+      - CATALOGO_CVE_URL=${CATALOGO_CVE_URL:-jdbc:h2:file:./datos/catalogo-cve}
+      - NVD_API_URL=${NVD_API_URL:-https://services.nvd.nist.gov/rest/json/cves/2.0}
       - QDRANT_DIMENSIONES=${QDRANT_DIMENSIONES:-384}
       - QDRANT_DISTANCIA=${QDRANT_DISTANCIA:-Cosine}
       - QDRANT_UMBRAL_PUNTUACION=${QDRANT_UMBRAL_PUNTUACION:-0.2}
@@ -106,10 +90,6 @@ services:
       - URL_VECTORES=http://servicio-vectores:9000/generar-vectores
       - OLLAMA_URL=http://ollama:11434/api/generate
       - OLLAMA_MODEL=llama3.1:8b-instruct-q4_K_M
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/rag_fighters
-      - SPRING_DATASOURCE_USERNAME=rag_user
-      - SPRING_DATASOURCE_PASSWORD=rag_password
-      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
     depends_on:
       qdrant:
         condition: service_started
@@ -119,8 +99,6 @@ services:
         condition: service_healthy
       ollama-init:
         condition: service_completed_successfully
-      postgres:
-        condition: service_healthy
     networks:
       - rag-network
     healthcheck:
@@ -157,6 +135,6 @@ networks:
     driver: bridge
 
 volumes:
+  catalogo_cve:
   qdrant_storage:
   ollama_data:
-  postgres_data:

@@ -10,7 +10,7 @@ import {
   consultar,
   obtenerMensajeErrorApi,
 } from '../servicios/api';
-import { RespuestaConsulta } from '../tipos';
+import { ModoRecuperacion, RespuestaConsulta, TipoConsulta } from '../tipos';
 import { PanelRespuesta } from './PanelRespuesta';
 
 interface PropiedadesInterfazConsulta {
@@ -19,9 +19,11 @@ interface PropiedadesInterfazConsulta {
 
 const LIMITE_PREGUNTA = 1000;
 const PREGUNTAS_EJEMPLO = [
-  '¿Cuáles son las fortalezas técnicas de Ilia Topuria?',
-  '¿Qué luchadores tienen más de 15 victorias?',
-  'Entre los luchadores georgianos, ¿qué estilos de pelea se destacan?',
+  '¿Qué CVE se publicaron después de 2021?',
+  'Explicá las CVE publicadas entre 2021 y 2022',
+  '¿Qué versiones afectadas menciona el documento?',
+  '¿Qué mitigaciones recomienda el aviso de seguridad?',
+  '¿Qué condiciones requiere la vulnerabilidad descrita?',
 ];
 
 export const InterfazConsulta = ({
@@ -29,6 +31,8 @@ export const InterfazConsulta = ({
 }: PropiedadesInterfazConsulta) => {
   const [pregunta, establecerPregunta] = useState('');
   const [k, establecerK] = useState(6);
+  const [tipo, establecerTipo] = useState<TipoConsulta | ''>('');
+  const [modo, establecerModo] = useState<ModoRecuperacion | ''>('');
   const [cargando, establecerCargando] = useState(false);
   const [respuesta, establecerRespuesta] =
     useState<RespuestaConsulta | null>(null);
@@ -40,7 +44,7 @@ export const InterfazConsulta = ({
     const preguntaNormalizada = pregunta.trim();
 
     if (!preguntaNormalizada) {
-      establecerError('Ingresá una pregunta sobre los luchadores');
+      establecerError('Ingresá una pregunta sobre la documentación');
       return;
     }
     if (preguntaNormalizada.length > LIMITE_PREGUNTA) {
@@ -60,6 +64,8 @@ export const InterfazConsulta = ({
       const resultado = await consultar({
         pregunta: preguntaNormalizada,
         k,
+        tipoConsulta: tipo || undefined,
+        modoRecuperacion: modo || undefined,
       });
       establecerRespuesta(resultado);
     } catch (errorCapturado) {
@@ -80,7 +86,7 @@ export const InterfazConsulta = ({
         <div className="flex items-center gap-2 mb-4">
           <MessageSquare className="w-5 h-5 text-green-600" />
           <h2 className="text-lg font-semibold text-gray-900">
-            Consultar luchadores
+            Consultar ciberseguridad
           </h2>
         </div>
 
@@ -90,7 +96,7 @@ export const InterfazConsulta = ({
               htmlFor="pregunta"
               className="block text-sm font-medium text-gray-700 mb-2"
             >
-              Pregunta sobre los perfiles
+              Pregunta de ciberseguridad
             </label>
             <textarea
               id="pregunta"
@@ -99,7 +105,7 @@ export const InterfazConsulta = ({
                 establecerPregunta(evento.target.value);
                 if (error) establecerError(null);
               }}
-              placeholder="¿Cuáles son las fortalezas técnicas de Ilia Topuria?"
+              placeholder="¿Qué versiones afectadas menciona el documento?"
               disabled={cargando || deshabilitada}
               maxLength={LIMITE_PREGUNTA}
               aria-describedby="ayuda-pregunta conteo-pregunta"
@@ -108,8 +114,7 @@ export const InterfazConsulta = ({
             />
             <div className="mt-1 flex justify-between gap-4 text-xs text-gray-500">
               <span id="ayuda-pregunta">
-                Admite consultas semánticas, estructuradas y
-                estructuradas-semánticas.
+                Consultá documentos o los identificadores y fechas de las CVE incorporadas.
               </span>
               <span id="conteo-pregunta">
                 {pregunta.length}/{LIMITE_PREGUNTA}
@@ -137,6 +142,41 @@ export const InterfazConsulta = ({
             </div>
           </div>
 
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="tipo-consulta" className="mb-2 block text-sm font-medium text-gray-700">
+                Tipo de consulta
+              </label>
+              <select id="tipo-consulta" value={tipo}
+                onChange={(evento) => establecerTipo(evento.target.value as TipoConsulta | '')}
+                disabled={cargando || deshabilitada}
+                className="w-full rounded-md border border-gray-300 p-2 text-sm">
+                <option value="">Automático</option>
+                <option value="SEMANTICA">Semántica (documental)</option>
+                <option value="ESTRUCTURADA">Estructurada (datos exactos)</option>
+                <option value="ESTRUCTURADA_SEMANTICA">Combinada (datos y documentos)</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="modo-recuperacion" className="mb-2 block text-sm font-medium text-gray-700">
+                Recuperación documental
+              </label>
+              <select id="modo-recuperacion" value={modo}
+                onChange={(evento) => establecerModo(evento.target.value as ModoRecuperacion | '')}
+                disabled={cargando || deshabilitada || tipo === 'ESTRUCTURADA'}
+                aria-describedby="ayuda-recuperacion"
+                className="w-full rounded-md border border-gray-300 p-2 text-sm">
+                <option value="">Configuración del servidor</option>
+                <option value="VECTORIAL">Vectorial</option>
+                <option value="LEXICA">Léxica (BM25)</option>
+                <option value="HIBRIDA">Híbrida (RRF)</option>
+              </select>
+              <p id="ayuda-recuperacion" className="mt-1 text-xs text-gray-500">
+                Se utiliza en consultas semánticas y combinadas.
+              </p>
+            </div>
+          </div>
+
           <div>
             <label
               htmlFor="valor-k"
@@ -151,7 +191,7 @@ export const InterfazConsulta = ({
               max="18"
               value={k}
               onChange={(evento) => establecerK(Number(evento.target.value))}
-              disabled={cargando || deshabilitada}
+              disabled={cargando || deshabilitada || tipo === 'ESTRUCTURADA'}
               className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-green-600 disabled:opacity-50 disabled:cursor-not-allowed"
             />
             <div className="flex justify-between text-xs text-gray-500 mt-1">
@@ -159,7 +199,7 @@ export const InterfazConsulta = ({
               <span>Más contexto (18)</span>
             </div>
             <p className="mt-1 text-xs text-gray-500">
-              Las consultas puramente estructuradas no utilizan este valor.
+              Limita los pasajes documentales; no limita los resultados estructurados.
             </p>
           </div>
 

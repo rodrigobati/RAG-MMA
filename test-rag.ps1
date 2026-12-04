@@ -41,7 +41,7 @@ try {
 
 Write-Host "4. Generación de vectores" -ForegroundColor Yellow
 try {
-    $cuerpo = @{ textos = @("Luchador de artes marciales mixtas") } | ConvertTo-Json
+    $cuerpo = @{ textos = @("Documentación de vulnerabilidades de software") } | ConvertTo-Json
     $respuesta = Invoke-RestMethod `
         -Uri http://localhost:9000/generar-vectores `
         -Method POST `
@@ -68,7 +68,7 @@ if ($Proveedor -eq "ollama") {
 Write-Host "6. Consulta sin exigir documentos cargados" -ForegroundColor Yellow
 try {
     $cuerpo = @{
-        pregunta = "¿Qué información contienen los perfiles disponibles?"
+        pregunta = "¿Qué información contienen los documentos disponibles?"
         k = 3
     } | ConvertTo-Json
     $respuesta = Invoke-RestMethod `

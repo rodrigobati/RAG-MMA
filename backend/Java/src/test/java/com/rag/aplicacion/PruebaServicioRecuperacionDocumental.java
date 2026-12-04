@@ -23,7 +23,7 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class PruebaServicioRecuperacionDocumental {
-    private static final String PREGUNTA = "defensa de derribos";
+    private static final String PREGUNTA = "configuración del servidor";
     private static final float[] VECTOR = {1, 0};
     private static final AlcanceDocumental SIN_FILTRO = AlcanceDocumental.SIN_RESTRICCION;
 
@@ -35,7 +35,7 @@ class PruebaServicioRecuperacionDocumental {
 
     @Test
     void fusionaPorPosicionConElMismoFiltroYConservaLosPuntajesOriginales() throws Exception {
-        var alcance = AlcanceDocumental.soloDocumentos(List.of("ilia"));
+        var alcance = AlcanceDocumental.soloDocumentos(List.of("aviso-servidor"));
         var a = fragmento("A", 0.9, "evidencia A");
         var b = fragmento("B", 0.7, "evidencia B");
         var c = fragmento("C", 19, "evidencia C");
@@ -136,7 +136,31 @@ class PruebaServicioRecuperacionDocumental {
                 TipoPuntuacion.SIMILITUD_COSENO, 25, 30, 60);
     }
 
+    @Test
+    void elIdentificadorYaFiltradoNoDominaBm25YLaPreguntaVectorialSeConserva() throws Exception {
+        String pregunta = "Describí CVE-2021-44224 y cve-2024-3094";
+        var alcance = AlcanceDocumental.soloDocumentos(List.of("apache", "xz"));
+        when(almacen.buscarLexico("Describí y", 30, alcance.ids())).thenReturn(List.of());
+        when(vectores.generarVector(pregunta)).thenReturn(VECTOR);
+        when(almacen.buscar(VECTOR, 25, alcance.ids())).thenReturn(List.of());
+        servicio(ModoRecuperacion.HIBRIDA).recuperar(pregunta, 6, alcance);
+        org.mockito.Mockito.verify(almacen).buscarLexico("Describí y", 30, alcance.ids());
+        org.mockito.Mockito.verify(vectores).generarVector(pregunta);
+    }
+
+    @Test
+    void noRetiraElIdentificadorSinFiltroNiDeUnaPreguntaQueSoloContieneElId() throws Exception {
+        for (var alcance : List.of(SIN_FILTRO, AlcanceDocumental.soloDocumentos(List.of("apache")))) {
+            when(almacen.buscarLexico("CVE-2021-44224", 6, alcance.ids())).thenReturn(List.of());
+            servicio(ModoRecuperacion.LEXICA).recuperar("CVE-2021-44224", 6, alcance);
+        }
+        String pregunta = "Describí CVE-2021-44224";
+        when(almacen.buscarLexico(pregunta, 6, List.of())).thenReturn(List.of());
+        servicio(ModoRecuperacion.LEXICA).recuperar(pregunta, 6, SIN_FILTRO);
+        org.mockito.Mockito.verify(almacen).buscarLexico(pregunta, 6, List.of());
+    }
+
     private FragmentoRecuperado fragmento(String id, double score, String texto) {
-        return new FragmentoRecuperado(id, "ilia", "ilia.pdf", 1, 0, 0, 12, score, texto);
+        return new FragmentoRecuperado(id, "aviso-servidor", "aviso-servidor.pdf", 1, 0, 0, 12, score, texto);
     }
 }

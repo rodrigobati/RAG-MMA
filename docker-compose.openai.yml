@@ -15,5 +15,3 @@ services:
         condition: service_started
       servicio-vectores:
         condition: service_healthy
-      postgres:
-        condition: service_healthy

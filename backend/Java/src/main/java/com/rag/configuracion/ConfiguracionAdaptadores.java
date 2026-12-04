@@ -5,12 +5,17 @@ import com.rag.aplicacion.ServicioRecuperacionDocumental;
 import com.rag.aplicacion.modelo.ModoRecuperacion;
 import com.rag.aplicacion.modelo.TipoPuntuacion;
 import com.rag.aplicacion.puerto.AlmacenDocumental;
+import com.rag.aplicacion.puerto.Fuente;
+import com.rag.aplicacion.puerto.CatalogoCve;
+import com.rag.infraestructura.CatalogoCveSql;
 import com.rag.aplicacion.puerto.GeneradorVectores;
 import com.rag.aplicacion.puerto.ModeloLenguaje;
 import com.rag.infraestructura.ClienteHttp;
 import com.rag.infraestructura.ClienteQdrant;
 import com.rag.infraestructura.ClienteVectoresSemanticos;
 import com.rag.infraestructura.gemini.ClienteGemini;
+import com.rag.infraestructura.nvd.FuenteNvd;
+import com.rag.infraestructura.nvd.IdentificadorDescripcionNvd;
 import com.rag.infraestructura.ollama.ClienteOllama;
 import com.rag.infraestructura.openai.ClienteOpenAI;
 import okhttp3.OkHttpClient;
@@ -20,6 +25,19 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration(proxyBeanMethods = false)
 public class ConfiguracionAdaptadores {
+
+    @Bean
+    public CatalogoCve catalogoCve(PropiedadesRag propiedades,
+            @Value("${rag.catalogo.url:jdbc:h2:file:./datos/catalogo-cve}") String url) {
+        return new CatalogoCveSql(url, propiedades.qdrant().coleccion());
+    }
+
+    @Bean
+    public Fuente fuenteNvd(
+            ClienteHttp clienteHttp,
+            @Value("${rag.fuentes.nvd.url:https://services.nvd.nist.gov/rest/json/cves/2.0}") String url) {
+        return new FuenteNvd(clienteHttp, url);
+    }
 
     @Bean
     public AlmacenDocumental almacenDocumental(
@@ -33,7 +51,7 @@ public class ConfiguracionAdaptadores {
                 qdrant.dimensiones(),
                 qdrant.distancia(),
                 qdrant.umbralPuntuacion(),
-                recuperacion.modo() != ModoRecuperacion.VECTORIAL,
+                true,
                 recuperacion.saturacionBm25(),
                 recuperacion.normalizacionBm25(),
                 recuperacion.tiempoQdrantSegundos(),
@@ -48,7 +66,7 @@ public class ConfiguracionAdaptadores {
                 ? TipoPuntuacion.SIMILITUD_COSENO : TipoPuntuacion.VECTORIAL;
         return new ServicioRecuperacionDocumental(vectores, almacen, recuperacion.modo(),
                 tipoVectorial, recuperacion.limiteVectorial(), recuperacion.limiteLexico(),
-                recuperacion.constanteRrf());
+                recuperacion.constanteRrf(), new IdentificadorDescripcionNvd());
     }
 
     @Bean

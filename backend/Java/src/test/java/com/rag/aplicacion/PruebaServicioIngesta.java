@@ -1,5 +1,7 @@
 package com.rag.aplicacion;
 
+import com.rag.aplicacion.modelo.DocumentoFuente;
+import com.rag.aplicacion.modelo.FragmentoDocumental;
 import com.rag.aplicacion.modelo.FragmentoVectorizado;
 import com.rag.aplicacion.modelo.ParametrosIngesta;
 import com.rag.aplicacion.puerto.AlmacenDocumental;
@@ -8,6 +10,7 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -19,10 +22,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyList;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -39,34 +42,50 @@ class PruebaServicioIngesta {
     private GeneradorVectores generadorVectores;
     @Mock
     private AlmacenDocumental almacenDocumental;
-    @Mock
-    private ServicioExtraccionMetadatos servicioExtraccionMetadatos;
 
     @TempDir
     Path tempDir;
 
     @Test
-    void fragmentacionConservaSolapamientoYTerminaAlFinalDelDocumento() {
-        assertEquals(
-                List.of("abcd", "defg", "ghij"),
-                ServicioIngesta.fragmentar("abcdefghij", 4, 1));
+    void fragmentacionConservaSolapamientoYTerminaAlFinalDelDocumento() throws Exception {
+        ServicioIngesta servicio = new ServicioIngesta(generadorVectores, almacenDocumental,
+                new ParametrosIngesta(2, 4, 1), org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
+        List<FragmentoDocumental> guardados = capturarFragmentos();
+
+        String id = servicio.ingerirDocumento(new DocumentoFuente(
+                "aviso", "abcdefghij", "https://example.invalid/aviso"));
+
+        assertEquals(List.of("abcd", "defg", "ghij"),
+                guardados.stream().map(FragmentoDocumental::texto).toList());
+        assertEquals(List.of(0, 3, 6),
+                guardados.stream().map(FragmentoDocumental::caracterInicio).toList());
+        assertEquals(List.of(4, 7, 10),
+                guardados.stream().map(FragmentoDocumental::caracterFin).toList());
+        assertEquals(List.of(1, 2, 3),
+                guardados.stream().map(FragmentoDocumental::indiceFragmento).toList());
+        for (FragmentoDocumental fragmento : guardados) {
+            assertNull(fragmento.pagina());
+            assertEquals("https://example.invalid/aviso", fragmento.nombreFuente());
+            assertEquals(id, fragmento.idDocumento());
+        }
+        verify(almacenDocumental).eliminarPorIdDocumento(id);
+        verify(almacenDocumental, times(2)).guardar(anyList());
     }
 
     @Test
     void fragmentacionRechazaConfiguracionInvalida() {
-        assertThrows(IllegalArgumentException.class, () -> ServicioIngesta.fragmentar("texto", 0, 0));
-        assertThrows(IllegalArgumentException.class, () -> ServicioIngesta.fragmentar("texto", 4, 4));
-        assertThrows(IllegalArgumentException.class, () -> ServicioIngesta.fragmentar("texto", 4, -1));
+        assertThrows(IllegalArgumentException.class, () -> new ParametrosIngesta(8, 0, 0));
+        assertThrows(IllegalArgumentException.class, () -> new ParametrosIngesta(8, 4, 4));
+        assertThrows(IllegalArgumentException.class, () -> new ParametrosIngesta(8, 4, -1));
     }
 
     @Test
     void ingestaRepetidaReemplazaDocumentoYConservaUbicaciones() throws Exception {
-        Path pdf = crearPdf("Ilia Topuria tiene boxeo tecnico y grappling ofensivo.");
+        Path pdf = crearPdf("El aviso describe las versiones afectadas del servidor.");
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
                 almacenDocumental,
-                servicioExtraccionMetadatos,
-                PARAMETROS);
+                PARAMETROS, org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
         when(generadorVectores.generarVectores(anyList())).thenAnswer(invocation -> {
             List<String> textos = invocation.getArgument(0);
             return textos.stream().map(texto -> new float[] { 0.1f, 0.2f, 0.3f }).toList();
@@ -80,13 +99,11 @@ class PruebaServicioIngesta {
             return null;
         }).when(almacenDocumental).guardar(anyList());
 
-        servicio.ingerirPdf(pdf, "ilia-profile", "C:\\profiles\\ilia.pdf");
-        servicio.ingerirPdf(pdf, "ilia-profile", "C:\\profiles\\ilia.pdf");
+        servicio.ingerirPdf(pdf, "aviso-servidor", "C:\\documentos\\aviso.pdf");
+        servicio.ingerirPdf(pdf, "aviso-servidor", "C:\\documentos\\aviso.pdf");
 
         verify(almacenDocumental, times(2))
-                .eliminarPorIdDocumento("ilia-profile");
-        verify(servicioExtraccionMetadatos, times(2))
-                .extraerYGuardarMetadatosLuchador(eq("ilia-profile"), org.mockito.ArgumentMatchers.anyString());
+                .eliminarPorIdDocumento("aviso-servidor");
         assertEquals(2, instantaneasFragmentos.size());
         FragmentoVectorizado primero =
                 instantaneasFragmentos.get(0).get(0);
@@ -95,7 +112,7 @@ class PruebaServicioIngesta {
         assertEquals(
                 primero.fragmento(),
                 repetido.fragmento());
-        assertEquals("ilia.pdf", primero.fragmento().nombreFuente());
+        assertEquals("aviso.pdf", primero.fragmento().nombreFuente());
         assertEquals(1, primero.fragmento().pagina());
         assertEquals(1, primero.fragmento().indiceFragmento());
     }
@@ -105,8 +122,7 @@ class PruebaServicioIngesta {
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
                 almacenDocumental,
-                servicioExtraccionMetadatos,
-                PARAMETROS);
+                PARAMETROS, org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
 
         assertThrows(
                 IllegalArgumentException.class,
@@ -117,19 +133,75 @@ class PruebaServicioIngesta {
     }
 
     @Test
-    void fragmentacionAceptaTextoNuloOVacio() {
-        assertTrue(ServicioIngesta.fragmentar(null, 10, 0).isEmpty());
-        assertTrue(ServicioIngesta.fragmentar("", 10, 0).isEmpty());
+    void rechazaUnDocumentoNuloAntesDeModificarElAlmacen() {
+        ServicioIngesta servicio = new ServicioIngesta(generadorVectores, almacenDocumental, PARAMETROS, org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
+
+        assertThrows(NullPointerException.class, () -> servicio.ingerirDocumento(null));
+        org.mockito.Mockito.verifyNoInteractions(almacenDocumental, generadorVectores);
     }
 
     @Test
-    void unPdfSinTextoNoGeneraVectoresNiMetadatos() throws Exception {
+    void pdfYDocumentoFuenteUtilizanLaMismaFragmentacionConSusLocalizadores() throws Exception {
+        Path pdf = crearPdf("abcdefghijklmnopqrstuvwxyz");
+        String texto;
+        try (PDDocument documento = PDDocument.load(pdf.toFile())) {
+            texto = new PDFTextStripper().getText(documento);
+        }
+        ServicioIngesta servicio = new ServicioIngesta(generadorVectores, almacenDocumental,
+                new ParametrosIngesta(2, 9, 3), org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
+        List<FragmentoDocumental> guardados = capturarFragmentos();
+
+        servicio.ingerirPdf(pdf, "pdf", "aviso.pdf");
+        List<FragmentoDocumental> desdePdf = List.copyOf(guardados);
+        guardados.clear();
+        servicio.ingerirDocumento(new DocumentoFuente("aviso", texto, "https://example.invalid/aviso"));
+
+        assertEquals(desdePdf.stream().map(FragmentoDocumental::texto).toList(),
+                guardados.stream().map(FragmentoDocumental::texto).toList());
+        assertEquals(desdePdf.stream().map(FragmentoDocumental::caracterInicio).toList(),
+                guardados.stream().map(FragmentoDocumental::caracterInicio).toList());
+        assertEquals(desdePdf.stream().map(FragmentoDocumental::caracterFin).toList(),
+                guardados.stream().map(FragmentoDocumental::caracterFin).toList());
+        assertTrue(desdePdf.stream().allMatch(fragmento -> fragmento.pagina() == 1));
+        assertTrue(guardados.stream().allMatch(fragmento -> fragmento.pagina() == null));
+    }
+
+    @Test
+    void omiteVentanasVaciasYConservaPosicionesDelTextoAnteriorAlRecorte() throws Exception {
+        ServicioIngesta servicio = new ServicioIngesta(generadorVectores, almacenDocumental,
+                new ParametrosIngesta(2, 4, 1), org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
+        List<FragmentoDocumental> guardados = capturarFragmentos();
+
+        servicio.ingerirDocumento(new DocumentoFuente("aviso", "      abcdef", "fuente:aviso"));
+
+        assertEquals(List.of("a", "abcd", "def"),
+                guardados.stream().map(FragmentoDocumental::texto).toList());
+        assertEquals(3, guardados.get(0).caracterInicio());
+        assertEquals(7, guardados.get(0).caracterFin());
+        assertEquals(1, guardados.get(0).indiceFragmento());
+    }
+
+    private List<FragmentoDocumental> capturarFragmentos() throws Exception {
+        List<FragmentoDocumental> guardados = new ArrayList<>();
+        when(generadorVectores.generarVectores(anyList())).thenAnswer(invocacion -> {
+            List<String> textos = invocacion.getArgument(0);
+            return textos.stream().map(texto -> new float[]{0.1f, 0.2f}).toList();
+        });
+        doAnswer(invocacion -> {
+            List<FragmentoVectorizado> lote = invocacion.getArgument(0);
+            lote.stream().map(FragmentoVectorizado::fragmento).forEach(guardados::add);
+            return null;
+        }).when(almacenDocumental).guardar(anyList());
+        return guardados;
+    }
+
+    @Test
+    void unPdfSinTextoNoGeneraVectores() throws Exception {
         Path pdf = crearPdfVacio();
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
                 almacenDocumental,
-                servicioExtraccionMetadatos,
-                PARAMETROS);
+                PARAMETROS, org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
 
         servicio.ingerirPdf(pdf, "vacio", null);
         servicio.ingerirPdf(pdf, "vacio", "/");
@@ -137,8 +209,6 @@ class PruebaServicioIngesta {
         verify(almacenDocumental, times(2))
                 .eliminarPorIdDocumento("vacio");
         verify(generadorVectores, never()).generarVectores(anyList());
-        verify(servicioExtraccionMetadatos, never())
-                .extraerYGuardarMetadatosLuchador(eq("vacio"), org.mockito.ArgumentMatchers.anyString());
     }
 
     @Test
@@ -147,8 +217,7 @@ class PruebaServicioIngesta {
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
                 almacenDocumental,
-                servicioExtraccionMetadatos,
-                new ParametrosIngesta(1, 20, 0));
+                new ParametrosIngesta(1, 20, 0), org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
         when(generadorVectores.generarVectores(anyList()))
                 .thenAnswer(invocation -> List.of(new float[] { 0.1f, 0.2f }));
 
@@ -165,8 +234,7 @@ class PruebaServicioIngesta {
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
                 almacenDocumental,
-                servicioExtraccionMetadatos,
-                PARAMETROS);
+                PARAMETROS, org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
         when(generadorVectores.generarVectores(anyList()))
                 .thenReturn(List.of());
 
@@ -184,14 +252,13 @@ class PruebaServicioIngesta {
         ServicioIngesta servicio = new ServicioIngesta(
                 generadorVectores,
                 almacenDocumental,
-                servicioExtraccionMetadatos,
-                PARAMETROS);
+                PARAMETROS, org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class));
 
         assertThrows(Exception.class, () -> servicio.ingerirPdf(Path.of("\\"), "raiz"));
     }
 
     private Path crearPdf(String texto) throws Exception {
-        Path ruta = tempDir.resolve("fighter.pdf");
+        Path ruta = tempDir.resolve("documento.pdf");
         try (PDDocument documento = new PDDocument()) {
             PDPage pagina = new PDPage();
             documento.addPage(pagina);

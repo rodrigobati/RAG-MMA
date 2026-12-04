@@ -27,8 +27,8 @@ export const ListaCitas = ({ citas }: PropiedadesListaCitas) => {
         <div>
           <h3 className="text-sm font-semibold">Sin fragmentos citados</h3>
           <p className="mt-1 text-sm">
-            La respuesta puede provenir de los datos estructurados de los
-            luchadores o indicar que no hay evidencia documental suficiente.
+            La respuesta no incluye pasajes citados. Revisá si indica que falta
+            información documental suficiente.
           </p>
         </div>
       </div>

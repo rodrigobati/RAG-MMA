@@ -1,28 +1,18 @@
 server:
   port: 8080
 
-spring:
-  datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/rag_fighters}
-    username: ${SPRING_DATASOURCE_USERNAME:rag_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:rag_password}
-    driver-class-name: org.postgresql.Driver
-  jpa:
-    hibernate:
-      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
-    show-sql: false
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-        format_sql: true
-
 rag:
+  catalogo:
+    url: ${CATALOGO_CVE_URL:jdbc:h2:file:./datos/catalogo-cve}
   proveedor-llm: ${RAG_PROVEEDOR_LLM:ollama}
   modelo-openai: ${OPENAI_MODEL:}
   modelo-gemini: ${GEMINI_MODEL:}
+  fuentes:
+    nvd:
+      url: ${NVD_API_URL:https://services.nvd.nist.gov/rest/json/cves/2.0}
   qdrant:
     url: ${QDRANT_HOST:http://localhost:6333}
-    coleccion: ${QDRANT_COLECCION:docs_chunks}
+    coleccion: ${QDRANT_COLECCION:docs_ciberseguridad}
     dimensiones: ${QDRANT_DIMENSIONES:384}
     distancia: ${QDRANT_DISTANCIA:Cosine}
     umbral-puntuacion: ${QDRANT_UMBRAL_PUNTUACION:0.2}

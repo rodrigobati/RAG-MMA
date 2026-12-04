@@ -1,0 +1,44 @@
+{
+  "resultsPerPage": 1,
+  "startIndex": 0,
+  "totalResults": 1,
+  "format": "NVD_CVE",
+  "version": "2.0",
+  "timestamp": "2026-12-01T12:00:00.000",
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2026-12345",
+        "sourceIdentifier": "ejemplo@example.invalid",
+        "published": "2026-11-30T12:00:00.000",
+        "lastModified": "2026-12-01T12:00:00.000",
+        "vulnStatus": "Awaiting Analysis",
+        "descriptions": [
+          {"lang": "en", "value": "Synthetic record for tests; not actual vulnerability information."},
+          {"lang": "es", "value": "Registro sintético para pruebas; no describe una vulnerabilidad real."}
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:ejemplo:servidor:*:*:*:*:*:*:*:*",
+                    "versionStartIncluding": "1.0",
+                    "versionEndExcluding": "2.0",
+                    "matchCriteriaId": "00000000-0000-4000-8000-000000000001"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {"url": "https://example.invalid/aviso", "source": "ejemplo@example.invalid"}
+        ]
+      }
+    }
+  ]
+}

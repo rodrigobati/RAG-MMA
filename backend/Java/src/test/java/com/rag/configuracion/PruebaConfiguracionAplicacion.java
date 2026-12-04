@@ -1,13 +1,11 @@
 package com.rag.configuracion;
 
 import com.rag.aplicacion.modelo.ParametrosIngesta;
-import com.rag.repositorio.RepositorioLuchadores;
 import okhttp3.OkHttpClient;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -16,12 +14,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = {
-        "spring.autoconfigure.exclude="
-                + "org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,"
-                + "org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration,"
-                + "org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration",
         "rag.qdrant.url=http://qdrant-prueba:6333",
         "rag.qdrant.coleccion=coleccion-prueba",
+        "rag.catalogo.url=jdbc:h2:mem:configuracion-cve;DB_CLOSE_DELAY=-1",
         "rag.http.tiempo-conexion=2s",
         "rag.http.tiempo-lectura=3s",
         "rag.http.tiempo-escritura=4s",
@@ -32,9 +27,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @AutoConfigureMockMvc
 class PruebaConfiguracionAplicacion {
-
-    @MockBean
-    private RepositorioLuchadores repositorioLuchadores;
 
     @Autowired
     private PropiedadesRag propiedades;
@@ -47,6 +39,23 @@ class PruebaConfiguracionAplicacion {
 
     @Autowired
     private MockMvc simuladorMvc;
+    @Autowired
+    private com.rag.aplicacion.puerto.CatalogoCve catalogo;
+
+    @Test
+    void conectaElCatalogoSqlConLaClasificacionYElEndpointRealDeSpring() throws Exception {
+        catalogo.guardar(new com.rag.aplicacion.modelo.FichaCve("doc-configuracion", "https://example.invalid",
+                new com.rag.aplicacion.modelo.DatosCve("CVE-2050-12345",
+                        java.time.LocalDateTime.parse("2050-02-01T00:00:00"), null)));
+        simuladorMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/consultar")
+                        .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                        .content("{\"pregunta\":\"CVE publicadas desde 2050\"}"))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
+                        .jsonPath("$.tipoConsulta").value("ESTRUCTURADA"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
+                        .jsonPath("$.respuesta").value(org.hamcrest.Matchers.containsString("CVE-2050-12345")));
+    }
 
     @Test
     void enlazaPropiedadesYConstruyeLosComponentesConfigurados() {

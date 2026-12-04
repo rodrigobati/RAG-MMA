@@ -23,6 +23,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -36,7 +37,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class PruebaClienteQdrant {
     private static final String URL_QDRANT = "http://qdrant:6333";
-    private static final String URL_COLECCION = URL_QDRANT + "/collections/fighters";
+    private static final String URL_COLECCION = URL_QDRANT + "/collections/documentos";
 
     @Mock
     private ClienteHttp http;
@@ -48,7 +49,7 @@ class PruebaClienteQdrant {
     void preparar() {
         cliente = new ClienteQdrant(
                 "http://qdrant:6333",
-                "fighters",
+                "documentos",
                 384,
                 "Cosine",
                 0.2,
@@ -66,7 +67,7 @@ class PruebaClienteQdrant {
         assertDoesNotThrow(cliente::inicializar);
 
         verify(http).obtenerJson(
-                "http://qdrant:6333/collections/fighters",
+                "http://qdrant:6333/collections/documentos",
                 JsonNode.class);
     }
 
@@ -148,11 +149,11 @@ class PruebaClienteQdrant {
             throws Exception {
         when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class))).thenReturn(conversorJson.createObjectNode());
 
-        cliente.guardar(List.of(fragmentoVectorizado("ilia-profile")));
+        cliente.guardar(List.of(fragmentoVectorizado("documento-a-profile")));
 
         ArgumentCaptor<Object> captorCuerpo = ArgumentCaptor.forClass(Object.class);
         verify(http).enviarPutJson(
-                eq("http://qdrant:6333/collections/fighters/points?wait=true"),
+                eq("http://qdrant:6333/collections/documentos/points?wait=true"),
                 captorCuerpo.capture(),
                 eq(JsonNode.class));
 
@@ -160,7 +161,7 @@ class PruebaClienteQdrant {
         Map<String, Object> lote = (Map<String, Object>) cuerpo.get("batch");
         List<String> ids = (List<String>) lote.get("ids");
         String esperado = UUID.nameUUIDFromBytes(
-                "ilia-profile:2:4".getBytes(StandardCharsets.UTF_8)).toString();
+                "documento-a-profile:2:4".getBytes(StandardCharsets.UTF_8)).toString();
 
         assertEquals(List.of(esperado), ids);
     }
@@ -194,10 +195,10 @@ class PruebaClienteQdrant {
         when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class)))
                 .thenReturn(conversorJson.createObjectNode());
 
-        cliente.eliminarPorIdDocumento("ilia");
+        cliente.eliminarPorIdDocumento("documento-a");
 
         verify(http).enviarPostJson(
-                eq("http://qdrant:6333/collections/fighters/points/delete?wait=true"),
+                eq("http://qdrant:6333/collections/documentos/points/delete?wait=true"),
                 any(),
                 eq(JsonNode.class));
     }
@@ -205,7 +206,7 @@ class PruebaClienteQdrant {
     @Test
     void exigeIdentificadorDocumentalParaGenerarIdEstable() {
         FragmentoDocumental sinId = new FragmentoDocumental(
-                " ", "perfil.pdf", 2, 4, 10, 30, "contenido");
+                " ", "aviso.pdf", 2, 4, 10, 30, "contenido");
 
         assertThrows(
                 IllegalArgumentException.class,
@@ -232,7 +233,7 @@ class PruebaClienteQdrant {
         resultado.putObject("result").putArray("points");
         when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class))).thenReturn(resultado);
 
-        cliente.buscar(new float[] { 1, 2 }, 2, List.of("ilia"));
+        cliente.buscar(new float[] { 1, 2 }, 2, List.of("documento-a"));
         cliente.buscar(new float[] { 1, 2 }, 2, null);
 
         ArgumentCaptor<Object> cuerpos = ArgumentCaptor.forClass(Object.class);
@@ -254,8 +255,8 @@ class PruebaClienteQdrant {
                       "id": "punto-1",
                       "score": 0.91,
                       "payload": {
-                        "doc_id": "ilia",
-                        "source_name": "ilia.pdf",
+                        "doc_id": "documento-a",
+                        "source_name": "documento-a.pdf",
                         "page": 2,
                         "chunk_index": 4,
                         "char_start": 10,
@@ -267,7 +268,7 @@ class PruebaClienteQdrant {
                       "id": "punto-2",
                       "score": 0.4,
                       "payload": {
-                        "doc_id": "volkanovski",
+                        "doc_id": "documento-b",
                         "source_name": "",
                         "page": 3,
                         "chunk_index": 1,
@@ -290,9 +291,9 @@ class PruebaClienteQdrant {
 
         assertEquals(2, fragmentos.size());
         assertEquals("punto-1", fragmentos.get(0).idPunto());
-        assertEquals("ilia.pdf", fragmentos.get(0).nombreFuente());
+        assertEquals("documento-a.pdf", fragmentos.get(0).nombreFuente());
         assertEquals(10, fragmentos.get(0).caracterInicio());
-        assertEquals("volkanovski", fragmentos.get(1).nombreFuente());
+        assertEquals("documento-b", fragmentos.get(1).nombreFuente());
         assertEquals(null, fragmentos.get(1).caracterInicio());
         assertEquals(null, fragmentos.get(1).caracterFin());
     }
@@ -318,32 +319,32 @@ class PruebaClienteQdrant {
     @Test
     void bm25ValidaElIndiceYEnviaLaConsultaSinUmbralVectorial() throws Exception {
         var clienteLexico = clienteLexico();
-        when(http.enviarPutJson(eq("http://qdrant:6333/collections/fighters"), any(), eq(JsonNode.class)))
+        when(http.enviarPutJson(eq("http://qdrant:6333/collections/documentos"), any(), eq(JsonNode.class)))
                 .thenThrow(new ExcepcionServicioExterno("Qdrant", "ya existe", 409));
         when(http.obtenerJson(URL_COLECCION, JsonNode.class)).thenReturn(coleccionConIndice(true));
-        when(http.enviarPostJson(eq("http://qdrant:6333/collections/fighters/points/count?timeout=10"),
+        when(http.enviarPostJson(eq("http://qdrant:6333/collections/documentos/points/count?timeout=10"),
                 any(), eq(JsonNode.class))).thenReturn(conversorJson.readTree("{\"result\":{\"count\":0}}"));
-        when(http.enviarPostJson(eq("http://qdrant:6333/collections/fighters/points/query?timeout=10"),
+        when(http.enviarPostJson(eq("http://qdrant:6333/collections/documentos/points/query?timeout=10"),
                 any(), eq(JsonNode.class))).thenReturn(conversorJson.readTree("{\"result\":{\"points\":[]}}"));
 
         clienteLexico.inicializar();
-        assertTrue(clienteLexico.buscarLexico("KO", 6, List.of("ilia")).isEmpty());
+        assertTrue(clienteLexico.buscarLexico("TLS", 6, List.of("documento-a")).isEmpty());
 
         var cuerpo = ArgumentCaptor.forClass(Object.class);
-        verify(http).enviarPostJson(eq("http://qdrant:6333/collections/fighters/points/query?timeout=10"),
+        verify(http).enviarPostJson(eq("http://qdrant:6333/collections/documentos/points/query?timeout=10"),
                 cuerpo.capture(), eq(JsonNode.class));
         JsonNode json = conversorJson.valueToTree(cuerpo.getValue());
         assertEquals("text", json.path("using").asText());
-        assertEquals("KO", json.at("/query/text/query").asText());
+        assertEquals("TLS", json.at("/query/text/query").asText());
         assertEquals(1.2, json.at("/query/text/scoring/bm25/k").asDouble());
-        assertEquals("ilia", json.at("/filter/must/0/match/any/0").asText());
+        assertEquals("documento-a", json.at("/filter/must/0/match/any/0").asText());
         assertTrue(json.path("score_threshold").isMissingNode());
     }
 
     @Test
     void bm25NoConsultaAntesDePrepararElIndiceNiTrasDetectarIncompatibilidad() throws Exception {
         var clienteLexico = clienteLexico();
-        assertThrows(ExcepcionServicioExterno.class, () -> clienteLexico.buscarLexico("KO", 6, List.of()));
+        assertThrows(ExcepcionServicioExterno.class, () -> clienteLexico.buscarLexico("TLS", 6, List.of()));
 
         when(http.enviarPutJson(anyString(), any(), eq(JsonNode.class)))
                 .thenThrow(new ExcepcionServicioExterno("Qdrant", "ya existe", 409));
@@ -351,7 +352,7 @@ class PruebaClienteQdrant {
 
         var fallo = assertThrows(ExcepcionServicioExterno.class, clienteLexico::inicializar);
         assertTrue(fallo.getMessage().contains("configuración BM25 esperada"));
-        assertThrows(ExcepcionServicioExterno.class, () -> clienteLexico.buscarLexico("KO", 6, List.of()));
+        assertThrows(ExcepcionServicioExterno.class, () -> clienteLexico.buscarLexico("TLS", 6, List.of()));
     }
 
     @Test
@@ -376,7 +377,7 @@ class PruebaClienteQdrant {
                         """));
 
         var fallo = assertThrows(ExcepcionServicioExterno.class,
-                () -> cliente.buscar(new float[]{1, 0}, 2, List.of("ilia")));
+                () -> cliente.buscar(new float[]{1, 0}, 2, List.of("documento-a")));
         assertTrue(fallo.getMessage().contains("fuera del filtro"));
     }
 
@@ -385,7 +386,7 @@ class PruebaClienteQdrant {
     void rechazaUnPuntoAlQueLeFaltaUnCampoObligatorio(String campo) throws Exception {
         var punto = (ObjectNode) conversorJson.readTree("""
                 {"id":1,"score":0.5,"payload":{
-                  "doc_id":"ilia","page":1,"chunk_index":0,"text":"pasaje"}}
+                  "doc_id":"documento-a","page":1,"chunk_index":0,"text":"pasaje"}}
                 """);
         if (punto.has(campo)) {
             punto.remove(campo);
@@ -406,7 +407,7 @@ class PruebaClienteQdrant {
         when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class)))
                 .thenReturn(conversorJson.readTree("""
                         {"result":{"points":[{"id":1,"score":0.5,
-                          "payload":{"doc_id":"ilia","page":%s,"chunk_index":0,"text":"pasaje"}}]}}
+                          "payload":{"doc_id":"documento-a","page":%s,"chunk_index":0,"text":"pasaje"}}]}}
                         """.formatted(pagina)));
 
         assertThrows(ExcepcionServicioExterno.class,
@@ -418,7 +419,7 @@ class PruebaClienteQdrant {
         when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class)))
                 .thenReturn(conversorJson.readTree("""
                         {"result":{"points":[{"id":" ","score":0.5,
-                          "payload":{"doc_id":"ilia","page":1,"chunk_index":0,"text":"pasaje"}}]}}
+                          "payload":{"doc_id":"documento-a","page":1,"chunk_index":0,"text":"pasaje"}}]}}
                         """));
 
         assertThrows(ExcepcionServicioExterno.class,
@@ -426,9 +427,40 @@ class PruebaClienteQdrant {
     }
 
     @Test
+    void recuperaDocumentosSinPaginaCuandoConservanUnaReferenciaDeOrigen() throws Exception {
+        when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class)))
+                .thenReturn(conversorJson.readTree("""
+                        {"result":{"points":[{"id":"punto","score":0.9,
+                          "payload":{"doc_id":"fuente-aviso","page":null,"chunk_index":1,
+                          "source_name":"https://example.invalid/aviso","text":"contenido"}}]}}
+                        """));
+
+        FragmentoRecuperado fragmento = cliente.buscar(new float[]{1, 0}, 1, List.of()).get(0);
+
+        assertNull(fragmento.pagina());
+        assertEquals("https://example.invalid/aviso", fragmento.nombreFuente());
+        assertNull(fragmento.conPuntuacion(0.5).pagina());
+        assertEquals(fragmento.nombreFuente(), fragmento.conPuntuacion(0.5).nombreFuente());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"null", "\"\"", "\" \""})
+    void unaPaginaNulaRequiereReferenciaDeOrigen(String referencia) throws Exception {
+        when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class)))
+                .thenReturn(conversorJson.readTree("""
+                        {"result":{"points":[{"id":"punto","score":0.9,
+                          "payload":{"doc_id":"fuente-aviso","page":null,"chunk_index":1,
+                          "source_name":%s,"text":"contenido"}}]}}
+                        """.formatted(referencia)));
+
+        assertThrows(ExcepcionServicioExterno.class,
+                () -> cliente.buscar(new float[]{1, 0}, 1, List.of()));
+    }
+
+    @Test
     void bm25SoloHabilitaLecturasCuandoLaCreacionDelIndiceTermina() throws Exception {
         var clienteLexico = clienteLexico();
-        when(http.enviarPutJson(eq("http://qdrant:6333/collections/fighters"), any(), eq(JsonNode.class)))
+        when(http.enviarPutJson(eq("http://qdrant:6333/collections/documentos"), any(), eq(JsonNode.class)))
                 .thenReturn(conversorJson.createObjectNode())
                 .thenThrow(new ExcepcionServicioExterno("Qdrant", "ya existe", 409));
         var sinIndice = (ObjectNode) coleccionConIndice(true);
@@ -437,13 +469,13 @@ class PruebaClienteQdrant {
                 .thenReturn(sinIndice, sinIndice, coleccionConIndice(true));
         when(http.enviarPostJson(anyString(), any(), eq(JsonNode.class)))
                 .thenReturn(conversorJson.readTree("{\"result\":{\"count\":0}}"));
-        when(http.enviarPutJson(eq("http://qdrant:6333/collections/fighters/index?wait=true"),
+        when(http.enviarPutJson(eq("http://qdrant:6333/collections/documentos/index?wait=true"),
                 any(), eq(JsonNode.class)))
                 .thenReturn(conversorJson.readTree("{\"result\":{\"status\":\"acknowledged\"}}"))
                 .thenReturn(conversorJson.readTree("{\"result\":{\"status\":\"completed\"}}"));
 
         assertThrows(ExcepcionServicioExterno.class, clienteLexico::inicializar);
-        assertThrows(ExcepcionServicioExterno.class, () -> clienteLexico.buscarLexico("KO", 6, List.of()));
+        assertThrows(ExcepcionServicioExterno.class, () -> clienteLexico.buscarLexico("TLS", 6, List.of()));
         assertDoesNotThrow(clienteLexico::inicializar);
     }
 
@@ -474,7 +506,7 @@ class PruebaClienteQdrant {
     private ClienteQdrant clienteLexico(String version) throws Exception {
         when(http.obtenerJson(URL_QDRANT + "/", JsonNode.class))
                 .thenReturn(conversorJson.createObjectNode().put("version", version));
-        return new ClienteQdrant(URL_QDRANT, "fighters", 384, "Cosine",
+        return new ClienteQdrant(URL_QDRANT, "documentos", 384, "Cosine",
                 0.2, true, 1.2, 0.75, 10, http);
     }
 
@@ -497,7 +529,7 @@ class PruebaClienteQdrant {
             String idDocumento) {
         FragmentoDocumental fragmento = new FragmentoDocumental(
                 idDocumento,
-                "ilia.pdf",
+                "documento-a.pdf",
                 2,
                 4,
                 10,

@@ -44,12 +44,12 @@ class PruebaServicioConsultaDocumental {
 
     private static final String RESPUESTA_INSUFICIENTE =
             "No hay información suficiente en los documentos proporcionados.";
-    private static final String FORTALEZA_TOPURIA =
-            "La principal fortaleza táctica de Ilia Topuria es la capacidad "
-                    + "de castigar errores mínimos.";
-    private static final String USO_DE_LA_FORTALEZA =
-            "Topuria aprovecha una mala lectura de distancia, un cambio de postura "
-                    + "o un paso mal ubicado para conectar golpes de alto impacto.";
+    private static final String CONDICION_REQUERIDA =
+            "El aviso describe una vulnerabilidad del servidor "
+                    + "cuando el módulo está habilitado.";
+    private static final String MITIGACION_RECOMENDADA =
+            "La mitigación recomendada consiste en deshabilitar el módulo "
+                    + "y actualizar el servidor a una versión corregida.";
 
     @Mock
     private GeneradorVectores generadorVectores;
@@ -74,16 +74,16 @@ class PruebaServicioConsultaDocumental {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada(
-                        "Topuria aprovecha errores de distancia para conectar "
-                                + "golpes de alto impacto [C2]."));
+                        "La mitigación consiste en deshabilitar el módulo y "
+                                + "actualizar el servidor [C2]."));
 
         RespuestaConsulta respuesta = servicio.consultar(
-                "¿Cómo aprovecha Topuria los errores de distancia?",
+                "¿Qué mitigación recomienda el aviso?",
                 3);
 
         assertEquals(
-                "- Topuria aprovecha errores de distancia para conectar "
-                        + "golpes de alto impacto. [C2]",
+                "- La mitigación consiste en deshabilitar el módulo y "
+                        + "actualizar el servidor. [C2]",
                 respuesta.respuesta());
         assertEquals(1, respuesta.citas().size());
         assertEquals("C2", respuesta.citas().get(0).id());
@@ -92,11 +92,11 @@ class PruebaServicioConsultaDocumental {
         verify(modeloLenguaje, times(1))
                 .generarRespuesta(instruccion.capture());
         assertTrue(instruccion.getValue().contains(
-                "Pregunta: ¿Cómo aprovecha Topuria los errores de distancia?"));
-        assertTrue(instruccion.getValue().contains(FORTALEZA_TOPURIA));
-        assertTrue(instruccion.getValue().contains(USO_DE_LA_FORTALEZA));
-        assertTrue(instruccion.getValue().contains("[C1] Documento: topuria.pdf"));
-        assertTrue(instruccion.getValue().contains("[C2] Documento: topuria.pdf"));
+                "Pregunta: ¿Qué mitigación recomienda el aviso?"));
+        assertTrue(instruccion.getValue().contains(CONDICION_REQUERIDA));
+        assertTrue(instruccion.getValue().contains(MITIGACION_RECOMENDADA));
+        assertTrue(instruccion.getValue().contains("[C1] Documento: aviso.pdf"));
+        assertTrue(instruccion.getValue().contains("[C2] Documento: aviso.pdf"));
         assertTrue(instruccion.getValue().contains("\"" + RESPUESTA_INSUFICIENTE + "\""));
         assertFalse(instruccion.getValue().contains("\"afirmaciones\""));
     }
@@ -109,7 +109,7 @@ class PruebaServicioConsultaDocumental {
                 .thenReturn(new RespuestaGenerada(
                         "No hay información suficiente en los documentos proporcionados."));
         RespuestaConsulta respuesta = servicio.consultar(
-                "¿Cuáles son sus fortalezas?",
+                "¿Cuáles son las condiciones necesarias?",
                 3);
 
         assertEquals(
@@ -165,18 +165,18 @@ class PruebaServicioConsultaDocumental {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada(RESPUESTA_INSUFICIENTE
-                        + "\nTopuria aprovecha errores de distancia [C2]."));
+                        + "\nEl aviso recomienda actualizar el servidor [C2]."));
 
         RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
 
-        assertEquals("- Topuria aprovecha errores de distancia. [C2]", respuesta.respuesta());
+        assertEquals("- El aviso recomienda actualizar el servidor. [C2]", respuesta.respuesta());
         assertEquals(List.of("C2"), respuesta.citas().stream().map(cita -> cita.id()).toList());
     }
 
     @ParameterizedTest
     @ValueSource(strings = {
-            "Topuria castiga errores mínimos.",
-            "Topuria castiga errores mínimos [C9]."
+            "El módulo debe estar habilitado.",
+            "El módulo debe estar habilitado [C9]."
     })
     void noAceptaDatosSinReferenciasValidasPorAcompanarLaAbstencion(String dato) throws Exception {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
@@ -212,7 +212,7 @@ class PruebaServicioConsultaDocumental {
     void devuelvePasajesSiLaGeneracionNoProduceAfirmacionesVerificables() throws Exception {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
-                .thenReturn(new RespuestaGenerada("Topuria castiga errores mínimos."));
+                .thenReturn(new RespuestaGenerada("El módulo debe estar habilitado."));
 
         RespuestaConsulta respuesta = servicio.consultar("pregunta", 3);
 
@@ -223,7 +223,7 @@ class PruebaServicioConsultaDocumental {
 
     @Test
     void conservaLaAbstencionSinAmpliarElAlcanceDocumental() throws Exception {
-        List<String> idsPermitidos = List.of("topuria");
+        List<String> idsPermitidos = List.of("aviso");
         prepararRecuperacion(idsPermitidos, fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada(RESPUESTA_INSUFICIENTE));
@@ -280,14 +280,14 @@ class PruebaServicioConsultaDocumental {
 
     @Test
     void enviaIdsEstructuradosALaBusquedaVectorial() throws Exception {
-        List<String> idsPermitidos = List.of("topuria");
+        List<String> idsPermitidos = List.of("aviso");
         prepararRecuperacion(idsPermitidos, fragmentosRecuperados(), 3);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada(
-                        "Topuria castiga errores mínimos [C1]."));
+                        "El módulo debe estar habilitado [C1]."));
 
         servicio.consultar(
-                "¿Cuál es la principal fortaleza de Topuria?",
+                "¿Cuál es la condición requerida?",
                 3,
                 AlcanceDocumental.soloDocumentos(idsPermitidos));
 
@@ -300,31 +300,31 @@ class PruebaServicioConsultaDocumental {
     @Test
     void omiteFragmentosVaciosLimitaPorKYCompletaCamposOpcionales()
             throws Exception {
-        String perfilExtenso = (
-                "Topuria controla la distancia corta y mantiene una postura equilibrada. "
+        String documentoExtenso = (
+                "El servidor requiere una configuración específica para resultar afectado. "
         ).repeat(30);
         List<FragmentoRecuperado> resultados = List.of(
                 fragmento(
                         "vacio", "doc-vacio", "", 1, 1,
                         10, 30, 0.5, "   "),
                 fragmento(
-                        "perfil-topuria", "topuria-perfil", "", 2, 3,
-                        null, null, 0.9, perfilExtenso),
+                        "documento-aviso", "aviso-perfil", "", 2, 3,
+                        null, null, 0.9, documentoExtenso),
                 fragmento(
-                        "extra", "topuria-extra", "topuria-extra.pdf", 3, 1,
+                        "extra", "aviso-extra", "aviso-extra.pdf", 3, 1,
                         10, 30, 0.8,
-                        "Topuria ajusta su estrategia durante el combate."));
+                        "Servidor ajusta su estrategia durante el combate."));
         prepararRecuperacion(List.of(), resultados, 1);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada(
-                        "Topuria controla la distancia corta [C1]."));
+                        "Servidor controla la distancia corta [C1]."));
 
         RespuestaConsulta respuesta = servicio.consultar(
-                "¿Cómo controla Topuria la distancia?",
+                "¿Cómo controla Servidor la distancia?",
                 1);
 
         assertEquals(1, respuesta.citas().size());
-        assertEquals("topuria-perfil", respuesta.citas().get(0).nombreFuente());
+        assertEquals("aviso-perfil", respuesta.citas().get(0).nombreFuente());
         assertNull(respuesta.citas().get(0).caracterInicio());
         assertNull(respuesta.citas().get(0).caracterFin());
     }
@@ -345,18 +345,18 @@ class PruebaServicioConsultaDocumental {
     @Test
     void limitaLaLongitudDeLosPasajesDeRespaldo() throws Exception {
         String pasajeLargo = (
-                "Topuria mantiene el control de la distancia y castiga errores mínimos. "
+                "Servidor mantiene el control de la distancia y castiga errores mínimos. "
         ).repeat(20).trim();
         prepararRecuperacion(
                 List.of(),
                 List.of(fragmento(
-                        "perfil-largo", "topuria", "topuria.pdf", 1, 1,
+                        "documento-largo", "aviso", "aviso.pdf", 1, 1,
                         0, pasajeLargo.length(), 0.9, pasajeLargo)),
                 1);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada(""));
         RespuestaConsulta respuesta = servicio.consultar(
-                "¿Qué información contiene el perfil de Topuria?",
+                "¿Qué información contiene el aviso del servidor?",
                 1);
 
         assertTrue(respuesta.respuesta().contains(
@@ -387,18 +387,18 @@ class PruebaServicioConsultaDocumental {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 2);
         when(modeloLenguaje.generarRespuesta(anyString()))
                 .thenReturn(new RespuestaGenerada("""
-                        La principal fortaleza táctica de Topuria es castigar errores mínimos [C1].
-                        La utiliza aprovechando errores de distancia, postura o posición [C2].
+                        El aviso exige una versión afectada del servidor [C1].
+                        La mitigación consiste en actualizar o deshabilitar el módulo [C2].
                         """));
 
         RespuestaConsulta respuesta = servicio.consultar(
-                "¿Cuál es la principal fortaleza de Topuria y cómo la utiliza?",
+                "¿Qué condición exige el aviso y qué mitigación recomienda?",
                 2);
 
         assertEquals(
                 """
-                - La principal fortaleza táctica de Topuria es castigar errores mínimos. [C1]
-                - La utiliza aprovechando errores de distancia, postura o posición. [C2]""",
+                - El aviso exige una versión afectada del servidor. [C1]
+                - La mitigación consiste en actualizar o deshabilitar el módulo. [C2]""",
                 respuesta.respuesta());
         assertEquals(
                 List.of("C1", "C2"),
@@ -413,10 +413,10 @@ class PruebaServicioConsultaDocumental {
         var servicioLexico = new ServicioConsultaDocumental(
                 recuperacion, modeloLenguaje, new ValidadorRespuestaDocumental());
         var pasaje = fragmentosRecuperados().get(0).conPuntuacion(3.8);
-        when(almacenDocumental.buscarLexico("fortaleza", 1, List.of())).thenReturn(List.of(pasaje));
+        when(almacenDocumental.buscarLexico("condicion", 1, List.of())).thenReturn(List.of(pasaje));
         when(modeloLenguaje.generarRespuesta(anyString())).thenReturn(new RespuestaGenerada("Pasaje [C1]."));
 
-        JsonNode respuesta = new ObjectMapper().valueToTree(servicioLexico.consultar("fortaleza", 1));
+        JsonNode respuesta = new ObjectMapper().valueToTree(servicioLexico.consultar("condicion", 1));
 
         assertEquals("LEXICA", respuesta.at("/recuperacion/modo").asText());
         assertTrue(respuesta.at("/recuperacion/degradada").isBoolean());
@@ -443,11 +443,11 @@ class PruebaServicioConsultaDocumental {
     private List<FragmentoRecuperado> fragmentosRecuperados() {
         return List.of(
                 fragmento(
-                        "topuria-fortaleza", "topuria", "topuria.pdf", 2, 1,
-                        120, 220, 0.91, FORTALEZA_TOPURIA),
+                        "aviso-condicion", "aviso", "aviso.pdf", 2, 1,
+                        120, 220, 0.91, CONDICION_REQUERIDA),
                 fragmento(
-                        "topuria-aplicacion", "topuria", "topuria.pdf", 2, 2,
-                        221, 380, 0.82, USO_DE_LA_FORTALEZA));
+                        "aviso-aplicacion", "aviso", "aviso.pdf", 2, 2,
+                        221, 380, 0.82, MITIGACION_RECOMENDADA));
     }
 
     private FragmentoRecuperado fragmento(

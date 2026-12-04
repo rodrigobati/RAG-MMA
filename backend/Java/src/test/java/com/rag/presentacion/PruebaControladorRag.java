@@ -5,10 +5,8 @@ import com.rag.aplicacion.puerto.AlmacenDocumental;
 import com.rag.aplicacion.modelo.ModoRecuperacion;
 import com.rag.dto.RecuperacionConsulta;
 import com.rag.dto.RespuestaConsulta;
-import com.rag.dominio.Luchador;
 import com.rag.error.ExcepcionServicioExterno;
 import com.rag.error.ManejadorGlobalExcepciones;
-import com.rag.repositorio.RepositorioLuchadores;
 import com.rag.aplicacion.OrquestadorConsultas;
 import com.rag.aplicacion.ServicioIngesta;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -28,10 +27,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.ByteArrayInputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -56,8 +53,6 @@ class PruebaControladorRag {
     @Mock
     private OrquestadorConsultas orquestadorConsultas;
     @Mock
-    private RepositorioLuchadores repositorioLuchadores;
-    @Mock
     private AlmacenDocumental almacenDocumental;
 
     private MockMvc simuladorMvc;
@@ -68,7 +63,6 @@ class PruebaControladorRag {
         controlador = new ControladorRag(
                 servicioIngesta,
                 orquestadorConsultas,
-                repositorioLuchadores,
                 almacenDocumental);
         simuladorMvc = MockMvcBuilders.standaloneSetup(controlador)
                 .setControllerAdvice(new ManejadorGlobalExcepciones())
@@ -90,10 +84,20 @@ class PruebaControladorRag {
     void rechazaKFueraDelRangoPermitido() throws Exception {
         simuladorMvc.perform(post("/consultar")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"pregunta\":\"Pregunta válida\",\"k\":19}"))
+                        .content("{\"pregunta\":\"Pregunta válida\",\"k\":31}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.codigo").value("ERROR_VALIDACION"))
-                .andExpect(jsonPath("$.mensaje").value("k: k no puede ser mayor a 18"));
+                .andExpect(jsonPath("$.mensaje").value("k: k no puede ser mayor a 30"));
+    }
+
+    @Test
+    void rechazaTiposYModosDesconocidos() throws Exception {
+        for (String campo : new String[]{"tipoConsulta", "modoRecuperacion"}) {
+            simuladorMvc.perform(post("/consultar").contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"pregunta\":\"consulta\",\"" + campo + "\":\"OTRO\"}"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.codigo").value("SOLICITUD_INVALIDA"));
+        }
     }
 
     @Test
@@ -105,37 +109,51 @@ class PruebaControladorRag {
                 .andExpect(jsonPath("$.codigo").value("SOLICITUD_INVALIDA"));
     }
 
-    @Test
-    void usaKPredeterminadoCuandoSeOmite() throws Exception {
-        when(orquestadorConsultas.procesarConsulta("Pregunta válida", 6))
+    @ParameterizedTest
+    @ValueSource(strings = {"{\"pregunta\":\"Pregunta válida\"}", "{\"pregunta\":\"Pregunta válida\",\"k\":null}"})
+    void usaTreintaCuandoKSeOmiteOEsNulo(String cuerpo) throws Exception {
+        when(orquestadorConsultas.procesarConsulta("Pregunta válida", 30))
                 .thenReturn(new RespuestaConsulta("respuesta", List.of()));
 
         simuladorMvc.perform(post("/consultar")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"pregunta\":\"Pregunta válida\"}"))
+                        .content(cuerpo))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.respuesta").value("respuesta"));
 
-        verify(orquestadorConsultas).procesarConsulta("Pregunta válida", 6);
+        verify(orquestadorConsultas).procesarConsulta("Pregunta válida", 30);
     }
 
-    @Test
-    void admiteElLimiteSuperiorDeDieciochoFragmentos() throws Exception {
-        when(orquestadorConsultas.procesarConsulta("Pregunta válida", 18))
+    @ParameterizedTest
+    @ValueSource(ints = {1, 6, 18, 19, 30})
+    void respetaElKExplicitoDentroDelRango(int k) throws Exception {
+        when(orquestadorConsultas.procesarConsulta("Pregunta válida", k))
                 .thenReturn(new RespuestaConsulta("respuesta", List.of()));
 
         simuladorMvc.perform(post("/consultar")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"pregunta\":\"Pregunta válida\",\"k\":18}"))
+                        .content(new ObjectMapper().writeValueAsString(Map.of("pregunta", "Pregunta válida", "k", k))))
                 .andExpect(status().isOk());
 
-        verify(orquestadorConsultas).procesarConsulta("Pregunta válida", 18);
+        verify(orquestadorConsultas).procesarConsulta("Pregunta válida", k);
+    }
+
+    @ParameterizedTest
+    @EnumSource(ModoRecuperacion.class)
+    void aplicaElPredeterminadoTambienCuandoSeEligeElModo(ModoRecuperacion modo) throws Exception {
+        when(orquestadorConsultas.procesarConsulta("Pregunta válida", 30, null, modo))
+                .thenReturn(new RespuestaConsulta("respuesta", List.of()));
+        simuladorMvc.perform(post("/consultar").contentType(MediaType.APPLICATION_JSON)
+                        .content(new ObjectMapper().writeValueAsString(
+                                Map.of("pregunta", "Pregunta válida", "modoRecuperacion", modo))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.respuesta").value("respuesta"));
+        verify(orquestadorConsultas).procesarConsulta("Pregunta válida", 30, null, modo);
     }
 
     @ParameterizedTest
     @EnumSource(ModoRecuperacion.class)
     void serializaLaAbstencionConCitasVaciasYElModoEfectivo(ModoRecuperacion modo) throws Exception {
-        String pregunta = "¿Qué dicen los documentos sobre la técnica de natación de Pavlovich?";
+        String pregunta = "¿Qué dicen los documentos sobre una versión no mencionada del servidor?";
         String mensaje = "No hay información suficiente en los documentos proporcionados.";
         when(orquestadorConsultas.procesarConsulta(pregunta, 18))
                 .thenReturn(new RespuestaConsulta(mensaje, List.of(), new RecuperacionConsulta(modo, false)));
@@ -169,37 +187,6 @@ class PruebaControladorRag {
     }
 
     @Test
-    void serializaLuchadoresSinDependerDeMetodosGet() throws Exception {
-        Luchador luchador = Luchador.builder()
-                .idDocumento("ilia-profile")
-                .nombre("Ilia Topuria")
-                .categoriaPeso("Featherweight")
-                .build();
-        when(repositorioLuchadores.buscarTodos())
-                .thenReturn(List.of(luchador));
-
-        simuladorMvc.perform(get("/mcp/luchadores"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].idDocumento")
-                        .value("ilia-profile"))
-                .andExpect(jsonPath("$[0].nombre")
-                        .value("Ilia Topuria"))
-                .andExpect(jsonPath("$[0].categoriaPeso")
-                        .value("Featherweight"));
-    }
-
-    @Test
-    void devuelveContratoNoEncontradoParaLuchadorDesconocido() throws Exception {
-        when(repositorioLuchadores.buscarPorIdDocumento("desconocido"))
-                .thenReturn(Optional.empty());
-
-        simuladorMvc.perform(get("/mcp/luchadores/desconocido"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.codigo").value("RECURSO_NO_ENCONTRADO"))
-                .andExpect(jsonPath("$.ruta").value("/mcp/luchadores/desconocido"));
-    }
-
-    @Test
     void devuelveServicioNoDisponibleCuandoQdrantFalla() throws Exception {
         doThrow(new ExcepcionServicioExterno(
                 "Qdrant",
@@ -216,10 +203,20 @@ class PruebaControladorRag {
     void informaElDominioYElTipoDeDocumentoAceptado() throws Exception {
         simuladorMvc.perform(get("/informacion"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.sistema").value("RAG de luchadores de MMA"))
-                .andExpect(jsonPath("$.dominio").value("MMA"))
+                .andExpect(jsonPath("$.sistema").value("RAG de ciberseguridad"))
+                .andExpect(jsonPath("$.dominio").value("CIBERSEGURIDAD"))
                 .andExpect(jsonPath("$.tipoDocumentoAceptado")
-                        .value("Perfil técnico o competitivo de un luchador"));
+                        .value("Documento de ciberseguridad en PDF"));
+    }
+
+    @Test
+    void lasRutasRetiradasDePerfilesDevuelvenNoEncontrado() throws Exception {
+        for (String ruta : List.of("/mcp/luchadores", "/mcp/luchadores/ejemplo",
+                "/mcp/luchadores/nacionalidad/ejemplo", "/mcp/luchadores/categoria-peso/ejemplo",
+                "/mcp/luchadores/estilo/ejemplo", "/mcp/luchadores/campeones",
+                "/mcp/luchadores/nacidos-despues/1990", "/mcp/luchadores/buscar")) {
+            simuladorMvc.perform(get(ruta)).andExpect(status().isNotFound());
+        }
     }
 
     @Test
@@ -234,22 +231,22 @@ class PruebaControladorRag {
     @Test
     void ingiereUnPdfDesdeUnaRutaDelServidor() throws Exception {
         simuladorMvc.perform(post("/ingerir-pdf")
-                        .param("rutaArchivo", "perfiles/ilia.pdf")
-                        .param("idDocumento", "ilia"))
+                        .param("rutaArchivo", "documentos/aviso.pdf")
+                        .param("idDocumento", "aviso"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Perfil de MMA ingerido: ilia"));
+                .andExpect(content().string("Documento ingerido: aviso"));
 
-        verify(servicioIngesta).ingerirPdf(Path.of("perfiles/ilia.pdf"), "ilia");
+        verify(servicioIngesta).ingerirPdf(Path.of("documentos/aviso.pdf"), "aviso");
     }
 
     @Test
     void rechazaUnaCargaSinContenido() throws Exception {
         MockMultipartFile archivo = new MockMultipartFile(
-                "archivo", "perfil.pdf", "application/pdf", new byte[0]);
+                "archivo", "aviso.pdf", "application/pdf", new byte[0]);
 
         simuladorMvc.perform(multipart("/subir-pdf")
                         .file(archivo)
-                        .param("idDocumento", "ilia"))
+                        .param("idDocumento", "aviso"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.codigo").value("ERROR_VALIDACION"));
     }
@@ -257,27 +254,27 @@ class PruebaControladorRag {
     @Test
     void rechazaUnaCargaQueNoEsPdf() throws Exception {
         MockMultipartFile archivo = new MockMultipartFile(
-                "archivo", "perfil.txt", "text/plain", "texto".getBytes());
+                "archivo", "aviso.txt", "text/plain", "texto".getBytes());
 
         simuladorMvc.perform(multipart("/subir-pdf")
                         .file(archivo)
-                        .param("idDocumento", "ilia"))
+                        .param("idDocumento", "aviso"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.mensaje")
-                        .value("El archivo debe ser un PDF con el perfil de un luchador de MMA"));
+                        .value("El archivo debe ser un documento PDF"));
     }
 
     @Test
     void rechazaIdentificadoresVaciosODemasiadoLargos() throws Exception {
         MockMultipartFile archivo = new MockMultipartFile(
-                "archivo", "perfil.pdf", "application/pdf", "%PDF".getBytes());
+                "archivo", "aviso.pdf", "application/pdf", "%PDF".getBytes());
 
         simuladorMvc.perform(multipart("/subir-pdf")
                         .file(archivo)
                         .param("idDocumento", "   "))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.mensaje")
-                        .value("Debe proporcionar un idDocumento para el perfil del luchador"));
+                        .value("Debe proporcionar un idDocumento para el documento"));
 
         simuladorMvc.perform(multipart("/subir-pdf")
                         .file(archivo)
@@ -290,65 +287,65 @@ class PruebaControladorRag {
     @Test
     void subeUnPdfNormalizaElIdentificadorYEjecutaLaIngesta() throws Exception {
         MockMultipartFile archivo = new MockMultipartFile(
-                "archivo", "Topuria.PDF", "application/octet-stream", "%PDF-1.4".getBytes());
+                "archivo", "Aviso.PDF", "application/octet-stream", "%PDF-1.4".getBytes());
 
         simuladorMvc.perform(multipart("/subir-pdf")
                         .file(archivo)
-                        .param("idDocumento", "  ilia  "))
+                        .param("idDocumento", "  aviso  "))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.estado").value("ok"))
-                .andExpect(jsonPath("$.idDocumento").value("ilia"))
-                .andExpect(jsonPath("$.dominio").value("MMA"))
+                .andExpect(jsonPath("$.idDocumento").value("aviso"))
+                .andExpect(jsonPath("$.dominio").value("CIBERSEGURIDAD"))
                 .andExpect(jsonPath("$.ruta").doesNotExist());
 
         ArgumentCaptor<Path> rutaTemporal = ArgumentCaptor.forClass(Path.class);
-        verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("ilia"), eq("Topuria.PDF"));
+        verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("aviso"), eq("Aviso.PDF"));
         assertFalse(Files.exists(rutaTemporal.getValue()));
     }
 
     @Test
     void aceptaPdfPorSuTipoDeContenidoAunqueLaExtensionSeaDistinta() throws Exception {
         MockMultipartFile archivo = new MockMultipartFile(
-                "archivo", "perfil.bin", "application/pdf", "%PDF".getBytes());
+                "archivo", "aviso.bin", "application/pdf", "%PDF".getBytes());
 
         simuladorMvc.perform(multipart("/subir-pdf")
                         .file(archivo)
-                        .param("idDocumento", "ilia"))
+                        .param("idDocumento", "aviso"))
                 .andExpect(status().isOk());
 
         ArgumentCaptor<Path> rutaTemporal = ArgumentCaptor.forClass(Path.class);
-        verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("ilia"), eq("perfil.bin"));
+        verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("aviso"), eq("aviso.bin"));
         assertFalse(Files.exists(rutaTemporal.getValue()));
     }
 
     @Test
     void eliminaElTemporalAunqueLaIngestaFalle() throws Exception {
         MockMultipartFile archivo = new MockMultipartFile(
-                "archivo", "perfil.pdf", "application/pdf", "%PDF".getBytes());
+                "archivo", "aviso.pdf", "application/pdf", "%PDF".getBytes());
         doThrow(new IllegalStateException("fallo durante la ingesta"))
                 .when(servicioIngesta)
-                .ingerirPdf(any(Path.class), eq("fallo"), eq("perfil.pdf"));
+                .ingerirPdf(any(Path.class), eq("fallo"), eq("aviso.pdf"));
 
         assertThrows(
                 IllegalStateException.class,
                 () -> controlador.subirPdf(archivo, "fallo"));
 
         ArgumentCaptor<Path> rutaTemporal = ArgumentCaptor.forClass(Path.class);
-        verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("fallo"), eq("perfil.pdf"));
+        verify(servicioIngesta).ingerirPdf(rutaTemporal.capture(), eq("fallo"), eq("aviso.pdf"));
         assertFalse(Files.exists(rutaTemporal.getValue()));
     }
 
     @Test
     void validaValoresNulosRecibidosDirectamente() throws Exception {
         MockMultipartFile archivo = new MockMultipartFile(
-                "archivo", "perfil.pdf", "application/pdf", "%PDF".getBytes());
+                "archivo", "aviso.pdf", "application/pdf", "%PDF".getBytes());
         assertThrows(IllegalArgumentException.class, () -> controlador.subirPdf(archivo, null));
 
         MultipartFile sinTipo = mock(MultipartFile.class);
         when(sinTipo.isEmpty()).thenReturn(false);
-        when(sinTipo.getOriginalFilename()).thenReturn("perfil.bin");
+        when(sinTipo.getOriginalFilename()).thenReturn("aviso.bin");
         when(sinTipo.getContentType()).thenReturn(null);
-        assertThrows(IllegalArgumentException.class, () -> controlador.subirPdf(sinTipo, "ilia"));
+        assertThrows(IllegalArgumentException.class, () -> controlador.subirPdf(sinTipo, "aviso"));
 
         MultipartFile sinNombre = mock(MultipartFile.class);
         when(sinNombre.isEmpty()).thenReturn(false);
@@ -361,45 +358,4 @@ class PruebaControladorRag {
         assertFalse(Files.exists(rutaTemporal.getValue()));
     }
 
-    @Test
-    void devuelveUnLuchadorExistente() throws Exception {
-        Luchador luchador = luchador("ilia", "Ilia Topuria");
-        when(repositorioLuchadores.buscarPorIdDocumento("ilia"))
-                .thenReturn(Optional.of(luchador));
-
-        simuladorMvc.perform(get("/mcp/luchadores/ilia"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.nombre").value("Ilia Topuria"));
-    }
-
-    @Test
-    void exponeLosFiltrosEstructuradosDeLuchadores() throws Exception {
-        Luchador luchador = luchador("ilia", "Ilia Topuria");
-        when(repositorioLuchadores.buscarPorNacionalidad("Georgia")).thenReturn(List.of(luchador));
-        when(repositorioLuchadores.buscarPorCategoriaPeso("Featherweight")).thenReturn(List.of(luchador));
-        when(repositorioLuchadores.buscarPorEstiloPelea("Grappler")).thenReturn(List.of(luchador));
-        when(repositorioLuchadores.buscarConTitulo()).thenReturn(List.of(luchador));
-        when(repositorioLuchadores.buscarNacidosDespuesDe(LocalDate.of(1990, 1, 1))).thenReturn(List.of(luchador));
-        when(repositorioLuchadores.buscarPorNombreParcial("Topuria")).thenReturn(List.of(luchador));
-
-        simuladorMvc.perform(get("/mcp/luchadores/nacionalidad/Georgia"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[0].idDocumento").value("ilia"));
-        simuladorMvc.perform(get("/mcp/luchadores/categoria-peso/Featherweight"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[0].idDocumento").value("ilia"));
-        simuladorMvc.perform(get("/mcp/luchadores/estilo/Grappler"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[0].idDocumento").value("ilia"));
-        simuladorMvc.perform(get("/mcp/luchadores/campeones"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[0].idDocumento").value("ilia"));
-        simuladorMvc.perform(get("/mcp/luchadores/nacidos-despues/1990"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[0].idDocumento").value("ilia"));
-        simuladorMvc.perform(get("/mcp/luchadores/buscar").param("nombre", "Topuria"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[0].idDocumento").value("ilia"));
-    }
-
-    private Luchador luchador(String idDocumento, String nombre) {
-        return Luchador.builder()
-                .idDocumento(idDocumento)
-                .nombre(nombre)
-                .build();
-    }
 }

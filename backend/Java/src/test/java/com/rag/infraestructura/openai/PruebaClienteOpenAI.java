@@ -52,14 +52,14 @@ class PruebaClienteOpenAI {
                         {"type":"output_text","text":"Voy a analizar el contexto."}
                       ]},
                       {"type":"message","phase":"final_answer","content":[
-                        {"type":"output_text","text":"Tiene buena defensa"},
-                        {"type":"output_text","text":" de derribos. [C1]"}
+                        {"type":"output_text","text":"El módulo está"},
+                        {"type":"output_text","text":" habilitado. [C1]"}
                       ]}
                     ]}
                     """);
         });
 
-        assertEquals("Tiene buena defensa de derribos. [C1]",
+        assertEquals("El módulo está habilitado. [C1]",
                 cliente.generarRespuesta("¿Qué dice el documento?").contenido());
     }
 

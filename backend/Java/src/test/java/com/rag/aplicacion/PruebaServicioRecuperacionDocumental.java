@@ -34,6 +34,22 @@ class PruebaServicioRecuperacionDocumental {
     private AlmacenDocumental almacen;
 
     @Test
+    void conservaLaPreguntaDeOrientacionSinAgregarConsultas() throws Exception {
+        String pregunta = "CVE-2099-12345 ¿Qué debería comprobar y qué recaudos tomar?";
+        var alcance = AlcanceDocumental.soloDocumentos(List.of("aviso-servidor"));
+        var pasaje = fragmento("A", 0.9, "El aviso indica comprobar la configuración del servidor.");
+        when(vectores.generarVector(pregunta)).thenReturn(VECTOR);
+        when(almacen.buscar(VECTOR, 2, alcance.ids())).thenReturn(List.of(pasaje));
+
+        var resultado = servicio(ModoRecuperacion.VECTORIAL).recuperar(pregunta, 2, alcance);
+
+        assertEquals(List.of(pasaje), resultado.seleccionados());
+        org.mockito.Mockito.verify(vectores).generarVector(pregunta);
+        org.mockito.Mockito.verify(almacen).buscar(VECTOR, 2, alcance.ids());
+        org.mockito.Mockito.verifyNoMoreInteractions(vectores, almacen);
+    }
+
+    @Test
     void fusionaPorPosicionConElMismoFiltroYConservaLosPuntajesOriginales() throws Exception {
         var alcance = AlcanceDocumental.soloDocumentos(List.of("aviso-servidor"));
         var a = fragmento("A", 0.9, "evidencia A");

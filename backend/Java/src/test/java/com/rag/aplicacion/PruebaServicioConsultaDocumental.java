@@ -102,6 +102,28 @@ class PruebaServicioConsultaDocumental {
     }
 
     @Test
+    void conservaUnaSolaGeneracionConLaPreguntaOriginalYLosTresAspectosDeOrientacion() throws Exception {
+        String pregunta = "¿Qué comprobar y qué recaudos tomar ante CVE-2099-12345?";
+        prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);
+        when(modeloLenguaje.generarRespuesta(anyString())).thenReturn(new RespuestaGenerada(
+                "Qué comprobar: El módulo debe estar habilitado [C1].\n"
+                        + "Qué recaudos tomar: Actualizar o deshabilitar el módulo [C2]."));
+
+        var respuesta = servicio.consultar(pregunta, 3);
+
+        ArgumentCaptor<String> instruccion = ArgumentCaptor.forClass(String.class);
+        verify(modeloLenguaje, times(1)).generarRespuesta(instruccion.capture());
+        assertTrue(instruccion.getValue().contains("Pregunta: " + pregunta));
+        assertTrue(instruccion.getValue().contains("Qué ocurre:"));
+        assertTrue(instruccion.getValue().contains("Qué comprobar:"));
+        assertTrue(instruccion.getValue().contains("Qué recaudos tomar:"));
+        assertTrue(instruccion.getValue().contains("autenticación y los privilegios"));
+        assertTrue(instruccion.getValue().contains("no afirmes conocer su equipo"));
+        assertTrue(instruccion.getValue().contains("sin completar el dato con conocimiento externo"));
+        assertEquals(List.of("C1", "C2"), respuesta.citas().stream().map(c -> c.id()).toList());
+    }
+
+    @Test
     void conservaLaAbstencionDelModeloAunqueExistanFragmentos()
             throws Exception {
         prepararRecuperacion(List.of(), fragmentosRecuperados(), 3);

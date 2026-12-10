@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 public class ValidadorRespuestaDocumental {
 
     private static final Pattern REFERENCIA_CITA =
-            Pattern.compile("\\[(C\\d+)]", Pattern.CASE_INSENSITIVE);
+            Pattern.compile("\\[\\s*(C\\d+(?:\\s*,\\s*C\\d+)*)\\s*]", Pattern.CASE_INSENSITIVE);
 
     public ResultadoValidacionDocumental validar(
             String respuesta,
@@ -62,12 +62,13 @@ public class ValidadorRespuestaDocumental {
         boolean encontroReferencia = false;
         while (referencias.find()) {
             encontroReferencia = true;
-            Cita cita = citasPorId.get(
-                    referencias.group(1).toUpperCase(Locale.ROOT));
-            if (cita == null) {
-                return null;
+            for (String id : referencias.group(1).split("\\s*,\\s*")) {
+                Cita cita = citasPorId.get(id.toUpperCase(Locale.ROOT));
+                if (cita == null) {
+                    return null;
+                }
+                citas.add(cita);
             }
-            citas.add(cita);
         }
         if (!encontroReferencia || citas.isEmpty()) {
             return null;

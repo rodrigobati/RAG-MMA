@@ -7,6 +7,8 @@ rag:
   proveedor-llm: ${RAG_PROVEEDOR_LLM:ollama}
   modelo-openai: ${OPENAI_MODEL:}
   modelo-gemini: ${GEMINI_MODEL:}
+  codex:
+    url: ${CODEX_URL:http://localhost:11435/generar}
   fuentes:
     nvd:
       url: ${NVD_API_URL:https://services.nvd.nist.gov/rest/json/cves/2.0}
@@ -38,6 +40,7 @@ rag:
   ingesta:
     tamanio-lote: ${INGESTA_TAMANIO_LOTE:8}
     tamanio-fragmento: ${INGESTA_TAMANIO_FRAGMENTO:600}
+    tamanio-fragmento-pdf: ${INGESTA_TAMANIO_FRAGMENTO_PDF:3000}
     solapamiento: ${INGESTA_SOLAPAMIENTO:50}
 
 management:

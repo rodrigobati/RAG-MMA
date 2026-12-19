@@ -35,7 +35,8 @@ public record PropiedadesRag(
     public enum ProveedorLlm {
         OLLAMA,
         OPENAI,
-        GEMINI
+        GEMINI,
+        CODEX
     }
 
     public record Qdrant(

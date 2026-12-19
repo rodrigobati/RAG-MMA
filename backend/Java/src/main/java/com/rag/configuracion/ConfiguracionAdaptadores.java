@@ -14,6 +14,7 @@ import com.rag.infraestructura.ClienteHttp;
 import com.rag.infraestructura.ClienteQdrant;
 import com.rag.infraestructura.ClienteVectoresSemanticos;
 import com.rag.infraestructura.gemini.ClienteGemini;
+import com.rag.infraestructura.codex.ClienteCodex;
 import com.rag.infraestructura.nvd.FuenteNvd;
 import com.rag.infraestructura.nvd.IdentificadorDescripcionNvd;
 import com.rag.infraestructura.ollama.ClienteOllama;
@@ -85,7 +86,9 @@ public class ConfiguracionAdaptadores {
             OkHttpClient clienteOkHttp,
             ObjectMapper conversorJson,
             @Value("${OPENAI_API_KEY:}") String claveOpenAI,
-            @Value("${GEMINI_API_KEY:}") String claveGemini) {
+            @Value("${GEMINI_API_KEY:}") String claveGemini,
+            @Value("${rag.codex.url:http://localhost:11435/generar}") String urlCodex,
+            @Value("${RAG_CODEX_TOKEN:}") String tokenCodex) {
         PropiedadesRag.Ollama ollama = propiedades.ollama();
         return switch (propiedades.proveedorLlm()) {
             case OLLAMA -> new ClienteOllama(clienteHttp, ollama.url(), ollama.modelo());
@@ -93,6 +96,7 @@ public class ConfiguracionAdaptadores {
                     clienteOkHttp, conversorJson, propiedades.modeloOpenai(), claveOpenAI);
             case GEMINI -> new ClienteGemini(
                     clienteOkHttp, conversorJson, propiedades.modeloGemini(), claveGemini);
+            case CODEX -> new ClienteCodex(clienteOkHttp, conversorJson, urlCodex, tokenCodex);
         };
     }
 }

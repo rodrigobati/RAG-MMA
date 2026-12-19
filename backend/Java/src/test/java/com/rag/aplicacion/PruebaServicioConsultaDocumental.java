@@ -120,6 +120,9 @@ class PruebaServicioConsultaDocumental {
         assertTrue(instruccion.getValue().contains("autenticación y los privilegios"));
         assertTrue(instruccion.getValue().contains("no afirmes conocer su equipo"));
         assertTrue(instruccion.getValue().contains("sin completar el dato con conocimiento externo"));
+        assertTrue(instruccion.getValue().contains("otros hotfixes corregidos"));
+        assertTrue(instruccion.getValue().contains("actualizar aun cuando se aplicaron mitigaciones"));
+        assertTrue(instruccion.getValue().contains("resultado esperado y cómo interpretarlo"));
         assertEquals(List.of("C1", "C2"), respuesta.citas().stream().map(c -> c.id()).toList());
     }
 

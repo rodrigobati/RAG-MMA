@@ -196,6 +196,37 @@ class PruebaServicioIngesta {
     }
 
     @Test
+    void usaFragmentosPdfMasGrandesSinCambiarLosDocumentosFuente() throws Exception {
+        Path pdf = crearPdf("contenido documental ".repeat(60));
+        String texto;
+        try (PDDocument documento = PDDocument.load(pdf.toFile())) {
+            texto = new PDFTextStripper().getText(documento);
+        }
+        var servicio = new ServicioIngesta(generadorVectores, almacenDocumental,
+                new ParametrosIngesta(8, 600, 50),
+                org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class), 3000);
+        var guardados = capturarFragmentos();
+        servicio.ingerirPdf(pdf, "aviso-pdf");
+        assertEquals(1, guardados.size());
+        assertTrue(guardados.get(0).texto().length() > 600);
+        assertEquals(texto.trim(), guardados.get(0).texto());
+
+        guardados.clear();
+        servicio.ingerirDocumento(new DocumentoFuente("aviso", texto, "https://example.invalid/aviso"));
+        assertTrue(guardados.size() > 1);
+        assertEquals(600, guardados.get(0).caracterFin());
+        assertEquals(550, guardados.get(1).caracterInicio());
+        assertTrue(guardados.stream().allMatch(fragmento -> fragmento.pagina() == null));
+    }
+
+    @Test
+    void validaElSolapamientoTambienParaLaFragmentacionPdf() {
+        assertThrows(IllegalArgumentException.class, () -> new ServicioIngesta(
+                generadorVectores, almacenDocumental, new ParametrosIngesta(8, 600, 50),
+                org.mockito.Mockito.mock(com.rag.aplicacion.puerto.CatalogoCve.class), 50));
+    }
+
+    @Test
     void unPdfSinTextoNoGeneraVectores() throws Exception {
         Path pdf = crearPdfVacio();
         ServicioIngesta servicio = new ServicioIngesta(

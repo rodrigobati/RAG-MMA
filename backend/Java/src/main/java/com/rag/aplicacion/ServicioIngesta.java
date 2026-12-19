@@ -11,6 +11,8 @@ import com.rag.aplicacion.puerto.GeneradorVectores;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -25,16 +27,29 @@ public class ServicioIngesta {
     private final AlmacenDocumental almacenDocumental;
     private final ParametrosIngesta parametros;
     private CatalogoCve catalogoCve;
+    private ParametrosIngesta parametrosPdf;
 
     public ServicioIngesta(
             GeneradorVectores generadorVectores,
             AlmacenDocumental almacenDocumental,
             ParametrosIngesta parametros,
             CatalogoCve catalogoCve) {
+        this(generadorVectores, almacenDocumental, parametros, catalogoCve, parametros.tamanioFragmento());
+    }
+
+    @Autowired
+    public ServicioIngesta(
+            GeneradorVectores generadorVectores,
+            AlmacenDocumental almacenDocumental,
+            ParametrosIngesta parametros,
+            CatalogoCve catalogoCve,
+            @Value("${rag.ingesta.tamanio-fragmento-pdf:3000}") int tamanioFragmentoPdf) {
         this.generadorVectores = generadorVectores;
         this.almacenDocumental = almacenDocumental;
         this.parametros = parametros;
         this.catalogoCve = catalogoCve;
+        this.parametrosPdf = new ParametrosIngesta(
+                parametros.tamanioLote(), tamanioFragmentoPdf, parametros.solapamiento());
     }
 
     /** Incorpora contenido ya obtenido y devuelve su identidad estable en el almacén. */
@@ -124,8 +139,9 @@ public class ServicioIngesta {
         }
         int indiceFragmento = 0;
         int inicio = 0;
+        ParametrosIngesta fragmentacion = pagina == null ? parametros : parametrosPdf;
         while (inicio < texto.length()) {
-            int fin = Math.min(inicio + parametros.tamanioFragmento(), texto.length());
+            int fin = Math.min(inicio + fragmentacion.tamanioFragmento(), texto.length());
             String pasaje = texto.substring(inicio, fin).trim();
             if (!pasaje.isEmpty()) {
                 indiceFragmento++;
@@ -138,7 +154,7 @@ public class ServicioIngesta {
             if (fin == texto.length()) {
                 break;
             }
-            inicio = fin - parametros.solapamiento();
+            inicio = fin - fragmentacion.solapamiento();
         }
         return indiceFragmento;
     }

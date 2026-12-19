@@ -65,3 +65,6 @@ htmlcov/
 !documentacion/evaluaciones/antecedentes-target/**/*.log
 !documentacion/evaluaciones/embeddings-20261112/ejecucion.log
 !documentacion/evaluaciones/embeddings-20261112/corrida-inicial.zip
+
+# Estado y token privado del servicio local de Codex.
+/datos-locales/

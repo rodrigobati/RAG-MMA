@@ -30,7 +30,7 @@ export const InterfazConsulta = ({
   deshabilitada = false,
 }: PropiedadesInterfazConsulta) => {
   const [pregunta, establecerPregunta] = useState('');
-  const [k, establecerK] = useState(6);
+  const [k, establecerK] = useState(30);
   const [tipo, establecerTipo] = useState<TipoConsulta | ''>('');
   const [modo, establecerModo] = useState<ModoRecuperacion | ''>('');
   const [cargando, establecerCargando] = useState(false);
@@ -188,7 +188,7 @@ export const InterfazConsulta = ({
               id="valor-k"
               type="range"
               min="1"
-              max="18"
+              max="30"
               value={k}
               onChange={(evento) => establecerK(Number(evento.target.value))}
               disabled={cargando || deshabilitada || tipo === 'ESTRUCTURADA'}
@@ -196,7 +196,7 @@ export const InterfazConsulta = ({
             />
             <div className="flex justify-between text-xs text-gray-500 mt-1">
               <span>Menos contexto (1)</span>
-              <span>Más contexto (18)</span>
+              <span>Más contexto (30)</span>
             </div>
             <p className="mt-1 text-xs text-gray-500">
               Limita los pasajes documentales; no limita los resultados estructurados.

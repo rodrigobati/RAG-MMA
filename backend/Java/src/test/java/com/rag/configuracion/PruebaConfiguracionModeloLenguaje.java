@@ -3,6 +3,7 @@ package com.rag.configuracion;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rag.aplicacion.puerto.ModeloLenguaje;
 import com.rag.infraestructura.gemini.ClienteGemini;
+import com.rag.infraestructura.codex.ClienteCodex;
 import com.rag.infraestructura.ollama.ClienteOllama;
 import com.rag.infraestructura.openai.ClienteOpenAI;
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,23 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class PruebaConfiguracionModeloLenguaje {
+    @Test
+    void seleccionaCodexSinClavesDeApiDePago() {
+        contexto.withPropertyValues("RAG_PROVEEDOR_LLM=codex", "RAG_CODEX_TOKEN=token-local-ficticio",
+                        "OPENAI_API_KEY=", "GEMINI_API_KEY=")
+                .run(resultado -> {
+                    assertThat(resultado).hasSingleBean(ModeloLenguaje.class);
+                    assertThat(resultado.getBean(ModeloLenguaje.class)).isInstanceOf(ClienteCodex.class);
+                });
+    }
+
+    @Test
+    void codexRequiereElTokenPrivadoLocal() {
+        contexto.withPropertyValues("RAG_PROVEEDOR_LLM=codex", "RAG_CODEX_TOKEN=")
+                .run(resultado -> assertThat(resultado.getStartupFailure())
+                        .hasRootCauseMessage("Falta un RAG_CODEX_TOKEN local válido"));
+    }
+
     private final ApplicationContextRunner contexto = new ApplicationContextRunner()
             .withInitializer(new ConfigDataApplicationContextInitializer())
             .withUserConfiguration(ConfiguracionPropiedades.class, ConfiguracionHttp.class,

@@ -1,0 +1,29 @@
+services:
+  ollama:
+    profiles: [local]
+
+  ollama-init:
+    profiles: [local]
+
+  servicio-vectores:
+    build:
+      args:
+        MODEL_NAME: sentence-transformers/all-MiniLM-L6-v2
+    environment:
+      MODEL_NAME: sentence-transformers/all-MiniLM-L6-v2
+
+  java-api:
+    environment:
+      RAG_PROVEEDOR_LLM: codex
+      CODEX_URL: http://host.docker.internal:11435/generar
+      RAG_CODEX_TOKEN: ${RAG_CODEX_TOKEN:?Iniciar con iniciar-codex.ps1}
+      HTTP_TIEMPO_LECTURA: 300s
+      INGESTA_TAMANIO_FRAGMENTO_PDF: 3000
+      RAG_MODO_RECUPERACION: VECTORIAL
+      RAG_LIMITE_VECTORIAL: 30
+      QDRANT_UMBRAL_PUNTUACION: 0.2
+    depends_on: !override
+      qdrant:
+        condition: service_started
+      servicio-vectores:
+        condition: service_healthy
